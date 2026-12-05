@@ -1,0 +1,378 @@
+{
+  "v2_summaries": {
+    "western_ghats": {
+      "n_tiles": 2,
+      "n_rows": 61061,
+      "n_blocks": 24,
+      "low_confidence": false,
+      "v1_cv": {
+        "r2": 0.22724260513694505,
+        "rmse_mg_ha": 57.206715819402035,
+        "bias_mg_ha": 1.19844120268895,
+        "baseline_r2": -0.02941134714047533,
+        "baseline_rmse_mg_ha": 66.02674787635259,
+        "n_samples": 533,
+        "n_blocks": 15
+      },
+      "v2_cv": {
+        "r2": 0.3690835205526337,
+        "rmse_mg_ha": 45.703258102074564,
+        "bias_mg_ha": 1.9031020907413663,
+        "baseline_rmse_mg_ha": 57.659847033438815,
+        "n_samples": 61061,
+        "n_blocks": 24,
+        "tiers": {
+          "Low (<50)": {
+            "n": 1236,
+            "bias": 53.87284921881778,
+            "rmse": 57.827489830371526
+          },
+          "Medium (50-120)": {
+            "n": 37030,
+            "bias": 19.74261218498237,
+            "rmse": 32.19912098992572
+          },
+          "High (>120)": {
+            "n": 22795,
+            "bias": -29.89473367324402,
+            "rmse": 61.07114931809743
+          }
+        },
+        "top5_features": [
+          [
+            "elevation",
+            0.083
+          ],
+          [
+            "s2_dry_B4",
+            0.0827
+          ],
+          [
+            "s2_dry_B12",
+            0.0818
+          ],
+          [
+            "slope",
+            0.0791
+          ],
+          [
+            "s2_dry_NDVI",
+            0.0682
+          ]
+        ]
+      },
+      "model_path": "c:\\Users\\estha\\Downloads\\skill\\india\\models\\western_ghats_v2.joblib"
+    },
+    "moist_deciduous": {
+      "n_tiles": 1,
+      "n_rows": 12646,
+      "n_blocks": 16,
+      "low_confidence": false,
+      "v1_cv": {
+        "r2": 0.23386273346998798,
+        "rmse_mg_ha": 30.074904890646984,
+        "bias_mg_ha": 0.6284508224636305,
+        "baseline_r2": -0.12307064111024268,
+        "baseline_rmse_mg_ha": 36.412836056235626,
+        "tiers": {
+          "Low (<50)": {
+            "n": 21,
+            "bias": 28.87397496609734,
+            "rmse": 30.15287030289849
+          },
+          "Medium (50-120)": {
+            "n": 144,
+            "bias": 8.229577604423838,
+            "rmse": 22.633603377786233
+          },
+          "High (>120)": {
+            "n": 42,
+            "bias": -39.55531735893108,
+            "rmse": 47.40154019994347
+          }
+        },
+        "n_samples": 207,
+        "n_blocks": 15
+      },
+      "v2_cv": {
+        "r2": 0.3613239795648412,
+        "rmse_mg_ha": 28.871266140294072,
+        "bias_mg_ha": -0.035083758989698934,
+        "baseline_rmse_mg_ha": 36.874863880362696,
+        "n_samples": 12646,
+        "n_blocks": 16,
+        "tiers": {
+          "Low (<50)": {
+            "n": 1340,
+            "bias": 24.65959728347061,
+            "rmse": 27.324485800822757
+          },
+          "Medium (50-120)": {
+            "n": 8775,
+            "bias": 6.867845050575155,
+            "rmse": 20.27463845413794
+          },
+          "High (>120)": {
+            "n": 2531,
+            "bias": -37.04182927492348,
+            "rmse": 48.41841767028298
+          }
+        },
+        "top5_features": [
+          [
+            "elevation",
+            0.1007
+          ],
+          [
+            "s2_dry_B12",
+            0.0974
+          ],
+          [
+            "temp_mean_c",
+            0.0842
+          ],
+          [
+            "slope",
+            0.0735
+          ],
+          [
+            "s2_dry_B11",
+            0.0651
+          ]
+        ]
+      },
+      "model_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\models\\moist_deciduous_v2.joblib"
+    },
+    "dry_deciduous": {
+      "n_tiles": 1,
+      "n_rows": 6669,
+      "n_blocks": 16,
+      "low_confidence": false,
+      "v1_cv": {
+        "r2": 0.15065734988079493,
+        "rmse_mg_ha": 35.719769355128825,
+        "bias_mg_ha": 2.104431493451177,
+        "baseline_r2": -0.11134645247632102,
+        "baseline_rmse_mg_ha": 40.85939325594105,
+        "tiers": {
+          "Low (<50)": {
+            "n": 10,
+            "bias": 40.22890230788151,
+            "rmse": 43.01900887044355
+          },
+          "Medium (50-120)": {
+            "n": 72,
+            "bias": 12.180210701314069,
+            "rmse": 22.84260628136554
+          },
+          "High (>120)": {
+            "n": 21,
+            "bias": -50.59560713085509,
+            "rmse": 59.89794938875033
+          }
+        },
+        "n_samples": 103,
+        "n_blocks": 13
+      },
+      "v2_cv": {
+        "r2": 0.28548098717687975,
+        "rmse_mg_ha": 33.30565019848199,
+        "bias_mg_ha": 1.0307125674110518,
+        "baseline_rmse_mg_ha": 40.3860792408551,
+        "n_samples": 6669,
+        "n_blocks": 16,
+        "tiers": {
+          "Low (<50)": {
+            "n": 869,
+            "bias": 33.90355774155635,
+            "rmse": 38.103992715222844
+          },
+          "Medium (50-120)": {
+            "n": 4587,
+            "bias": 5.889140018351848,
+            "rmse": 22.1874841590224
+          },
+          "High (>120)": {
+            "n": 1213,
+            "bias": -40.8918836187371,
+            "rmse": 56.54139215167225
+          }
+        },
+        "top5_features": [
+          [
+            "rain_annual_mm",
+            0.1534
+          ],
+          [
+            "temp_mean_c",
+            0.1067
+          ],
+          [
+            "elevation",
+            0.0717
+          ],
+          [
+            "s2_mon_B4",
+            0.0506
+          ],
+          [
+            "slope",
+            0.0502
+          ]
+        ]
+      },
+      "model_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\models\\dry_deciduous_v2.joblib"
+    }
+  },
+  "cross_region": [
+    {
+      "train": "western_ghats",
+      "test": "moist_deciduous",
+      "r2": 0.23554643865209646,
+      "rmse": 31.586468959547766,
+      "bias": 4.877749629697154
+    },
+    {
+      "train": "western_ghats",
+      "test": "dry_deciduous",
+      "r2": 0.10292111651728675,
+      "rmse": 37.31868555951772,
+      "bias": -1.9503343015583245
+    },
+    {
+      "train": "moist_deciduous",
+      "test": "western_ghats",
+      "r2": 0.045907356848908676,
+      "rmse": 56.20261192263979,
+      "bias": -19.37103658680331
+    },
+    {
+      "train": "moist_deciduous",
+      "test": "dry_deciduous",
+      "r2": -0.014237641148903801,
+      "rmse": 39.680842443680206,
+      "bias": -1.3555132234305216
+    },
+    {
+      "train": "dry_deciduous",
+      "test": "western_ghats",
+      "r2": -0.17851442174975474,
+      "rmse": 62.463839585352396,
+      "bias": -25.474544154343643
+    },
+    {
+      "train": "dry_deciduous",
+      "test": "moist_deciduous",
+      "r2": -0.16904677925441258,
+      "rmse": 39.06083021658981,
+      "bias": -14.646023250551268
+    }
+  ],
+  "mosaics": {
+    "western_ghats": {
+      "forest_pixels": 208392,
+      "agb_min": 17.21023941040039,
+      "agb_mean": 113.16753387451172,
+      "agb_max": 389.078857421875,
+      "carbon_mean": 53.1887409210205,
+      "co2e_mean": 195.20267918014525,
+      "nilgiri_mean": 118.2687759399414,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_biomass_mosaic_v2.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_preview_v2.png"
+    },
+    "moist_deciduous": {
+      "forest_pixels": 93374,
+      "agb_min": 45.12202453613281,
+      "agb_mean": 80.54027557373047,
+      "agb_max": 240.6818389892578,
+      "carbon_mean": 37.85392951965332,
+      "co2e_mean": 138.9239213371277,
+      "nilgiri_mean": null,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_biomass_mosaic_v2.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_preview_v2.png"
+    },
+    "dry_deciduous": {
+      "forest_pixels": 42829,
+      "agb_min": 15.411033630371094,
+      "agb_mean": 73.91302490234375,
+      "agb_max": 265.5740966796875,
+      "carbon_mean": 34.739121704101564,
+      "co2e_mean": 127.49257665405274,
+      "nilgiri_mean": null,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_biomass_mosaic_v2.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_preview_v2.png"
+    }
+  },
+  "gaps": {
+    "western_ghats": {
+      "total": 15,
+      "done": 2,
+      "missing": [
+        "N08_E75",
+        "N08_E76",
+        "N08_E77",
+        "N09_E75",
+        "N09_E76",
+        "N09_E77",
+        "N10_E75",
+        "N10_E76",
+        "N10_E77",
+        "N11_E77",
+        "N12_E75",
+        "N12_E76",
+        "N12_E77"
+      ],
+      "est_eecu_hrs": 12.0
+    },
+    "moist_deciduous": {
+      "total": 20,
+      "done": 1,
+      "missing": [
+        "N18_E82",
+        "N18_E83",
+        "N18_E84",
+        "N18_E85",
+        "N19_E82",
+        "N19_E83",
+        "N19_E84",
+        "N19_E85",
+        "N20_E82",
+        "N20_E84",
+        "N20_E85",
+        "N21_E82",
+        "N21_E83",
+        "N21_E84",
+        "N21_E85",
+        "N22_E82",
+        "N22_E83",
+        "N22_E84",
+        "N22_E85"
+      ],
+      "est_eecu_hrs": 17.54
+    },
+    "dry_deciduous": {
+      "total": 16,
+      "done": 1,
+      "missing": [
+        "N20_E77",
+        "N20_E78",
+        "N20_E79",
+        "N20_E80",
+        "N21_E77",
+        "N21_E79",
+        "N21_E80",
+        "N22_E77",
+        "N22_E78",
+        "N22_E79",
+        "N22_E80",
+        "N23_E77",
+        "N23_E78",
+        "N23_E79",
+        "N23_E80"
+      ],
+      "est_eecu_hrs": 13.85
+    }
+  },
+  "eecu_per_tile_hrs": 0.923376087612576,
+  "issues": []
+}

@@ -1,0 +1,1740 @@
+{
+  "elapsed_sec": 4508.3,
+  "step1_inventory": {
+    "western_ghats": {
+      "expected_tiles": 15,
+      "present_both": 15,
+      "missing_features": [],
+      "missing_gedi": [],
+      "band_order_ok": true,
+      "crs": [
+        "EPSG:4326"
+      ],
+      "resolutions": [
+        [
+          0.002246,
+          0.002246
+        ]
+      ],
+      "mean_nan_frac": 0.0,
+      "temp_c_range": [
+        16.2,
+        28.08
+      ],
+      "ndvi_range": [
+        -0.64,
+        0.911
+      ],
+      "total_gedi_rows": 261773,
+      "rows_per_tile_min": 0,
+      "rows_per_tile_median": 12116.0,
+      "rows_per_tile_max": 50553,
+      "dropped_nan": 0,
+      "dropped_neg": 0,
+      "dropped_oob": 0,
+      "dropped_dup": 0
+    },
+    "moist_deciduous": {
+      "expected_tiles": 20,
+      "present_both": 20,
+      "missing_features": [],
+      "missing_gedi": [],
+      "band_order_ok": true,
+      "crs": [
+        "EPSG:4326"
+      ],
+      "resolutions": [
+        [
+          0.002246,
+          0.002246
+        ]
+      ],
+      "mean_nan_frac": 0.0009,
+      "temp_c_range": [
+        21.63,
+        27.55
+      ],
+      "ndvi_range": [
+        -1.0,
+        0.852
+      ],
+      "total_gedi_rows": 172897,
+      "rows_per_tile_min": 0,
+      "rows_per_tile_median": 7240.5,
+      "rows_per_tile_max": 22276,
+      "dropped_nan": 0,
+      "dropped_neg": 0,
+      "dropped_oob": 0,
+      "dropped_dup": 0
+    },
+    "dry_deciduous": {
+      "expected_tiles": 16,
+      "present_both": 16,
+      "missing_features": [],
+      "missing_gedi": [],
+      "band_order_ok": true,
+      "crs": [
+        "EPSG:4326"
+      ],
+      "resolutions": [
+        [
+          0.002246,
+          0.002246
+        ]
+      ],
+      "mean_nan_frac": 0.0,
+      "temp_c_range": [
+        22.83,
+        27.87
+      ],
+      "ndvi_range": [
+        -0.568,
+        0.859
+      ],
+      "total_gedi_rows": 109124,
+      "rows_per_tile_min": 329,
+      "rows_per_tile_median": 6918.0,
+      "rows_per_tile_max": 15512,
+      "dropped_nan": 0,
+      "dropped_neg": 0,
+      "dropped_oob": 0,
+      "dropped_dup": 0
+    },
+    "northern_western_ghats": {
+      "expected_tiles": 10,
+      "present_both": 10,
+      "missing_features": [],
+      "missing_gedi": [],
+      "band_order_ok": true,
+      "crs": [
+        "EPSG:4326"
+      ],
+      "resolutions": [
+        [
+          0.002246,
+          0.002246
+        ]
+      ],
+      "mean_nan_frac": 0.0,
+      "temp_c_range": [
+        22.04,
+        27.35
+      ],
+      "ndvi_range": [
+        -1.0,
+        0.9
+      ],
+      "total_gedi_rows": 109891,
+      "rows_per_tile_min": 3444,
+      "rows_per_tile_median": 8374.5,
+      "rows_per_tile_max": 30515,
+      "dropped_nan": 0,
+      "dropped_neg": 0,
+      "dropped_oob": 0,
+      "dropped_dup": 0
+    },
+    "north_east": {
+      "expected_tiles": 41,
+      "present_both": 41,
+      "missing_features": [],
+      "missing_gedi": [],
+      "band_order_ok": true,
+      "crs": [
+        "EPSG:4326"
+      ],
+      "resolutions": [
+        [
+          0.002246,
+          0.002246
+        ]
+      ],
+      "mean_nan_frac": 0.0,
+      "temp_c_range": [
+        -5.71,
+        27.31
+      ],
+      "ndvi_range": [
+        -0.848,
+        0.911
+      ],
+      "total_gedi_rows": 2088777,
+      "rows_per_tile_min": 8260,
+      "rows_per_tile_median": 45929.0,
+      "rows_per_tile_max": 105905,
+      "dropped_nan": 0,
+      "dropped_neg": 0,
+      "dropped_oob": 0,
+      "dropped_dup": 0
+    },
+    "himalaya_west": {
+      "expected_tiles": 9,
+      "present_both": 9,
+      "missing_features": [],
+      "missing_gedi": [],
+      "band_order_ok": true,
+      "crs": [
+        "EPSG:4326"
+      ],
+      "resolutions": [
+        [
+          0.002246,
+          0.002246
+        ]
+      ],
+      "mean_nan_frac": 0.0,
+      "temp_c_range": [
+        -12.39,
+        23.95
+      ],
+      "ndvi_range": [
+        -0.976,
+        0.877
+      ],
+      "total_gedi_rows": 227017,
+      "rows_per_tile_min": 1100,
+      "rows_per_tile_median": 22856.0,
+      "rows_per_tile_max": 54304,
+      "dropped_nan": 0,
+      "dropped_neg": 0,
+      "dropped_oob": 0,
+      "dropped_dup": 0
+    }
+  },
+  "step2_per_region_v4": {
+    "western_ghats": {
+      "tiles": 13,
+      "rows": 261773,
+      "blocks": 161,
+      "low_confidence": false,
+      "baseline_rmse": 60.08,
+      "rf_r2": 0.4304,
+      "rf_rmse": 45.05,
+      "rf_bias": 0.73,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 52355,
+          "r2": 0.3936,
+          "rmse": 48.84,
+          "bias": 1.07
+        },
+        {
+          "fold": 2,
+          "n": 52356,
+          "r2": 0.4181,
+          "rmse": 38.5,
+          "bias": 3.62
+        },
+        {
+          "fold": 3,
+          "n": 52354,
+          "r2": 0.4516,
+          "rmse": 48.34,
+          "bias": -5.72
+        },
+        {
+          "fold": 4,
+          "n": 52354,
+          "r2": 0.4026,
+          "rmse": 42.0,
+          "bias": 3.68
+        },
+        {
+          "fold": 5,
+          "n": 52354,
+          "r2": 0.412,
+          "rmse": 46.7,
+          "bias": 1.02
+        }
+      ],
+      "best_fold": {
+        "fold": 3,
+        "n": 52354,
+        "r2": 0.4516,
+        "rmse": 48.34,
+        "bias": -5.72
+      },
+      "worst_fold": {
+        "fold": 1,
+        "n": 52355,
+        "r2": 0.3936,
+        "rmse": 48.84,
+        "bias": 1.07
+      },
+      "top5_features": [
+        [
+          "s2_dry_B4",
+          0.0971
+        ],
+        [
+          "s2_dry_NDVI",
+          0.0839
+        ],
+        [
+          "slope",
+          0.0806
+        ],
+        [
+          "elevation",
+          0.074
+        ],
+        [
+          "s2_dry_B12",
+          0.0692
+        ]
+      ],
+      "bias_by_bin": {
+        "low": {
+          "n": 8130,
+          "bias": 36.513099670410156,
+          "rmse": 42.6041145324707
+        },
+        "medium": {
+          "n": 148102,
+          "bias": 19.837987899780273,
+          "rmse": 32.401790618896484
+        },
+        "high": {
+          "n": 105541,
+          "bias": -28.82848358154297,
+          "rmse": 58.494991302490234
+        }
+      }
+    },
+    "moist_deciduous": {
+      "tiles": 19,
+      "rows": 172897,
+      "blocks": 237,
+      "low_confidence": false,
+      "baseline_rmse": 40.99,
+      "rf_r2": 0.3548,
+      "rf_rmse": 32.9,
+      "rf_bias": -0.46,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 34576,
+          "r2": 0.3551,
+          "rmse": 33.54,
+          "bias": -2.17
+        },
+        {
+          "fold": 2,
+          "n": 34580,
+          "r2": 0.3373,
+          "rmse": 34.02,
+          "bias": -1.35
+        },
+        {
+          "fold": 3,
+          "n": 34580,
+          "r2": 0.3823,
+          "rmse": 31.69,
+          "bias": -0.16
+        },
+        {
+          "fold": 4,
+          "n": 34581,
+          "r2": 0.3186,
+          "rmse": 31.24,
+          "bias": 3.57
+        },
+        {
+          "fold": 5,
+          "n": 34580,
+          "r2": 0.3673,
+          "rmse": 33.9,
+          "bias": -2.18
+        }
+      ],
+      "best_fold": {
+        "fold": 3,
+        "n": 34580,
+        "r2": 0.3823,
+        "rmse": 31.69,
+        "bias": -0.16
+      },
+      "worst_fold": {
+        "fold": 4,
+        "n": 34581,
+        "r2": 0.3186,
+        "rmse": 31.24,
+        "bias": 3.57
+      },
+      "top5_features": [
+        [
+          "s2_dry_NDVI",
+          0.1103
+        ],
+        [
+          "s2_dry_B12",
+          0.0849
+        ],
+        [
+          "s2_dry_B4",
+          0.0708
+        ],
+        [
+          "elevation",
+          0.0682
+        ],
+        [
+          "slope",
+          0.0632
+        ]
+      ],
+      "bias_by_bin": {
+        "low": {
+          "n": 20943,
+          "bias": 29.615188598632812,
+          "rmse": 32.94939041137695
+        },
+        "medium": {
+          "n": 113759,
+          "bias": 7.117165565490723,
+          "rmse": 21.86892318725586
+        },
+        "high": {
+          "n": 38195,
+          "bias": -39.511043548583984,
+          "rmse": 53.66513442993164
+        }
+      }
+    },
+    "dry_deciduous": {
+      "tiles": 16,
+      "rows": 109124,
+      "blocks": 215,
+      "low_confidence": false,
+      "baseline_rmse": 36.94,
+      "rf_r2": 0.2583,
+      "rf_rmse": 31.74,
+      "rf_bias": -0.3,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 21825,
+          "r2": 0.2557,
+          "rmse": 29.63,
+          "bias": 1.98
+        },
+        {
+          "fold": 2,
+          "n": 21825,
+          "r2": 0.2435,
+          "rmse": 33.79,
+          "bias": -1.64
+        },
+        {
+          "fold": 3,
+          "n": 21825,
+          "r2": 0.2567,
+          "rmse": 31.23,
+          "bias": 2.96
+        },
+        {
+          "fold": 4,
+          "n": 21825,
+          "r2": 0.2183,
+          "rmse": 34.73,
+          "bias": -4.8
+        },
+        {
+          "fold": 5,
+          "n": 21824,
+          "r2": 0.2993,
+          "rmse": 28.93,
+          "bias": -0.01
+        }
+      ],
+      "best_fold": {
+        "fold": 5,
+        "n": 21824,
+        "r2": 0.2993,
+        "rmse": 28.93,
+        "bias": -0.01
+      },
+      "worst_fold": {
+        "fold": 4,
+        "n": 21825,
+        "r2": 0.2183,
+        "rmse": 34.73,
+        "bias": -4.8
+      },
+      "top5_features": [
+        [
+          "slope",
+          0.074
+        ],
+        [
+          "rain_annual_mm",
+          0.0703
+        ],
+        [
+          "temp_mean_c",
+          0.0668
+        ],
+        [
+          "elevation",
+          0.0655
+        ],
+        [
+          "s1_VV",
+          0.0604
+        ]
+      ],
+      "bias_by_bin": {
+        "low": {
+          "n": 16622,
+          "bias": 34.189754486083984,
+          "rmse": 37.77377700805664
+        },
+        "medium": {
+          "n": 74525,
+          "bias": 3.5656020641326904,
+          "rmse": 19.235313415527344
+        },
+        "high": {
+          "n": 17977,
+          "bias": -48.229122161865234,
+          "rmse": 57.12200927734375
+        }
+      }
+    },
+    "northern_western_ghats": {
+      "tiles": 10,
+      "rows": 109891,
+      "blocks": 132,
+      "low_confidence": false,
+      "baseline_rmse": 49.36,
+      "rf_r2": 0.3972,
+      "rf_rmse": 38.19,
+      "rf_bias": 0.45,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 21976,
+          "r2": 0.267,
+          "rmse": 41.62,
+          "bias": 1.05
+        },
+        {
+          "fold": 2,
+          "n": 21976,
+          "r2": 0.3441,
+          "rmse": 33.48,
+          "bias": -0.79
+        },
+        {
+          "fold": 3,
+          "n": 21980,
+          "r2": 0.3632,
+          "rmse": 39.05,
+          "bias": 1.21
+        },
+        {
+          "fold": 4,
+          "n": 21975,
+          "r2": 0.5232,
+          "rmse": 39.03,
+          "bias": 1.49
+        },
+        {
+          "fold": 5,
+          "n": 21984,
+          "r2": 0.3922,
+          "rmse": 37.32,
+          "bias": -0.72
+        }
+      ],
+      "best_fold": {
+        "fold": 4,
+        "n": 21975,
+        "r2": 0.5232,
+        "rmse": 39.03,
+        "bias": 1.49
+      },
+      "worst_fold": {
+        "fold": 1,
+        "n": 21976,
+        "r2": 0.267,
+        "rmse": 41.62,
+        "bias": 1.05
+      },
+      "top5_features": [
+        [
+          "s2_dry_B4",
+          0.0901
+        ],
+        [
+          "elevation",
+          0.0897
+        ],
+        [
+          "s2_dry_B3",
+          0.0749
+        ],
+        [
+          "rain_annual_mm",
+          0.0739
+        ],
+        [
+          "temp_mean_c",
+          0.0687
+        ]
+      ],
+      "bias_by_bin": {
+        "low": {
+          "n": 10943,
+          "bias": 33.8247184753418,
+          "rmse": 37.678653717041016
+        },
+        "medium": {
+          "n": 65093,
+          "bias": 13.176800727844238,
+          "rmse": 26.198474884033203
+        },
+        "high": {
+          "n": 33855,
+          "bias": -34.814327239990234,
+          "rmse": 54.37526321411133
+        }
+      }
+    },
+    "north_east": {
+      "tiles": 41,
+      "rows": 2088777,
+      "blocks": 653,
+      "low_confidence": false,
+      "baseline_rmse": 81.44,
+      "rf_r2": 0.4922,
+      "rf_rmse": 57.97,
+      "rf_bias": 0.54,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 417758,
+          "r2": 0.4803,
+          "rmse": 57.11,
+          "bias": -0.74
+        },
+        {
+          "fold": 2,
+          "n": 417755,
+          "r2": 0.4814,
+          "rmse": 56.86,
+          "bias": 1.46
+        },
+        {
+          "fold": 3,
+          "n": 417756,
+          "r2": 0.4903,
+          "rmse": 57.89,
+          "bias": 0.98
+        },
+        {
+          "fold": 4,
+          "n": 417754,
+          "r2": 0.4823,
+          "rmse": 57.06,
+          "bias": 1.22
+        },
+        {
+          "fold": 5,
+          "n": 417754,
+          "r2": 0.5118,
+          "rmse": 60.85,
+          "bias": -0.19
+        }
+      ],
+      "best_fold": {
+        "fold": 5,
+        "n": 417754,
+        "r2": 0.5118,
+        "rmse": 60.85,
+        "bias": -0.19
+      },
+      "worst_fold": {
+        "fold": 1,
+        "n": 417758,
+        "r2": 0.4803,
+        "rmse": 57.11,
+        "bias": -0.74
+      },
+      "top5_features": [
+        [
+          "s2_dry_B11",
+          0.1107
+        ],
+        [
+          "s2_dry_B12",
+          0.1095
+        ],
+        [
+          "s2_dry_B4",
+          0.0789
+        ],
+        [
+          "s2_dry_NDVI",
+          0.0748
+        ],
+        [
+          "elevation",
+          0.0694
+        ]
+      ],
+      "bias_by_bin": {
+        "low": {
+          "n": 26603,
+          "bias": 56.69142150878906,
+          "rmse": 63.30582809448242
+        },
+        "medium": {
+          "n": 670261,
+          "bias": 37.6732063293457,
+          "rmse": 48.790321350097656
+        },
+        "high": {
+          "n": 1391913,
+          "bias": -18.408262252807617,
+          "rmse": 61.80928039550781
+        }
+      }
+    },
+    "himalaya_west": {
+      "tiles": 9,
+      "rows": 227017,
+      "blocks": 139,
+      "low_confidence": false,
+      "baseline_rmse": 86.79,
+      "rf_r2": 0.3939,
+      "rf_rmse": 67.41,
+      "rf_bias": -0.59,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 45402,
+          "r2": 0.4103,
+          "rmse": 68.79,
+          "bias": -2.67
+        },
+        {
+          "fold": 2,
+          "n": 45403,
+          "r2": 0.3749,
+          "rmse": 68.52,
+          "bias": -7.44
+        },
+        {
+          "fold": 3,
+          "n": 45403,
+          "r2": 0.3821,
+          "rmse": 64.7,
+          "bias": 3.72
+        },
+        {
+          "fold": 4,
+          "n": 45402,
+          "r2": 0.3673,
+          "rmse": 65.43,
+          "bias": 2.3
+        },
+        {
+          "fold": 5,
+          "n": 45407,
+          "r2": 0.4032,
+          "rmse": 69.45,
+          "bias": 1.12
+        }
+      ],
+      "best_fold": {
+        "fold": 1,
+        "n": 45402,
+        "r2": 0.4103,
+        "rmse": 68.79,
+        "bias": -2.67
+      },
+      "worst_fold": {
+        "fold": 4,
+        "n": 45402,
+        "r2": 0.3673,
+        "rmse": 65.43,
+        "bias": 2.3
+      },
+      "top5_features": [
+        [
+          "s2_dry_B11",
+          0.1268
+        ],
+        [
+          "s2_dry_B12",
+          0.1176
+        ],
+        [
+          "s2_mon_B11",
+          0.0651
+        ],
+        [
+          "s2_mon_B12",
+          0.0604
+        ],
+        [
+          "s2_dry_B4",
+          0.0561
+        ]
+      ],
+      "bias_by_bin": {
+        "low": {
+          "n": 6071,
+          "bias": 77.26995849609375,
+          "rmse": 83.5172119140625
+        },
+        "medium": {
+          "n": 51447,
+          "bias": 52.899600982666016,
+          "rmse": 64.59233856201172
+        },
+        "high": {
+          "n": 169499,
+          "bias": -19.61739158630371,
+          "rmse": 67.59577941894531
+        }
+      }
+    }
+  },
+  "step3_pooled": {
+    "overall_with_region": {
+      "r2": 0.5351,
+      "rmse": 55.25,
+      "bias": 0.45
+    },
+    "overall_without_region": {
+      "r2": 0.5239,
+      "rmse": 55.91,
+      "bias": 0.46
+    },
+    "by_region": {
+      "western_ghats": {
+        "pooled_with_r2": 0.4218,
+        "pooled_with_rmse": 45.39,
+        "pooled_without_r2": 0.3746,
+        "pooled_without_rmse": 47.21
+      },
+      "moist_deciduous": {
+        "pooled_with_r2": 0.3514,
+        "pooled_with_rmse": 32.99,
+        "pooled_without_r2": 0.2334,
+        "pooled_without_rmse": 35.86
+      },
+      "dry_deciduous": {
+        "pooled_with_r2": 0.2573,
+        "pooled_with_rmse": 31.76,
+        "pooled_without_r2": 0.2361,
+        "pooled_without_rmse": 32.21
+      },
+      "northern_western_ghats": {
+        "pooled_with_r2": 0.3727,
+        "pooled_with_rmse": 38.96,
+        "pooled_without_r2": 0.202,
+        "pooled_without_rmse": 43.95
+      },
+      "north_east": {
+        "pooled_with_r2": 0.4913,
+        "pooled_with_rmse": 58.02,
+        "pooled_without_r2": 0.4861,
+        "pooled_without_rmse": 58.32
+      },
+      "himalaya_west": {
+        "pooled_with_r2": 0.3958,
+        "pooled_with_rmse": 67.3,
+        "pooled_without_r2": 0.3843,
+        "pooled_without_rmse": 67.94
+      }
+    }
+  },
+  "step4_transfer_matrix": {
+    "western_ghats": {
+      "moist_deciduous": {
+        "r2": 0.112,
+        "rmse": 38.6
+      },
+      "dry_deciduous": {
+        "r2": -0.1338,
+        "rmse": 39.25
+      },
+      "northern_western_ghats": {
+        "r2": -0.3561,
+        "rmse": 57.29
+      },
+      "north_east": {
+        "r2": 0.1118,
+        "rmse": 76.67
+      },
+      "himalaya_west": {
+        "r2": -0.2919,
+        "rmse": 98.41
+      }
+    },
+    "moist_deciduous": {
+      "western_ghats": {
+        "r2": -0.0628,
+        "rmse": 61.54
+      },
+      "dry_deciduous": {
+        "r2": 0.0013,
+        "rmse": 36.83
+      },
+      "northern_western_ghats": {
+        "r2": 0.2031,
+        "rmse": 43.91
+      },
+      "north_east": {
+        "r2": -0.543,
+        "rmse": 101.05
+      },
+      "himalaya_west": {
+        "r2": -0.6315,
+        "rmse": 110.59
+      }
+    },
+    "dry_deciduous": {
+      "western_ghats": {
+        "r2": 0.1544,
+        "rmse": 54.89
+      },
+      "moist_deciduous": {
+        "r2": 0.2115,
+        "rmse": 36.37
+      },
+      "northern_western_ghats": {
+        "r2": 0.0765,
+        "rmse": 47.27
+      },
+      "north_east": {
+        "r2": -0.3146,
+        "rmse": 93.27
+      },
+      "himalaya_west": {
+        "r2": -0.6522,
+        "rmse": 111.29
+      }
+    },
+    "northern_western_ghats": {
+      "western_ghats": {
+        "r2": 0.1403,
+        "rmse": 55.35
+      },
+      "moist_deciduous": {
+        "r2": 0.0874,
+        "rmse": 39.13
+      },
+      "dry_deciduous": {
+        "r2": -0.0112,
+        "rmse": 37.06
+      },
+      "north_east": {
+        "r2": -0.353,
+        "rmse": 94.63
+      },
+      "himalaya_west": {
+        "r2": -0.9159,
+        "rmse": 119.84
+      }
+    },
+    "north_east": {
+      "western_ghats": {
+        "r2": 0.0662,
+        "rmse": 57.69
+      },
+      "moist_deciduous": {
+        "r2": -2.0055,
+        "rmse": 71.01
+      },
+      "dry_deciduous": {
+        "r2": -0.9821,
+        "rmse": 51.89
+      },
+      "northern_western_ghats": {
+        "r2": -1.3418,
+        "rmse": 75.28
+      },
+      "himalaya_west": {
+        "r2": 0.2396,
+        "rmse": 75.5
+      }
+    },
+    "himalaya_west": {
+      "western_ghats": {
+        "r2": -0.1731,
+        "rmse": 64.66
+      },
+      "moist_deciduous": {
+        "r2": -0.6144,
+        "rmse": 52.04
+      },
+      "dry_deciduous": {
+        "r2": -0.4493,
+        "rmse": 44.37
+      },
+      "northern_western_ghats": {
+        "r2": -1.5045,
+        "rmse": 77.85
+      },
+      "north_east": {
+        "r2": 0.2768,
+        "rmse": 69.18
+      }
+    }
+  },
+  "step5_bias_reduction": {
+    "western_ghats": {
+      "variants": {
+        "rf": {
+          "r2": 0.4304,
+          "rmse": 45.05,
+          "bias": 0.73,
+          "bias_by_bin": {
+            "low": {
+              "n": 8130,
+              "bias": 36.513099670410156,
+              "rmse": 42.6041145324707
+            },
+            "medium": {
+              "n": 148102,
+              "bias": 19.837987899780273,
+              "rmse": 32.401790618896484
+            },
+            "high": {
+              "n": 105541,
+              "bias": -28.82848358154297,
+              "rmse": 58.494991302490234
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.4251,
+          "rmse": 45.26,
+          "bias": -0.1,
+          "bias_by_bin": {
+            "low": {
+              "n": 8130,
+              "bias": 35.63358688354492,
+              "rmse": 41.84230041503906
+            },
+            "medium": {
+              "n": 148102,
+              "bias": 18.695959091186523,
+              "rmse": 32.049129486083984
+            },
+            "high": {
+              "n": 105541,
+              "bias": -29.238248825073242,
+              "rmse": 59.20383834838867
+            }
+          }
+        },
+        "rf_log_duan": {
+          "r2": 0.4248,
+          "rmse": 45.28,
+          "bias": -4.18,
+          "bias_by_bin": {
+            "low": {
+              "n": 8130,
+              "bias": 32.302467346191406,
+              "rmse": 38.35788345336914
+            },
+            "medium": {
+              "n": 148102,
+              "bias": 15.828429222106934,
+              "rmse": 28.73866081237793
+            },
+            "high": {
+              "n": 105541,
+              "bias": -35.07041931152344,
+              "rmse": 61.74289321899414
+            }
+          }
+        },
+        "rf_calibrated": {
+          "r2": 0.4279,
+          "rmse": 45.15,
+          "bias": 0.05,
+          "bias_by_bin": {
+            "low": {
+              "n": 8130,
+              "bias": 34.65140914916992,
+              "rmse": 41.33299255371094
+            },
+            "medium": {
+              "n": 148102,
+              "bias": 18.783267974853516,
+              "rmse": 32.21689987182617
+            },
+            "high": {
+              "n": 105541,
+              "bias": -28.901588439941406,
+              "rmse": 58.896446228027344
+            }
+          }
+        }
+      },
+      "best_by_rmse": "rf",
+      "best_by_high_bias": "rf"
+    },
+    "moist_deciduous": {
+      "variants": {
+        "rf": {
+          "r2": 0.3548,
+          "rmse": 32.9,
+          "bias": -0.46,
+          "bias_by_bin": {
+            "low": {
+              "n": 20943,
+              "bias": 29.615188598632812,
+              "rmse": 32.94939041137695
+            },
+            "medium": {
+              "n": 113759,
+              "bias": 7.117165565490723,
+              "rmse": 21.86892318725586
+            },
+            "high": {
+              "n": 38195,
+              "bias": -39.511043548583984,
+              "rmse": 53.66513442993164
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.3479,
+          "rmse": 33.08,
+          "bias": -1.38,
+          "bias_by_bin": {
+            "low": {
+              "n": 20943,
+              "bias": 28.50049591064453,
+              "rmse": 31.875438690185547
+            },
+            "medium": {
+              "n": 113759,
+              "bias": 6.0682759284973145,
+              "rmse": 22.05832290649414
+            },
+            "high": {
+              "n": 38195,
+              "bias": -39.96405792236328,
+              "rmse": 54.27867126464844
+            }
+          }
+        },
+        "rf_log_duan": {
+          "r2": 0.346,
+          "rmse": 33.12,
+          "bias": -4.01,
+          "bias_by_bin": {
+            "low": {
+              "n": 20943,
+              "bias": 25.683557510375977,
+              "rmse": 29.123077392578125
+            },
+            "medium": {
+              "n": 113759,
+              "bias": 3.5955796241760254,
+              "rmse": 20.995452880859375
+            },
+            "high": {
+              "n": 38195,
+              "bias": -42.95161819458008,
+              "rmse": 56.47077941894531
+            }
+          }
+        },
+        "rf_calibrated": {
+          "r2": 0.3531,
+          "rmse": 32.94,
+          "bias": 0.0,
+          "bias_by_bin": {
+            "low": {
+              "n": 20943,
+              "bias": 29.1581974029541,
+              "rmse": 32.756465911865234
+            },
+            "medium": {
+              "n": 113759,
+              "bias": 7.4626946449279785,
+              "rmse": 22.507680892944336
+            },
+            "high": {
+              "n": 38195,
+              "bias": -38.1975212097168,
+              "rmse": 53.062808990478516
+            }
+          }
+        }
+      },
+      "best_by_rmse": "rf",
+      "best_by_high_bias": "rf_calibrated"
+    },
+    "dry_deciduous": {
+      "variants": {
+        "rf": {
+          "r2": 0.2583,
+          "rmse": 31.74,
+          "bias": -0.3,
+          "bias_by_bin": {
+            "low": {
+              "n": 16622,
+              "bias": 34.189754486083984,
+              "rmse": 37.77377700805664
+            },
+            "medium": {
+              "n": 74525,
+              "bias": 3.5656020641326904,
+              "rmse": 19.235313415527344
+            },
+            "high": {
+              "n": 17977,
+              "bias": -48.229122161865234,
+              "rmse": 57.12200927734375
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.2629,
+          "rmse": 31.64,
+          "bias": -0.79,
+          "bias_by_bin": {
+            "low": {
+              "n": 16622,
+              "bias": 31.54110336303711,
+              "rmse": 35.80192184448242
+            },
+            "medium": {
+              "n": 74525,
+              "bias": 3.133991241455078,
+              "rmse": 20.164785385131836
+            },
+            "high": {
+              "n": 17977,
+              "bias": -46.961402893066406,
+              "rmse": 56.63066101074219
+            }
+          }
+        },
+        "rf_log_duan": {
+          "r2": 0.2389,
+          "rmse": 32.15,
+          "bias": -4.55,
+          "bias_by_bin": {
+            "low": {
+              "n": 16622,
+              "bias": 28.848331451416016,
+              "rmse": 32.405555725097656
+            },
+            "medium": {
+              "n": 74525,
+              "bias": -0.2773168683052063,
+              "rmse": 18.946044921875
+            },
+            "high": {
+              "n": 17977,
+              "bias": -53.158695220947266,
+              "rmse": 61.78044128417969
+            }
+          }
+        },
+        "rf_calibrated": {
+          "r2": 0.2584,
+          "rmse": 31.74,
+          "bias": 0.02,
+          "bias_by_bin": {
+            "low": {
+              "n": 16622,
+              "bias": 32.897315979003906,
+              "rmse": 37.260433197021484
+            },
+            "medium": {
+              "n": 74525,
+              "bias": 3.845254421234131,
+              "rmse": 20.209388732910156
+            },
+            "high": {
+              "n": 17977,
+              "bias": -46.2619743347168,
+              "rmse": 56.023929595947266
+            }
+          }
+        }
+      },
+      "best_by_rmse": "hist_gbr",
+      "best_by_high_bias": "rf_calibrated"
+    },
+    "northern_western_ghats": {
+      "variants": {
+        "rf": {
+          "r2": 0.3972,
+          "rmse": 38.19,
+          "bias": 0.45,
+          "bias_by_bin": {
+            "low": {
+              "n": 10943,
+              "bias": 33.8247184753418,
+              "rmse": 37.678653717041016
+            },
+            "medium": {
+              "n": 65093,
+              "bias": 13.176800727844238,
+              "rmse": 26.198474884033203
+            },
+            "high": {
+              "n": 33855,
+              "bias": -34.814327239990234,
+              "rmse": 54.37526321411133
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.4011,
+          "rmse": 38.07,
+          "bias": 0.14,
+          "bias_by_bin": {
+            "low": {
+              "n": 10943,
+              "bias": 31.838891983032227,
+              "rmse": 36.25870895385742
+            },
+            "medium": {
+              "n": 65093,
+              "bias": 12.17149543762207,
+              "rmse": 26.593557357788086
+            },
+            "high": {
+              "n": 33855,
+              "bias": -33.23155975341797,
+              "rmse": 54.03667068481445
+            }
+          }
+        },
+        "rf_log_duan": {
+          "r2": 0.3886,
+          "rmse": 38.47,
+          "bias": -4.08,
+          "bias_by_bin": {
+            "low": {
+              "n": 10943,
+              "bias": 27.480201721191406,
+              "rmse": 32.02388381958008
+            },
+            "medium": {
+              "n": 65093,
+              "bias": 8.848535537719727,
+              "rmse": 24.543222427368164
+            },
+            "high": {
+              "n": 33855,
+              "bias": -39.13881301879883,
+              "rmse": 57.55992889404297
+            }
+          }
+        },
+        "rf_calibrated": {
+          "r2": 0.3953,
+          "rmse": 38.25,
+          "bias": 0.01,
+          "bias_by_bin": {
+            "low": {
+              "n": 10943,
+              "bias": 31.710613250732422,
+              "rmse": 36.13946533203125
+            },
+            "medium": {
+              "n": 65093,
+              "bias": 12.384078979492188,
+              "rmse": 26.645965576171875
+            },
+            "high": {
+              "n": 33855,
+              "bias": -34.04197311401367,
+              "rmse": 54.43217086791992
+            }
+          }
+        }
+      },
+      "best_by_rmse": "hist_gbr",
+      "best_by_high_bias": "hist_gbr"
+    },
+    "north_east": {
+      "variants": {
+        "rf": {
+          "r2": 0.4922,
+          "rmse": 57.97,
+          "bias": 0.54,
+          "bias_by_bin": {
+            "low": {
+              "n": 26603,
+              "bias": 56.69142150878906,
+              "rmse": 63.30582809448242
+            },
+            "medium": {
+              "n": 670261,
+              "bias": 37.6732063293457,
+              "rmse": 48.790321350097656
+            },
+            "high": {
+              "n": 1391913,
+              "bias": -18.408262252807617,
+              "rmse": 61.80928039550781
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.4872,
+          "rmse": 58.26,
+          "bias": -0.26,
+          "bias_by_bin": {
+            "low": {
+              "n": 26603,
+              "bias": 57.079071044921875,
+              "rmse": 63.03318405151367
+            },
+            "medium": {
+              "n": 670261,
+              "bias": 36.18160629272461,
+              "rmse": 47.811336517333984
+            },
+            "high": {
+              "n": 1391913,
+              "bias": -18.907129287719727,
+              "rmse": 62.580047607421875
+            }
+          }
+        },
+        "rf_log_duan": {
+          "r2": 0.4866,
+          "rmse": 58.29,
+          "bias": -5.92,
+          "bias_by_bin": {
+            "low": {
+              "n": 26603,
+              "bias": 49.65607833862305,
+              "rmse": 56.2882080078125
+            },
+            "medium": {
+              "n": 670261,
+              "bias": 31.64856719970703,
+              "rmse": 43.504695892333984
+            },
+            "high": {
+              "n": 1391913,
+              "bias": -25.071653366088867,
+              "rmse": 64.2387924194336
+            }
+          }
+        },
+        "rf_calibrated": {
+          "r2": 0.4931,
+          "rmse": 57.92,
+          "bias": -0.01,
+          "bias_by_bin": {
+            "low": {
+              "n": 26603,
+              "bias": 52.828094482421875,
+              "rmse": 60.47114181518555
+            },
+            "medium": {
+              "n": 670261,
+              "bias": 35.25970458984375,
+              "rmse": 47.81995391845703
+            },
+            "high": {
+              "n": 1391913,
+              "bias": -18.00577163696289,
+              "rmse": 62.155704498291016
+            }
+          }
+        }
+      },
+      "best_by_rmse": "rf_calibrated",
+      "best_by_high_bias": "rf_calibrated"
+    },
+    "himalaya_west": {
+      "variants": {
+        "rf": {
+          "r2": 0.3939,
+          "rmse": 67.41,
+          "bias": -0.59,
+          "bias_by_bin": {
+            "low": {
+              "n": 6071,
+              "bias": 77.26995849609375,
+              "rmse": 83.5172119140625
+            },
+            "medium": {
+              "n": 51447,
+              "bias": 52.899600982666016,
+              "rmse": 64.59233856201172
+            },
+            "high": {
+              "n": 169499,
+              "bias": -19.61739158630371,
+              "rmse": 67.59577941894531
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.3849,
+          "rmse": 67.9,
+          "bias": -2.09,
+          "bias_by_bin": {
+            "low": {
+              "n": 6071,
+              "bias": 75.83907318115234,
+              "rmse": 82.2633285522461
+            },
+            "medium": {
+              "n": 51447,
+              "bias": 51.15255355834961,
+              "rmse": 63.567222595214844
+            },
+            "high": {
+              "n": 169499,
+              "bias": -21.046552658081055,
+              "rmse": 68.60263061523438
+            }
+          }
+        },
+        "rf_log_duan": {
+          "r2": 0.3829,
+          "rmse": 68.02,
+          "bias": -8.44,
+          "bias_by_bin": {
+            "low": {
+              "n": 6071,
+              "bias": 65.6134262084961,
+              "rmse": 72.62327575683594
+            },
+            "medium": {
+              "n": 51447,
+              "bias": 43.750343322753906,
+              "rmse": 57.480533599853516
+            },
+            "high": {
+              "n": 169499,
+              "bias": -26.930347442626953,
+              "rmse": 70.74037170410156
+            }
+          }
+        },
+        "rf_calibrated": {
+          "r2": 0.3928,
+          "rmse": 67.46,
+          "bias": -0.03,
+          "bias_by_bin": {
+            "low": {
+              "n": 6071,
+              "bias": 75.52546691894531,
+              "rmse": 82.37506103515625
+            },
+            "medium": {
+              "n": 51447,
+              "bias": 52.05662536621094,
+              "rmse": 64.6134262084961
+            },
+            "high": {
+              "n": 169499,
+              "bias": -18.545955657958984,
+              "rmse": 67.71743774414062
+            }
+          }
+        }
+      },
+      "best_by_rmse": "rf",
+      "best_by_high_bias": "rf_calibrated"
+    }
+  },
+  "step6_himalaya": {
+    "forest_slope_gt30_by_region": {
+      "western_ghats": {
+        "forest_px_total": 1100985,
+        "forest_px_slope_gt30": 12765,
+        "frac_slope_gt30": 0.0116
+      },
+      "moist_deciduous": {
+        "forest_px_total": 1402544,
+        "forest_px_slope_gt30": 1698,
+        "frac_slope_gt30": 0.0012
+      },
+      "dry_deciduous": {
+        "forest_px_total": 766104,
+        "forest_px_slope_gt30": 134,
+        "frac_slope_gt30": 0.0002
+      },
+      "northern_western_ghats": {
+        "forest_px_total": 756048,
+        "forest_px_slope_gt30": 2699,
+        "frac_slope_gt30": 0.0036
+      },
+      "north_east": {
+        "forest_px_total": 5856430,
+        "forest_px_slope_gt30": 238130,
+        "frac_slope_gt30": 0.0407
+      },
+      "himalaya_west": {
+        "forest_px_total": 901511,
+        "forest_px_slope_gt30": 108330,
+        "frac_slope_gt30": 0.1202
+      }
+    },
+    "himalaya_by_slope": {
+      "<10": {
+        "n": 53045,
+        "r2": 0.4285,
+        "rmse": 62.43,
+        "bias": 0.25
+      },
+      "10-20": {
+        "n": 95514,
+        "r2": 0.3684,
+        "rmse": 66.31,
+        "bias": 0.17
+      },
+      "20-30": {
+        "n": 70268,
+        "r2": 0.3672,
+        "rmse": 70.94,
+        "bias": -1.43
+      }
+    },
+    "himalaya_by_elevation": {
+      "<1000m": {
+        "n": 55831,
+        "r2": 0.4242,
+        "rmse": 62.86,
+        "bias": -2.35
+      },
+      "1000-2000m": {
+        "n": 104262,
+        "r2": 0.3444,
+        "rmse": 66.7,
+        "bias": -0.34
+      },
+      "2000-3000m": {
+        "n": 58624,
+        "r2": 0.3535,
+        "rmse": 71.63,
+        "bias": 0.4
+      },
+      ">3000m": {
+        "n": 8300,
+        "r2": 0.4137,
+        "rmse": 74.64,
+        "bias": 1.1
+      }
+    }
+  },
+  "step7_mosaics": {
+    "western_ghats": {
+      "tiles_predicted": 15,
+      "has_agb_std": true,
+      "agb_min": 14.14,
+      "agb_mean": 108.1,
+      "agb_max": 367.98,
+      "forest_area_km2": 66545.2,
+      "total_carbon_mt_c": 338.21,
+      "total_co2e_mt": 1241.25,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_biomass_mosaic_v4.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_biomass_preview_v4.png"
+    },
+    "moist_deciduous": {
+      "tiles_predicted": 20,
+      "has_agb_std": true,
+      "agb_min": 28.2,
+      "agb_mean": 81.4,
+      "agb_max": 224.02,
+      "forest_area_km2": 81618.4,
+      "total_carbon_mt_c": 312.3,
+      "total_co2e_mt": 1146.13,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_biomass_mosaic_v4.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_biomass_preview_v4.png"
+    },
+    "dry_deciduous": {
+      "tiles_predicted": 16,
+      "has_agb_std": false,
+      "agb_min": 3.8,
+      "agb_mean": 79.61,
+      "agb_max": 250.27,
+      "forest_area_km2": 44411.3,
+      "total_carbon_mt_c": 166.14,
+      "total_co2e_mt": 609.75,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_biomass_mosaic_v4.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_biomass_preview_v4.png"
+    },
+    "northern_western_ghats": {
+      "tiles_predicted": 10,
+      "has_agb_std": false,
+      "agb_min": 19.45,
+      "agb_mean": 85.65,
+      "agb_max": 360.06,
+      "forest_area_km2": 44125.5,
+      "total_carbon_mt_c": 177.97,
+      "total_co2e_mt": 653.14,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\northern_western_ghats\\outputs\\northern_western_ghats_biomass_mosaic_v4.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\northern_western_ghats\\outputs\\northern_western_ghats_biomass_preview_v4.png"
+    },
+    "north_east": {
+      "tiles_predicted": 41,
+      "has_agb_std": true,
+      "agb_min": 12.78,
+      "agb_mean": 156.77,
+      "agb_max": 448.38,
+      "forest_area_km2": 329745.7,
+      "total_carbon_mt_c": 2424.34,
+      "total_co2e_mt": 8897.33,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\north_east\\outputs\\north_east_biomass_mosaic_v4.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\north_east\\outputs\\north_east_biomass_preview_v4.png"
+    },
+    "himalaya_west": {
+      "tiles_predicted": 9,
+      "has_agb_std": true,
+      "agb_min": 33.67,
+      "agb_mean": 166.17,
+      "agb_max": 459.19,
+      "forest_area_km2": 48643.6,
+      "total_carbon_mt_c": 379.61,
+      "total_co2e_mt": 1393.17,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\himalaya_west\\outputs\\himalaya_west_biomass_mosaic_v4.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\himalaya_west\\outputs\\himalaya_west_biomass_preview_v4.png"
+    }
+  },
+  "step7_combined": {
+    "combined_mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\india_combined_biomass_mosaic_v4.tif",
+    "combined_preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\india_combined_biomass_preview_v4.png",
+    "overlap_tiles": {},
+    "total_forest_area_km2": 615089.7,
+    "total_carbon_mt_c": 3798.57,
+    "total_co2e_mt": 13940.77
+  },
+  "best_model_paths": {
+    "western_ghats": "c:\\Users\\estha\\Downloads\\skill\\india\\models\\western_ghats_v4_best.joblib",
+    "moist_deciduous": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\models\\moist_deciduous_v4_best.joblib",
+    "dry_deciduous": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\models\\dry_deciduous_v4_best.joblib",
+    "northern_western_ghats": "c:\\Users\\estha\\Downloads\\skill\\india\\northern_western_ghats\\models\\northern_western_ghats_v4_best.joblib",
+    "north_east": "c:\\Users\\estha\\Downloads\\skill\\india\\north_east\\models\\north_east_v4_best.joblib",
+    "himalaya_west": "c:\\Users\\estha\\Downloads\\skill\\india\\himalaya_west\\models\\himalaya_west_v4_best.joblib"
+  },
+  "v3_reference": {},
+  "issues": [
+    [
+      "LOW",
+      "western_ghats: N08_E75_gedi.csv is empty (0 GEDI rows)"
+    ],
+    [
+      "LOW",
+      "western_ghats: N09_E75_gedi.csv is empty (0 GEDI rows)"
+    ],
+    [
+      "LOW",
+      "moist_deciduous: N18_E85_gedi.csv is empty (0 GEDI rows)"
+    ]
+  ]
+}

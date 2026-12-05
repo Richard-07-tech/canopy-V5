@@ -1,0 +1,683 @@
+{
+  "v3_summary": {
+    "western_ghats": {
+      "v2_cv": {
+        "r2": 0.3690835205526337,
+        "rmse_mg_ha": 45.703258102074564,
+        "bias_mg_ha": 1.9031020907413663,
+        "baseline_rmse_mg_ha": 57.659847033438815,
+        "n_samples": 61061,
+        "n_blocks": 24,
+        "tiers": {
+          "Low (<50)": {
+            "n": 1236,
+            "bias": 53.87284921881778,
+            "rmse": 57.827489830371526
+          },
+          "Medium (50-120)": {
+            "n": 37030,
+            "bias": 19.74261218498237,
+            "rmse": 32.19912098992572
+          },
+          "High (>120)": {
+            "n": 22795,
+            "bias": -29.89473367324402,
+            "rmse": 61.07114931809743
+          }
+        },
+        "top5_features": [
+          [
+            "elevation",
+            0.083
+          ],
+          [
+            "s2_dry_B4",
+            0.0827
+          ],
+          [
+            "s2_dry_B12",
+            0.0818
+          ],
+          [
+            "slope",
+            0.0791
+          ],
+          [
+            "s2_dry_NDVI",
+            0.0682
+          ]
+        ]
+      },
+      "v3_cv": {
+        "r2": 0.3690835205526337,
+        "rmse_mg_ha": 45.703258102074564,
+        "bias_mg_ha": 1.9031020907413663,
+        "baseline_rmse_mg_ha": 57.659847033438815,
+        "n_samples": 61061,
+        "n_blocks": 24,
+        "best_fold": {
+          "fold": 3,
+          "n": 12347,
+          "r2": 0.47761228548256396,
+          "rmse": 45.86732357045969,
+          "bias": -5.4701026132743635
+        },
+        "worst_fold": {
+          "fold": 2,
+          "n": 12411,
+          "r2": 0.24491530236725523,
+          "rmse": 45.77180091637592,
+          "bias": 7.195671537103461
+        },
+        "tiers": {
+          "Low (<50)": {
+            "n": 1236,
+            "bias": 53.87284921881779,
+            "rmse": 57.827489830371526
+          },
+          "Medium (50-120)": {
+            "n": 37030,
+            "bias": 19.74261218498237,
+            "rmse": 32.19912098992572
+          },
+          "High (>120)": {
+            "n": 22795,
+            "bias": -29.89473367324402,
+            "rmse": 61.07114931809743
+          }
+        },
+        "top5_features": [
+          [
+            "elevation",
+            0.083
+          ],
+          [
+            "s2_dry_B4",
+            0.0827
+          ],
+          [
+            "s2_dry_B12",
+            0.0818
+          ],
+          [
+            "slope",
+            0.0791
+          ],
+          [
+            "s2_dry_NDVI",
+            0.0682
+          ]
+        ]
+      }
+    },
+    "moist_deciduous": {
+      "v2_cv": {
+        "r2": 0.3613239795648412,
+        "rmse_mg_ha": 28.871266140294072,
+        "bias_mg_ha": -0.035083758989698934,
+        "baseline_rmse_mg_ha": 36.874863880362696,
+        "n_samples": 12646,
+        "n_blocks": 16,
+        "tiers": {
+          "Low (<50)": {
+            "n": 1340,
+            "bias": 24.65959728347061,
+            "rmse": 27.324485800822757
+          },
+          "Medium (50-120)": {
+            "n": 8775,
+            "bias": 6.867845050575155,
+            "rmse": 20.27463845413794
+          },
+          "High (>120)": {
+            "n": 2531,
+            "bias": -37.04182927492348,
+            "rmse": 48.41841767028298
+          }
+        },
+        "top5_features": [
+          [
+            "elevation",
+            0.1007
+          ],
+          [
+            "s2_dry_B12",
+            0.0974
+          ],
+          [
+            "temp_mean_c",
+            0.0842
+          ],
+          [
+            "slope",
+            0.0735
+          ],
+          [
+            "s2_dry_B11",
+            0.0651
+          ]
+        ]
+      },
+      "v3_cv": {
+        "r2": 0.3613239795648412,
+        "rmse_mg_ha": 28.871266140294072,
+        "bias_mg_ha": -0.03508375898969908,
+        "baseline_rmse_mg_ha": 36.874863880362696,
+        "n_samples": 12646,
+        "n_blocks": 16,
+        "best_fold": {
+          "fold": 3,
+          "n": 2613,
+          "r2": 0.4190321859099354,
+          "rmse": 26.370898932497486,
+          "bias": -0.8376327563713525
+        },
+        "worst_fold": {
+          "fold": 5,
+          "n": 2493,
+          "r2": 0.22966520397295154,
+          "rmse": 22.138617357204424,
+          "bias": 6.011159883070243
+        },
+        "tiers": {
+          "Low (<50)": {
+            "n": 1340,
+            "bias": 24.65959728347061,
+            "rmse": 27.324485800822753
+          },
+          "Medium (50-120)": {
+            "n": 8775,
+            "bias": 6.867845050575155,
+            "rmse": 20.27463845413794
+          },
+          "High (>120)": {
+            "n": 2531,
+            "bias": -37.04182927492348,
+            "rmse": 48.41841767028298
+          }
+        },
+        "top5_features": [
+          [
+            "elevation",
+            0.1007
+          ],
+          [
+            "s2_dry_B12",
+            0.0974
+          ],
+          [
+            "temp_mean_c",
+            0.0842
+          ],
+          [
+            "slope",
+            0.0735
+          ],
+          [
+            "s2_dry_B11",
+            0.0651
+          ]
+        ]
+      }
+    },
+    "dry_deciduous": {
+      "v2_cv": {
+        "r2": 0.28548098717687975,
+        "rmse_mg_ha": 33.30565019848199,
+        "bias_mg_ha": 1.0307125674110518,
+        "baseline_rmse_mg_ha": 40.3860792408551,
+        "n_samples": 6669,
+        "n_blocks": 16,
+        "tiers": {
+          "Low (<50)": {
+            "n": 869,
+            "bias": 33.90355774155635,
+            "rmse": 38.103992715222844
+          },
+          "Medium (50-120)": {
+            "n": 4587,
+            "bias": 5.889140018351848,
+            "rmse": 22.1874841590224
+          },
+          "High (>120)": {
+            "n": 1213,
+            "bias": -40.8918836187371,
+            "rmse": 56.54139215167225
+          }
+        },
+        "top5_features": [
+          [
+            "rain_annual_mm",
+            0.1534
+          ],
+          [
+            "temp_mean_c",
+            0.1067
+          ],
+          [
+            "elevation",
+            0.0717
+          ],
+          [
+            "s2_mon_B4",
+            0.0506
+          ],
+          [
+            "slope",
+            0.0502
+          ]
+        ]
+      },
+      "v3_cv": {
+        "r2": 0.28548098717687975,
+        "rmse_mg_ha": 33.30565019848199,
+        "bias_mg_ha": 1.0307125674110516,
+        "baseline_rmse_mg_ha": 40.3860792408551,
+        "n_samples": 6669,
+        "n_blocks": 16,
+        "best_fold": {
+          "fold": 5,
+          "n": 1293,
+          "r2": 0.38474780618824234,
+          "rmse": 31.18516059900732,
+          "bias": -0.7629471724479189
+        },
+        "worst_fold": {
+          "fold": 3,
+          "n": 1318,
+          "r2": -0.05797580471619446,
+          "rmse": 21.76752254720439,
+          "bias": -5.45010520609411
+        },
+        "tiers": {
+          "Low (<50)": {
+            "n": 869,
+            "bias": 33.90355774155635,
+            "rmse": 38.10399271522284
+          },
+          "Medium (50-120)": {
+            "n": 4587,
+            "bias": 5.889140018351848,
+            "rmse": 22.1874841590224
+          },
+          "High (>120)": {
+            "n": 1213,
+            "bias": -40.8918836187371,
+            "rmse": 56.541392151672255
+          }
+        },
+        "top5_features": [
+          [
+            "rain_annual_mm",
+            0.1534
+          ],
+          [
+            "temp_mean_c",
+            0.1067
+          ],
+          [
+            "elevation",
+            0.0717
+          ],
+          [
+            "s2_mon_B4",
+            0.0506
+          ],
+          [
+            "slope",
+            0.0502
+          ]
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "overall": {
+      "r2": 0.3955316870717903,
+      "rmse": 42.69606444767829,
+      "bias": 0.6153809519111021
+    },
+    "breakdown": {
+      "western_ghats": {
+        "pooled_r2": 0.37023518924789633,
+        "pooled_rmse": 45.66152591156425,
+        "pooled_bias": 1.6734898950876305,
+        "local_r2": 0.3690835205526337,
+        "local_rmse": 45.703258102074564
+      },
+      "moist_deciduous": {
+        "pooled_r2": 0.3169524577051558,
+        "pooled_rmse": 29.857331592016795,
+        "pooled_bias": -2.4839223694584343,
+        "local_r2": 0.3613239795648412,
+        "local_rmse": 28.871266140294072
+      },
+      "dry_deciduous": {
+        "pooled_r2": 0.23332559228753935,
+        "pooled_rmse": 34.499794235729716,
+        "pooled_bias": -3.195595263003096,
+        "local_r2": 0.28548098717687975,
+        "local_rmse": 33.30565019848199
+      }
+    },
+    "path": "c:\\Users\\estha\\Downloads\\skill\\india\\models\\pooled_all_regions_v3.joblib"
+  },
+  "cross_region": [
+    {
+      "train": "western_ghats",
+      "test": "moist_deciduous",
+      "r2": 0.23554643865209646,
+      "rmse": 31.586468959547766,
+      "bias": 4.8777496296971545
+    },
+    {
+      "train": "western_ghats",
+      "test": "dry_deciduous",
+      "r2": 0.10292111651728675,
+      "rmse": 37.31868555951772,
+      "bias": -1.950334301558324
+    },
+    {
+      "train": "moist_deciduous",
+      "test": "western_ghats",
+      "r2": 0.045907356848908676,
+      "rmse": 56.20261192263979,
+      "bias": -19.37103658680331
+    },
+    {
+      "train": "moist_deciduous",
+      "test": "dry_deciduous",
+      "r2": -0.014237641148903801,
+      "rmse": 39.680842443680206,
+      "bias": -1.3555132234305205
+    },
+    {
+      "train": "dry_deciduous",
+      "test": "western_ghats",
+      "r2": -0.17851442174975474,
+      "rmse": 62.463839585352396,
+      "bias": -25.47454415434364
+    },
+    {
+      "train": "dry_deciduous",
+      "test": "moist_deciduous",
+      "r2": -0.16904677925441258,
+      "rmse": 39.06083021658981,
+      "bias": -14.646023250551268
+    }
+  ],
+  "bias_experiment": {
+    "western_ghats": {
+      "best_by_rmse": "hist_gbr",
+      "best_by_high_bias": "rf",
+      "variants": {
+        "rf": {
+          "r2": 0.3690835205526337,
+          "rmse": 45.703258102074564,
+          "bias": 1.9031020907413663,
+          "tiers": {
+            "Low (<50)": {
+              "n": 1236,
+              "bias": 53.87284921881778,
+              "rmse": 57.827489830371526
+            },
+            "Medium (50-120)": {
+              "n": 37030,
+              "bias": 19.74261218498237,
+              "rmse": 32.19912098992572
+            },
+            "High (>120)": {
+              "n": 22795,
+              "bias": -29.89473367324402,
+              "rmse": 61.07114931809743
+            }
+          }
+        },
+        "log_rf": {
+          "r2": 0.36022880820969705,
+          "rmse": 46.02285599909004,
+          "bias": -6.439402835027327,
+          "tiers": {
+            "Low (<50)": {
+              "n": 1236,
+              "bias": 44.421627550814854,
+              "rmse": 48.02463428077834
+            },
+            "Medium (50-120)": {
+              "n": 37030,
+              "bias": 12.694462642773496,
+              "rmse": 25.762654101636368
+            },
+            "High (>120)": {
+              "n": 22795,
+              "bias": -40.27977450424713,
+              "rmse": 66.86194425100362
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.37352021814571945,
+          "rmse": 45.54227857419394,
+          "bias": 0.45468010201932496,
+          "tiers": {
+            "Low (<50)": {
+              "n": 1236,
+              "bias": 50.25246839424875,
+              "rmse": 54.61736771850843
+            },
+            "Medium (50-120)": {
+              "n": 37030,
+              "bias": 17.76735604928701,
+              "rmse": 31.204365553140693
+            },
+            "High (>120)": {
+              "n": 22795,
+              "bias": -30.369555767974877,
+              "rmse": 61.74437958269769
+            }
+          }
+        }
+      },
+      "path": "c:\\Users\\estha\\Downloads\\skill\\india\\models\\western_ghats_v3_best.joblib"
+    },
+    "moist_deciduous": {
+      "best_by_rmse": "rf",
+      "best_by_high_bias": "rf",
+      "variants": {
+        "rf": {
+          "r2": 0.3613239795648413,
+          "rmse": 28.871266140294072,
+          "bias": -0.035083758989698934,
+          "tiers": {
+            "Low (<50)": {
+              "n": 1340,
+              "bias": 24.65959728347061,
+              "rmse": 27.324485800822757
+            },
+            "Medium (50-120)": {
+              "n": 8775,
+              "bias": 6.867845050575155,
+              "rmse": 20.27463845413794
+            },
+            "High (>120)": {
+              "n": 2531,
+              "bias": -37.04182927492348,
+              "rmse": 48.41841767028298
+            }
+          }
+        },
+        "log_rf": {
+          "r2": 0.3494736109552904,
+          "rmse": 29.13788226966203,
+          "bias": -4.637270966106748,
+          "tiers": {
+            "Low (<50)": {
+              "n": 1340,
+              "bias": 20.720334620939944,
+              "rmse": 23.363253523945946
+            },
+            "Medium (50-120)": {
+              "n": 8775,
+              "bias": 2.272153012575939,
+              "rmse": 18.811876896900507
+            },
+            "High (>120)": {
+              "n": 2531,
+              "bias": -42.01751075258764,
+              "rmse": 52.21250603939437
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.33365467254298875,
+          "rmse": 29.490029243988047,
+          "bias": -1.2082869468779525,
+          "tiers": {
+            "Low (<50)": {
+              "n": 1340,
+              "bias": 23.883989444925017,
+              "rmse": 26.61784130460339
+            },
+            "Medium (50-120)": {
+              "n": 8775,
+              "bias": 5.574239172168314,
+              "rmse": 20.749146494989294
+            },
+            "High (>120)": {
+              "n": 2531,
+              "bias": -38.00809613678193,
+              "rmse": 49.774146598294834
+            }
+          }
+        }
+      },
+      "path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\models\\moist_deciduous_v3_best.joblib"
+    },
+    "dry_deciduous": {
+      "best_by_rmse": "rf",
+      "best_by_high_bias": "hist_gbr",
+      "variants": {
+        "rf": {
+          "r2": 0.28548098717687975,
+          "rmse": 33.30565019848199,
+          "bias": 1.0307125674110504,
+          "tiers": {
+            "Low (<50)": {
+              "n": 869,
+              "bias": 33.90355774155635,
+              "rmse": 38.10399271522284
+            },
+            "Medium (50-120)": {
+              "n": 4587,
+              "bias": 5.88914001835185,
+              "rmse": 22.1874841590224
+            },
+            "High (>120)": {
+              "n": 1213,
+              "bias": -40.8918836187371,
+              "rmse": 56.54139215167225
+            }
+          }
+        },
+        "log_rf": {
+          "r2": 0.2745825465651104,
+          "rmse": 33.55869174345329,
+          "bias": -6.183488971189971,
+          "tiers": {
+            "Low (<50)": {
+              "n": 869,
+              "bias": 27.52658383960696,
+              "rmse": 31.556533825804937
+            },
+            "Medium (50-120)": {
+              "n": 4587,
+              "bias": -1.1985766109446816,
+              "rmse": 20.221874419736174
+            },
+            "High (>120)": {
+              "n": 1213,
+              "bias": -49.18418663732985,
+              "rmse": 62.70512673406195
+            }
+          }
+        },
+        "hist_gbr": {
+          "r2": 0.22827038050908321,
+          "rmse": 34.61334779728512,
+          "bias": 1.7143020990402358,
+          "tiers": {
+            "Low (<50)": {
+              "n": 869,
+              "bias": 30.535051428925605,
+              "rmse": 36.947423809425295
+            },
+            "Medium (50-120)": {
+              "n": 4587,
+              "bias": 6.172203975822127,
+              "rmse": 26.078194444919138
+            },
+            "High (>120)": {
+              "n": 1213,
+              "bias": -35.79074907694404,
+              "rmse": 55.111723677582525
+            }
+          }
+        }
+      },
+      "path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\models\\dry_deciduous_v3_best.joblib"
+    }
+  },
+  "nilgiri_reconciliation": {
+    "old_prototype_mean": 59.07,
+    "a_local_v2_filters_mean": 134.36812789607674,
+    "a_local_n_cells": 15064,
+    "b_quality_degrade_only_all_land": 98.70470615083725,
+    "b_quality_degrade_forest_only": 122.35002737482195,
+    "c_v3_best_pred_mean": 117.90673828125,
+    "c_v3_best_model_type": "hist_gbr"
+  },
+  "mosaics_v3": {
+    "western_ghats": {
+      "model_type": "hist_gbr",
+      "forest_pixels": 208392,
+      "forest_area_km2": 12762.8,
+      "forest_area_ha": 1276276.0,
+      "agb_min": 15.29,
+      "agb_mean": 112.96,
+      "agb_max": 385.14,
+      "total_carbon_mt": 67.76,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_biomass_mosaic_v3.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_preview_v3.png"
+    },
+    "moist_deciduous": {
+      "model_type": "rf",
+      "forest_pixels": 93374,
+      "forest_area_km2": 5468.2,
+      "forest_area_ha": 546818.0,
+      "agb_min": 45.12,
+      "agb_mean": 80.54,
+      "agb_max": 240.68,
+      "total_carbon_mt": 20.7,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_biomass_mosaic_v3.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_preview_v3.png"
+    },
+    "dry_deciduous": {
+      "model_type": "rf",
+      "forest_pixels": 42829,
+      "forest_area_km2": 2490.1,
+      "forest_area_ha": 249014.0,
+      "agb_min": 15.41,
+      "agb_mean": 73.91,
+      "agb_max": 265.57,
+      "total_carbon_mt": 8.65,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_biomass_mosaic_v3.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_preview_v3.png"
+    }
+  },
+  "issues": [
+    [
+      "HIGH",
+      "Only 4 full tiles exist locally across all 3 regions (same 4 tiles as v2; 47 tiles still pending export/download)."
+    ]
+  ]
+}

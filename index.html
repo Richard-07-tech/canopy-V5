@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canopy: forest biomass and carbon stock monitoring for the Western Ghats</title>
+<meta name="description" content="Canopy maps aboveground biomass, carbon stock and canopy density across 64,753 forest cells in the Nilgiri Biosphere Reserve with FastAPI, React, Leaflet and Random Forest v4.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Canopy: forest biomass and carbon stock monitoring">
+<meta property="og:description" content="High-resolution aboveground biomass, carbon stock and canopy density across the Nilgiri Biosphere Reserve at 250 m resolution.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<!-- <link rel="canonical" href="https://canopy.example/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+
+<style>
+  /* Hero collage visual surface & Canopy point card (matches assets/layout/hero-collage.html) */
+  .hero__art {
+    background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 76%, #dafa9c), transparent 72%),
+      radial-gradient(65% 55% at 92% 96%, color-mix(in oklab, var(--ground-bg) 82%, #1f7a4d), transparent 72%),
+      var(--ground-bg);
+  }
+  .d-win { background: #141715; color: #eceef0; border-radius: 6px; overflow: hidden; font: 400 14px/1.4 var(--font-text);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 28px 64px -24px rgb(0 0 0 / .75); text-align: left; }
+  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); font-size: 13px; color: #9aa29c; }
+  .d-win__dots { display: flex; gap: 6px; }
+  .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #363c38; }
+  .d-win__body { display: grid; grid-template-columns: 148px 1fr; min-height: 430px; }
+  .d-side { padding: 14px 10px; border-right: 1px solid rgb(255 255 255 / .08); display: grid; align-content: start; gap: 2px; font-size: 13px; color: #9aa29c; }
+  .d-side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 4px; }
+  .d-side > span.is-on { background: rgb(218 250 156 / .14); color: #dafa9c; font-weight: 500; }
+  .d-side > span i { width: 12px; height: 12px; border-radius: 3px; background: currentColor; opacity: .35; flex: none; }
+  .d-side .d-side__label { font-size: 13px; color: #6e7771; height: 26px; margin-top: 8px; }
+  .d-main { padding: 16px 18px; display: grid; align-content: start; gap: 12px; min-width: 0; }
+  .d-main__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .d-main__head h4 { font: 500 16px/1.2 var(--font-text); letter-spacing: -0.01em; margin: 0; color: #ffffff; }
+  .d-btn { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 4px; background: #dafa9c; color: #0f0f0f; font-size: 13px; font-weight: 500; }
+  .d-tabs { display: flex; gap: 4px; font-size: 13px; }
+  .d-tabs span { padding: 4px 10px; border-radius: 4px; color: #8c9690; }
+  .d-tabs span.is-on { background: rgb(255 255 255 / .09); color: #ffffff; font-weight: 500; }
+  .d-rows { display: grid; border-top: 1px solid rgb(255 255 255 / .08); }
+  .d-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 68px 86px; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; }
+  .d-row b { display: block; font-weight: 500; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d-row small { color: #8c9690; font-size: 13px; }
+  .d-row .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: #dce5de; }
+  .d-chip { justify-self: end; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 13px; font-weight: 500; background: rgb(218 250 156 / .14); color: #dafa9c; white-space: nowrap; }
+  .d-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .d-chip--low { background: rgb(250 204 21 / .14); color: #facc15; }
+  .d-card { background: #ffffff; color: #141715; border-radius: 6px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text); text-align: left;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 44px -18px rgb(0 0 0 / .55); }
+  .d-card h5 { margin: 0; font: 500 14px/1.3 var(--font-text); color: #141715; }
+  .d-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .d-card .d-chip { background: #e7f4ec; color: #17673f; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 304px; z-index: 2; }
+  .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .d-note__line:first-of-type { border-top: 0; }
+  .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
+  .d-note__line b { font-weight: 500; color: #141715; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
+  .d-cell-dot { width: 22px; height: 22px; border-radius: 3px; display: block; border: 1px solid rgb(255 255 255 / .12); }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+  @media (max-width: 639px) {
+    .d-win__body { grid-template-columns: 1fr; min-height: 0; }
+    .d-side, .d-tabs, .d-row:nth-of-type(n+2) { display: none; }
+    .d-main { padding: 12px 14px; gap: 8px; }
+    .d-row { grid-template-columns: 24px minmax(0, 1fr) 86px; padding: 6px 2px; }
+    .d-row .num { display: none; }
+  }
+
+  /* App-frame section (#explorer) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-6); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); height: 500px; }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 56px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 540px; }
+    .app > .app__pane--list { max-height: 224px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); height: 420px; }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Leaflet-style spatial viewport inside app-frame right pane */
+  .map-pane { position: relative; width: 100%; height: 100%; background: #0c1711; color: #f1f5f2; font-family: var(--font-text); overflow: hidden; }
+  .map-pane__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map-pane__bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgb(12 23 17 / .88); border-bottom: 1px solid rgb(255 255 255 / .09); font-size: 13px; }
+  .map-pane__chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .map-pane__chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 3px; background: rgb(255 255 255 / .08); color: #dce5de; font-size: 13px; }
+  .map-pane__chip.is-on { background: rgb(218 250 156 / .16); color: #dafa9c; border: 1px solid rgb(218 250 156 / .35); }
+  .map-pane__readout { position: absolute; left: 16px; bottom: 16px; z-index: 2; width: min(312px, calc(100% - 32px)); padding: 14px 16px; background: rgb(15 19 16 / .94); border: 1px solid rgb(218 250 156 / .28); border-radius: 4px; }
+  .map-pane__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+  .map-pane__head b { font-weight: 500; color: #ffffff; }
+  .map-pane__status { font-family: var(--font-mono); font-size: 13px; color: #dafa9c; }
+  .map-pane__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .map-pane__kv span { display: block; font-size: 13px; color: #9aa79d; }
+  .map-pane__kv strong { display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: #ffffff; margin-top: 2px; }
+  .map-pane__legend { position: absolute; right: 16px; bottom: 16px; z-index: 2; padding: 8px 12px; background: rgb(15 19 16 / .9); border: 1px solid rgb(255 255 255 / .1); border-radius: 4px; font-size: 13px; color: #c7d1c9; }
+  .map-pane__bar-grad { width: 112px; height: 8px; border-radius: 2px; margin: 6px 0 4px; background: linear-gradient(90deg, #1b4332, #2d6a4f, #52b788, #dafa9c); }
+  .map-pane__scale { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 13px; color: #9aa79d; }
+  @media (max-width: 639px) { .map-pane__legend { display: none; } }
+
+  /* Features 2x2 panel heights */
+  #features .panel { --p-h: 280px; }
+  @media (max-width: 1279px) { #features .panel { --p-h: 212px; } }
+  @media (max-width: 639px) {
+    #features .panel { --p-h: 118px; }
+    #features .card--row { padding-top: var(--s-4); gap: var(--s-2); }
+    #features .ui-tg:nth-of-type(n+3) { display: none; }
+    #features .stage::after { display: none; }
+  }
+
+  /* Datasets + counter-rolls stats (single column aligned to column 8, zero off-grid edges) */
+  .stats-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); align-content: start; }
+  .stat-cell { border-top: 1px solid var(--line); padding-top: var(--s-3); display: grid; gap: var(--s-1); }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+
+  /* Pinned-chapters drawn UI windows */
+  .mo-pc__visual { margin: 0; }
+  .stage-card { width: 100%; height: 100%; min-height: 320px; padding: var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); }
+  .stage-card__top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: var(--s-3); font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .stage-card__tag { color: var(--accent); }
+  .stage-card__pre { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--ink); overflow: hidden; white-space: pre-wrap; }
+  .stage-card__pre .k { color: var(--accent); }
+  .stage-card__pre .m { color: var(--muted); }
+  .stage-card__foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s-3); font-size: 14px; color: var(--muted); }
+  @media (max-width: 1023px) {
+    .stage-card { min-height: 0; padding: var(--s-4); gap: var(--s-3); }
+    .stage-card__pre { font-size: 13px; line-height: 1.4; }
+    #workflow { --h: 2; }
+  }
+  @media (max-width: 639px) {
+    .stage-card { min-height: 220px; }
+    #workflow { min-height: calc(2 * 100lvh); }
+  }
+
+  /* API & Setup panels */
+  #api .panel { --p-h: 420px; }
+  #setup .panel { --p-h: 420px; }
+  #api .stage::after, #setup .stage::after { display: none; }
+  @media (max-width: 1023px) { #api .panel, #setup .panel { --p-h: 320px; } }
+  @media (max-width: 639px) {
+    #api .panel, #setup .panel { --p-h: 296px; }
+    #api .ui-code__pre, #setup .ui-term__screen { font-size: 12px; }
+  }
+
+  /* Architecture visual card beside FAQ */
+  .arch-card { padding: var(--s-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--ink); }
+  .arch-card__head { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: var(--s-3); margin-bottom: var(--s-3); color: var(--muted); }
+  .arch-card__head span:last-child { color: var(--accent); }
+  .arch-card pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  .arch-card .k { color: var(--accent); }
+  .arch-card .m { color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-split (re-dealt from nav-cards: no photographs), close close-type, footer footer-dark, rhythm space, buttons tonal, mark ring, ground sky, palette soot-pale-lime, type outfit, radius sharp
+     moments: counter-rolls (#datasets), pinned-chapters (#workflow) -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#explorer">Explorer</a></div>
+      <div class="nav__item"><a class="nav__link" href="#datasets">Datasets</a></div>
+      <div class="nav__item"><a class="nav__link" href="#api">API</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Canopy</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#setup">Start local setup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SCREEN 1: HERO (collage) -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Forest biomass monitoring for the Nilgiris</h1>
+        <p class="hero__lead">Canopy estimates aboveground biomass, carbon stock and canopy density across 64,753 forest cells in the Nilgiri Biosphere Reserve at 250 m resolution.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#setup">Start local setup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#api">Read API reference</a>
+        </div>
+        <p class="hero__proof">Built with FastAPI, React, Vite, Leaflet and Google Earth Engine.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Canopy spatial grid explorer showing Nilgiri forest cells and a point biomass prediction of 57.07 Mg/ha">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Canopy · Nilgiri Biosphere Reserve · 250 m grid</span></div>
+          <div class="d-win__body">
+            <div class="d-side">
+              <span class="is-on"><i></i>Biomass grid</span><span><i></i>Heatmap</span><span><i></i>Study box</span><span><i></i>API health</span>
+              <span class="d-side__label">Model</span><span><i></i>RF v4</span><span><i></i>cKDTree</span>
+            </div>
+            <div class="d-main">
+              <div class="d-main__head"><h4>Spatial grid cells</h4><span class="d-btn">Focus area</span></div>
+              <div class="d-tabs"><span class="is-on">Forest 64,753</span><span>All 97,344</span><span>250 m</span></div>
+              <div class="d-rows">
+                <div class="d-row"><span class="d-cell-dot" style="background:#2d6a4f"></span><div><b>Mudumalai Core</b><small>Canopy 87.3% · NDVI 0.87</small></div><span class="num">57.07</span><span class="d-chip">Forest</span></div>
+                <div class="d-row"><span class="d-cell-dot" style="background:#1b4332"></span><div><b>Silent Valley Ridge</b><small>Canopy 91.4% · NDVI 0.91</small></div><span class="num">84.12</span><span class="d-chip">Forest</span></div>
+                <div class="d-row"><span class="d-cell-dot" style="background:#40916c"></span><div><b>Bandipur Edge</b><small>Canopy 79.7% · NDVI 0.80</small></div><span class="num">62.45</span><span class="d-chip">Forest</span></div>
+                <div class="d-row"><span class="d-cell-dot" style="background:#d9c7a6"></span><div><b>Gudalur Meadow</b><small>Nearest forest 310 m</small></div><span class="num">0.00</span><span class="d-chip d-chip--low">Non-forest</span></div>
+                <div class="d-row"><span class="d-cell-dot" style="background:#52b788"></span><div><b>Moyar Valley</b><small>Canopy 72.1% · NDVI 0.72</small></div><span class="num">41.80</span><span class="d-chip">Forest</span></div>
+                <div class="d-row"><span class="d-cell-dot" style="background:#74c69d"></span><div><b>Sigur Plateau</b><small>Canopy 68.5% · NDVI 0.69</small></div><span class="num">38.90</span><span class="d-chip">Forest</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h5>Point estimate</h5><span class="d-chip" data-step data-step-at="4">200 OK</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>57.07 Mg/ha</b> aboveground biomass</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>26.82 t/ha</b> carbon · <b>98.44 t/ha</b> CO&#8322;e</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>87.3%</b> canopy · 81 m to grid cell</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SCREEN 2: APP-FRAME (#explorer) -->
+  <section class="section" id="explorer" aria-labelledby="explorer-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="explorer-h">Explore biomass across 64,753 forest cells. <span class="muted">Click any point for instant metrics.</span></h2>
+        <p class="measure">The Leaflet map toggles Google Satellite imagery, a canvas biomass heatmap and the dashed study boundary over the precomputed spatial grid.</p>
+      </div>
+      <div class="app ui" role="img" aria-label="Canopy web dashboard showing spatial query states on the left and the Nilgiri Biosphere Reserve biomass heatmap on the right">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Forest" data-work="Querying" data-done="200 OK">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Canopy <i>/</i> <b>Nilgiri Reserve</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Grid<em>64k</em></span>
+                <span class="ui-win__nav">Heatmap<em>250m</em></span>
+                <span class="ui-win__nav">Health<em>OK</em></span>
+                <span class="ui-win__label">Layers</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Satellite</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Boundary</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Zone</span><span>Query</span><span>State</span><span>Dist</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MC</span><span class="ui-win__who">Mudumalai</span><span class="ui-win__sub">57.07 Mg/ha · 87.3%</span><span class="ui-win__st is-done" data-st>200 OK</span><span class="ui-win__age">81m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SV</span><span class="ui-win__who">Silent Valley</span><span class="ui-win__sub">84.12 Mg/ha · 91.4%</span><span class="ui-win__st is-done" data-st>200 OK</span><span class="ui-win__age">44m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GM</span><span class="ui-win__who">Gudalur</span><span class="ui-win__sub">Non-forest cell</span><span class="ui-win__st is-you" data-st>422</span><span class="ui-win__age">310m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">OB</span><span class="ui-win__who">Outside box</span><span class="ui-win__sub">Focus study area</span><span class="ui-win__st" data-st>400</span><span class="ui-win__age">—</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">BE</span><span class="ui-win__who">Bandipur</span><span class="ui-win__sub">62.45 Mg/ha · 79.7%</span><span class="ui-win__st is-done" data-st>200 OK</span><span class="ui-win__age">62m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane">
+          <div class="map-pane" aria-hidden="true">
+            <svg class="map-pane__svg" viewBox="0 0 720 500" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="hm1" cx="46%" cy="44%" r="36%"><stop offset="0%" stop-color="#dafa9c" stop-opacity=".55"/><stop offset="55%" stop-color="#2d6a4f" stop-opacity=".35"/><stop offset="100%" stop-color="#0c1711" stop-opacity="0"/></radialGradient>
+                <radialGradient id="hm2" cx="66%" cy="32%" r="28%"><stop offset="0%" stop-color="#52b788" stop-opacity=".48"/><stop offset="65%" stop-color="#1b4332" stop-opacity=".28"/><stop offset="100%" stop-color="#0c1711" stop-opacity="0"/></radialGradient>
+                <radialGradient id="hm3" cx="34%" cy="62%" r="24%"><stop offset="0%" stop-color="#74c69d" stop-opacity=".4"/><stop offset="100%" stop-color="#0c1711" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="720" height="500" fill="#0c1711"/>
+              <path d="M0 110 Q180 70 360 130 T720 100 M0 210 Q200 170 400 225 T720 190 M0 320 Q220 280 430 330 T720 300 M0 420 Q240 390 460 430 T720 400" fill="none" stroke="#1e3528" stroke-width="1"/>
+              <path d="M120 0 Q150 250 110 500 M280 0 Q310 250 260 500 M460 0 Q430 250 480 500 M610 0 Q590 250 630 500" fill="none" stroke="#16291f" stroke-width="1"/>
+              <rect width="720" height="500" fill="url(#hm1)"/>
+              <rect width="720" height="500" fill="url(#hm2)"/>
+              <rect width="720" height="500" fill="url(#hm3)"/>
+              <rect x="76" y="72" width="568" height="356" fill="none" stroke="#52b788" stroke-width="2" stroke-dasharray="8 6"/>
+              <circle cx="342" cy="218" r="18" fill="#dafa9c" fill-opacity=".18" stroke="#dafa9c" stroke-width="1.5"/>
+              <circle cx="342" cy="218" r="5" fill="#dafa9c"/>
+            </svg>
+            <div class="map-pane__bar">
+              <div class="map-pane__chips">
+                <span class="map-pane__chip is-on">Biomass heatmap</span>
+                <span class="map-pane__chip is-on">Study boundary</span>
+                <span class="map-pane__chip">Satellite</span>
+              </div>
+              <span class="map-pane__status">v4_random_forest</span>
+            </div>
+            <div class="map-pane__readout">
+              <div class="map-pane__head"><b>Active forest cell</b><span class="map-pane__status">200 OK · 81 m</span></div>
+              <div class="map-pane__grid">
+                <div class="map-pane__kv"><span>Aboveground biomass</span><strong>57.07 Mg/ha</strong></div>
+                <div class="map-pane__kv"><span>Carbon stock</span><strong>26.82 t/ha</strong></div>
+                <div class="map-pane__kv"><span>CO&#8322; equivalent</span><strong>98.44 t/ha</strong></div>
+                <div class="map-pane__kv"><span>Canopy density</span><strong>87.3%</strong></div>
+              </div>
+            </div>
+            <div class="map-pane__legend">
+              <span>AGB (Mg/ha)</span>
+              <div class="map-pane__bar-grad"></div>
+              <div class="map-pane__scale"><span>10</span><span>60</span><span>120+</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS 3-4: FEATURES 2x2 (.g2, --h: 2) -->
+  <section class="section g2" id="features" style="--h: 2" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Built for fast spatial queries. <span class="muted">Layer controls, error states and indexed cells.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>Toggle satellite and biomass layers</h3>
+            <p>Switch Google Satellite imagery, the dynamic canvas heatmap and the dashed study boundary without reloading the viewport.</p>
+            <div class="panel panel--flush">
+              <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax: 28px; --ay: 36px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 5.5 8 9 2 5.5z"/><path d="m2 8.5 6 3.5 6-3.5"/><path d="m2 11.5 6 3.5 6-3.5"/></svg>
+                    <div class="ui-title">Map layers</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>4 of 5 on</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Google Satellite imagery</span><span class="ui-tg__sub">Base optical tiles</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Google Satellite imagery"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Biomass heatmap canvas</span><span class="ui-tg__sub">Viewport grid cells</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Biomass heatmap canvas"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Study area boundary</span><span class="ui-tg__sub">Emerald dashed frame</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Study area boundary"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Forest cells only</span><span class="ui-tg__sub">ESA WorldCover mask</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Forest cells only"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Non-forest distance</span><span class="ui-tg__sub">Nearest cell in meters</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Non-forest distance"><i></i></button></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="card card--row span-6">
+            <h3>Separate every query error state</h3>
+            <p>Distinct UI messages handle out-of-bounds clicks with Focus Area, non-forest points with nearest forest distance and backend health.</p>
+            <div class="panel panel--flush">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 410px; --ax: max(24px, 50% - 205px); --ay: calc(100% - 216px); --ay-sm: 16px" data-ui-loop>
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">200 OK · Forest cell<time>81 m</time></span><span class="ui-note__body">57.07 Mg/ha AGB · 26.82 t/ha carbon</span></span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">422</span><span class="ui-note__text"><span class="ui-note__title">Non-forest cell<time>310 m</time></span><span class="ui-note__body">Inside study box · nearest forest 310 m away</span></span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="4">400</span><span class="ui-note__text"><span class="ui-note__title">Outside study area<time>Reset</time></span><span class="ui-note__body">Point lies outside Nilgiri Reserve bounds</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Focus</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Index 97,344 precomputed cells</h3>
+          <p>FastAPI loads the 250 m Parquet grid into scipy.spatial.cKDTree at startup so point lookups return without running live inference.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max: 420px; --ax: max(24px, 50% - 210px); --ay: 36px; --ay-sm: 16px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="59" data-to="80" data-suffix="%">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top">
+                    <span class="ui-stat__label">Mean forest canopy density</span>
+                    <span class="ui-stat__range">64,753 cells</span>
+                  </div>
+                  <div class="ui-stat__line">
+                    <span class="ui-stat__num" data-stat-num>79.7%</span>
+                    <span class="ui-chip ui-chip--plain ui-stat__delta">59.07 Mg/ha</span>
+                    <span class="ui-stat__sub">mean AGB · 250 m grid</span>
+                  </div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="2" x="0" y="76" width="21" height="44"/><rect rx="2" x="29" y="64" width="21" height="56"/><rect rx="2" x="58" y="52" width="21" height="68"/><rect rx="2" x="87" y="42" width="21" height="78"/><rect rx="2" x="116" y="34" width="21" height="86"/><rect rx="2" x="145" y="24" width="21" height="96"/><rect rx="2" x="174" y="18" width="21" height="102"/><rect rx="2" x="204" y="22" width="21" height="98"/><rect rx="2" x="233" y="30" width="21" height="90"/><rect rx="2" x="262" y="38" width="21" height="82"/><rect rx="2" x="291" y="48" width="21" height="72"/><rect rx="2" x="320" y="58" width="21" height="62"/><rect rx="2" x="349" y="68" width="21" height="52"/><rect rx="2" x="378" y="78" width="21" height="42"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>15 Mg/ha</span><span>59 Mg/ha</span><span>110+ Mg/ha</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+
+        <article class="card card--row span-6">
+          <h3>Fuse five Earth observation sensors</h3>
+          <p>Google Earth Engine aligns GEDI LiDAR, Sentinel-2, Sentinel-1 SAR, NASADEM and ESA WorldCover into one Random Forest v4 grid.</p>
+          <div class="panel panel--flush">
+            <div class="dg" data-diagram><script type="application/json">{
+              "layout": "fanin",
+              "ground": "dots",
+              "alt": "GEDI LiDAR, Sentinel-2, Cloud Score+, Sentinel-1 SAR, NASADEM and ESA WorldCover feed Random Forest v4 and export the Parquet grid.",
+              "sources": [
+                {"label": "GEDI L4A", "icon": "ui:radar", "sub": "LiDAR AGBD"},
+                {"label": "Sentinel-2", "icon": "ui:layers", "sub": "Optical + NDVI"},
+                {"label": "Cloud Score+", "icon": "ui:shield-check", "sub": "QA mask"},
+                {"label": "Sentinel-1", "icon": "ui:radio", "sub": "SAR VV / VH"},
+                {"label": "NASADEM", "icon": "ui:mountain", "sub": "Slope + DEM"},
+                {"label": "WorldCover", "icon": "ui:trees", "sub": "10 m mask"}
+              ],
+              "target": {"label": "RF v4", "icon": "ui:cpu"},
+              "then": {"label": "Parquet grid", "icon": "ui:database", "meta": "250 m"}
+            }</script></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: DATASETS + COUNTER-ROLLS MOMENT (#datasets) -->
+  <section class="section" id="datasets" style="--hm: 2" aria-labelledby="datasets-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="datasets-h">Six Earth observation datasets. <span class="muted">Processed in Google Earth Engine.</span></h2>
+        <p class="measure">A validated Random Forest regressor trains on coincident GEDI L4A LiDAR footprints and multi-sensor bands across the Nilgiri Biosphere Reserve.</p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li><span class="rows__name">GEDI L4A<small>Ground-truth LiDAR aboveground biomass density (LARSE/GEDI/GEDI04_A_002)</small></span><span class="rows__value">NASA</span></li>
+          <li><span class="rows__name">Sentinel-2 SR<small>Optical surface reflectance B2, B3, B4, B8, B11, B12 and NDVI</small></span><span class="rows__value">ESA</span></li>
+          <li><span class="rows__name">Cloud Score+<small>QA cloud and cloud-shadow masking on harmonized optical scenes</small></span><span class="rows__value">Google</span></li>
+          <li><span class="rows__name">Sentinel-1 GRD<small>C-band SAR backscatter in VV and VH polarizations</small></span><span class="rows__value">ESA</span></li>
+          <li><span class="rows__name">NASADEM<small>Elevation and slope terrain features (NASA/NASADEM_HGT/001)</small></span><span class="rows__value">NASA JPL</span></li>
+          <li><span class="rows__name">ESA WorldCover v200<small>10 m land cover classification and active forest mask</small></span><span class="rows__value">ESA</span></li>
+        </ul>
+        <div class="span-6 start-7 stats-grid" data-moment="counter-rolls">
+          <div class="stat-cell"><p class="t-stat">97,344</p><p class="t-small muted">total grid cells at 250 m resolution</p></div>
+          <div class="stat-cell"><p class="t-stat">64,753</p><p class="t-small muted">active forest cells indexed in cKDTree</p></div>
+          <div class="stat-cell"><p class="t-stat">59.07</p><p class="t-small muted">mean forest AGB in Mg/ha</p></div>
+          <div class="stat-cell"><p class="t-stat">79.7%</p><p class="t-small muted">mean forest canopy density</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS 6-7: PINNED-CHAPTERS MOMENT (#workflow, 2 screens) -->
+  <section class="section" id="workflow" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="workflow-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="workflow-h">How Canopy runs from satellite to browser</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Acquire Google Earth Engine bands</h3>
+            <p>Backend scripts query Google Earth Engine for GEDI L4A footprints, Sentinel optical and SAR bands, NASADEM terrain and ESA WorldCover masks.</p>
+            <figure class="mo-pc__visual">
+              <div class="stage-card" role="img" aria-label="Google Earth Engine pipeline configuration in backend/config/config.yaml">
+                <div class="stage-card__top"><span>backend/config/config.yaml</span><span class="stage-card__tag">GEE Python API</span></div>
+                <pre class="stage-card__pre"><span class="k">study_region</span>: Nilgiri Biosphere Reserve
+<span class="k">grid_resolution_m</span>: 250
+<span class="k">datasets</span>:
+  - LARSE/GEDI/GEDI04_A_002
+  - COPERNICUS/S2_SR_HARMONIZED
+  - GOOGLE/CLOUD_SCORE_PLUS/V1
+  - COPERNICUS/S1_GRD
+  - NASA/NASADEM_HGT/001
+  - ESA/WorldCover/v200</pre>
+                <div class="stage-card__foot"><span>6 datasets aligned</span><span>Western Ghats</span></div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Train Random Forest v4</h3>
+            <p>The model fits coincident LiDAR biomass footprints, writes agb_model_final_v4.joblib and exports 97,344 precomputed cells to Parquet.</p>
+            <figure class="mo-pc__visual">
+              <div class="stage-card" role="img" aria-label="Trained Random Forest v4 model artifact and Parquet grid summary">
+                <div class="stage-card__top"><span>backend/models/agb_model_final_v4.joblib</span><span class="stage-card__tag">v4_random_forest</span></div>
+                <pre class="stage-card__pre"><span class="k">artifact</span>: agb_grid.parquet
+<span class="k">total_cells</span>: 97,344
+<span class="k">forest_cells</span>: 64,753
+<span class="k">mean_forest_agb_mg_ha</span>: 59.07
+<span class="k">mean_forest_canopy_density_pct</span>: 79.7
+<span class="k">mean_forest_ndvi_canopy_proxy</span>: 0.7974</pre>
+                <div class="stage-card__foot"><span>Precomputed 250 m grid</span><span>cKDTree ready</span></div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Serve FastAPI and Leaflet</h3>
+            <p>FastAPI indexes the Parquet grid with scipy.spatial.cKDTree and answers point and region queries from the React and Vite dashboard.</p>
+            <figure class="mo-pc__visual">
+              <div class="stage-card" role="img" aria-label="FastAPI point response payload for a forest cell">
+                <div class="stage-card__top"><span>GET /agb</span><span class="stage-card__tag">200 OK · 81.33 m</span></div>
+                <pre class="stage-card__pre">{
+  <span class="k">"agb_mg_ha"</span>: 57.07,
+  <span class="k">"carbon_tons_per_ha"</span>: 26.82,
+  <span class="k">"co2_equivalent_tons_per_ha"</span>: 98.44,
+  <span class="k">"canopy_density_pct"</span>: 87.3,
+  <span class="k">"ndvi_canopy_proxy"</span>: 0.8731,
+  <span class="k">"distance_to_cell_m"</span>: 81.33
+}</pre>
+                <div class="stage-card__foot"><span>React + Vite + Leaflet</span><span>Typed clientApi.ts</span></div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 8: API ENDPOINTS (#api) -->
+  <section class="section" id="api" aria-labelledby="api-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="api-h">FastAPI endpoints for biomass queries. <span class="muted">Health, point and region routes.</span></h2>
+        <p class="measure">FastAPI serves typed JSON responses with Swagger UI documentation at port 8000 and built-in Vite proxy support.</p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li><span class="rows__name">GET /health<small>Service status, v4_random_forest version, bounds and reserve averages</small></span><span class="rows__value">200</span></li>
+          <li><span class="rows__name">GET /agb<small>Point AGB, carbon stock, CO&#8322;e, canopy density and cell distance</small></span><span class="rows__value">200 / 422</span></li>
+          <li><span class="rows__name">GET /agb/region<small>Bounding-box grid cells with forest_only filtering for the canvas heatmap</small></span><span class="rows__value">200</span></li>
+          <li><span class="rows__name">GET /docs<small>Interactive OpenAPI Swagger documentation for local testing</small></span><span class="rows__value">OpenAPI</span></li>
+        </ul>
+        <div class="panel panel--flush span-6 start-7">
+          <div class="stage"><div class="at-rise fit" style="--fit-max: 480px; --ax: max(16px, 50% - 240px); --ay: 24px; --ay-sm: 14px">
+            <div class="ui ui-panel ui-code" data-ui="code">
+              <div class="ui-code__tabs">
+                <span class="ui-code__tab is-on"><i class="ui-code__lang">JSON</i>GET /health</span>
+                <span class="ui-code__tab"><i class="ui-code__lang">JSON</i>GET /agb</span>
+                <span class="ui-spacer"></span>
+                <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>200 OK</span>
+              </div>
+              <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1">{</span>
+<span class="ui-code__ln" data-n="2">  <span class="k">"status"</span>: <span class="f">"healthy"</span>,</span>
+<span class="ui-code__ln" data-n="3">  <span class="k">"model"</span>: <span class="f">"v4_random_forest"</span>,</span>
+<span class="ui-code__ln" data-n="4">  <span class="k">"resolution_m"</span>: <span class="n">250</span>,</span>
+<span class="ui-code__ln is-mark" data-n="5">  <span class="k">"total_cells"</span>: <span class="n">97344</span>,</span>
+<span class="ui-code__ln" data-n="6">  <span class="k">"forest_cells"</span>: <span class="n">64753</span>,</span>
+<span class="ui-code__ln" data-n="7">  <span class="k">"mean_agb_mg_ha"</span>: <span class="n">59.07</span>,</span>
+<span class="ui-code__ln" data-n="8">  <span class="k">"canopy_pct"</span>: <span class="n">79.7</span></span>
+<span class="ui-code__ln" data-n="9">}</span></code></pre>
+              <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>FastAPI loads agb_grid.parquet into cKDTree.</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 9: QUICK START (#setup) -->
+  <section class="section" id="setup" aria-labelledby="setup-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="setup-h">Run Canopy locally in two terminals. <span class="muted">Python 3.11+ and Node 18+.</span></h2>
+        <p class="measure">Start the FastAPI backend on port 8000, then launch the React and Vite dashboard on port 5173.</p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li><span class="rows__name">1. Backend environment<small>cd backend, create .venv and pip install -r requirements.txt</small></span><span class="rows__value">Python</span></li>
+          <li><span class="rows__name">2. Start FastAPI<small>python -m uvicorn api.main:app --port 8000 --reload</small></span><span class="rows__value">:8000</span></li>
+          <li><span class="rows__name">3. Frontend packages<small>cd frontend, run npm install and npm run dev</small></span><span class="rows__value">:5173</span></li>
+          <li><span class="rows__name">4. API base URL<small>Copy the root environment template to frontend/.env and set VITE_API_BASE_URL</small></span><span class="rows__value">.env</span></li>
+        </ul>
+        <div class="panel panel--flush span-6 start-7">
+          <div class="stage"><div class="at-rise fit" style="--fit-max: 480px; --ax: max(16px, 50% - 240px); --ay: 24px; --ay-sm: 14px" data-ui-loop>
+            <div class="ui ui-panel ui-term" data-ui="terminal-run">
+              <div class="ui-term__head">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-term__title">canopy/backend</span>
+                <span class="ui-meta">uvicorn</span>
+                <span class="ui-spacer"></span>
+                <span class="ui-chip ui-chip--plain ui-term__branch">v4</span>
+              </div>
+              <div class="ui-term__screen" data-term-screen>
+                <div class="ui-term__track" data-term-track>
+                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/canopy</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>uvicorn api.main:app</span></div>
+                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 of 3 loaded</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">agb_grid.parquet</span><span class="ui-term__n">97,344</span><span class="ui-term__t">184ms</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">agb_model_v4.joblib</span><span class="ui-term__n">RF v4</span><span class="ui-term__t">92ms</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">cKDTree index</span><span class="ui-term__n">64,753</span><span class="ui-term__t">41ms</span></div>
+                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">API</span><span class="ui-term__val">127.0.0.1:8000</span></div>
+                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Docs</span><span class="ui-term__val">127.0.0.1:8000/docs</span></div>
+                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Healthy</b><span class="ui-term__dim">in 317ms</span></div>
+                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/canopy</span><span class="ui-term__sig">$</span><span class="ui-term__typed">npm run dev</span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 10: FAQ + ARCHITECTURE (#faq) -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">Technical questions</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="faq span-6">
+          <div class="faq__item">
+            <h3>Which region does Canopy cover?</h3>
+            <p>Canopy covers the Nilgiri Biosphere Reserve across 97,344 precomputed 250 m grid cells, including 64,753 active forest cells.</p>
+          </div>
+          <div class="faq__item">
+            <h3>What happens on a non-forest cell?</h3>
+            <p>The /agb endpoint returns HTTP 422 with the distance in meters to the nearest active forest cell.</p>
+          </div>
+          <div class="faq__item">
+            <h3>How does Canopy handle clicks outside the reserve?</h3>
+            <p>The API returns HTTP 400 and the Leaflet dashboard shows a Focus Study Area button to recenter the map.</p>
+          </div>
+          <div class="faq__item">
+            <h3>What license covers Canopy software?</h3>
+            <p>Canopy is open-source software released under the MIT License.</p>
+          </div>
+        </div>
+        <div class="arch-card span-6 start-7" role="img" aria-label="Canopy repository layout with frontend React Vite app and backend FastAPI service">
+          <div class="arch-card__head"><span>canopy-prototype/</span><span>Project layout</span></div>
+          <pre><span class="k">frontend/</span>
+├── App.tsx           <span class="m"># Map layers &amp; state</span>
+├── clientApi.ts      <span class="m"># Typed API client</span>
+├── index.css         <span class="m"># Tokens &amp; Leaflet</span>
+└── vite.config.ts    <span class="m"># Dev proxy config</span>
+
+<span class="k">backend/</span>
+├── api/main.py       <span class="m"># FastAPI endpoints</span>
+├── config/config.yaml
+├── data/processed/
+│   └── agb_grid.parquet
+└── models/
+    └── agb_model_final_v4.joblib</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SCREEN 11: FOOTER.CLOSING (close-type + footer-dark) -->
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start local setup</h2>
+        <p>Run FastAPI on port 8000 and explore 64,753 Nilgiri forest cells in Leaflet on port 5173.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#setup">Start local setup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Canopy</a>
+          <p class="footer__lede">Forest biomass and carbon stock monitoring for the Nilgiri Biosphere Reserve.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Explorer</h3><ul><li><a href="#explorer">Spatial grid</a></li><li><a href="#features">Map layers</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Data</h3><ul><li><a href="#datasets">Six datasets</a></li><li><a href="#workflow">ML pipeline</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>API</h3><ul><li><a href="#api">Endpoints</a></li><li><a href="#setup">Quick start</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#top">Back to top</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Canopy · MIT License</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

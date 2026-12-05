@@ -1,0 +1,711 @@
+{
+  "elapsed_sec": 1069.1,
+  "boundary_source": "GADM 4.1 (gadm41_IND_0.json & gadm41_IND_1.json)",
+  "disputed_area_note": "GADM 4.1 uses de facto boundaries (includes J&K, Ladakh, Arunachal Pradesh; excludes Aksai Chin and Pakistan-administered Kashmir).",
+  "step1_v5_regions": {
+    "western_ghats": {
+      "forest_area_km2": 66288.6,
+      "agb_min": 14.14,
+      "agb_mean": 108.14,
+      "agb_max": 367.98,
+      "total_carbon_mt_c": 336.93,
+      "total_co2e_mt": 1236.53,
+      "v4_forest_area_km2": 66545.2,
+      "v4_total_carbon_mt_c": 338.21,
+      "outside_india_forest_km2": 256.6,
+      "outside_india_carbon_mt_c": 1.28,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_biomass_mosaic_v5_india.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\western_ghats_biomass_preview_v5_india.png"
+    },
+    "moist_deciduous": {
+      "forest_area_km2": 81294.7,
+      "agb_min": 28.2,
+      "agb_mean": 81.42,
+      "agb_max": 224.02,
+      "total_carbon_mt_c": 311.08,
+      "total_co2e_mt": 1141.65,
+      "v4_forest_area_km2": 81618.4,
+      "v4_total_carbon_mt_c": 312.3,
+      "outside_india_forest_km2": 323.7,
+      "outside_india_carbon_mt_c": 1.22,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_biomass_mosaic_v5_india.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\moist_deciduous\\outputs\\moist_deciduous_biomass_preview_v5_india.png"
+    },
+    "dry_deciduous": {
+      "forest_area_km2": 44277.4,
+      "agb_min": 3.8,
+      "agb_mean": 79.61,
+      "agb_max": 250.27,
+      "total_carbon_mt_c": 165.67,
+      "total_co2e_mt": 608.0,
+      "v4_forest_area_km2": 44411.3,
+      "v4_total_carbon_mt_c": 166.14,
+      "outside_india_forest_km2": 133.9,
+      "outside_india_carbon_mt_c": 0.47,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_biomass_mosaic_v5_india.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\dry_deciduous\\outputs\\dry_deciduous_biomass_preview_v5_india.png"
+    },
+    "northern_western_ghats": {
+      "forest_area_km2": 44002.2,
+      "agb_min": 19.45,
+      "agb_mean": 85.8,
+      "agb_max": 360.06,
+      "total_carbon_mt_c": 177.45,
+      "total_co2e_mt": 651.25,
+      "v4_forest_area_km2": 44125.5,
+      "v4_total_carbon_mt_c": 177.97,
+      "outside_india_forest_km2": 123.3,
+      "outside_india_carbon_mt_c": 0.52,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\northern_western_ghats\\outputs\\northern_western_ghats_biomass_mosaic_v5_india.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\northern_western_ghats\\outputs\\northern_western_ghats_biomass_preview_v5_india.png"
+    },
+    "north_east": {
+      "forest_area_km2": 157956.1,
+      "agb_min": 21.52,
+      "agb_mean": 151.4,
+      "agb_max": 448.38,
+      "total_carbon_mt_c": 1124.01,
+      "total_co2e_mt": 4125.11,
+      "v4_forest_area_km2": 329745.7,
+      "v4_total_carbon_mt_c": 2424.34,
+      "outside_india_forest_km2": 171789.6,
+      "outside_india_carbon_mt_c": 1300.33,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\north_east\\outputs\\north_east_biomass_mosaic_v5_india.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\north_east\\outputs\\north_east_biomass_preview_v5_india.png"
+    },
+    "himalaya_west": {
+      "forest_area_km2": 43214.7,
+      "agb_min": 33.67,
+      "agb_mean": 164.67,
+      "agb_max": 459.19,
+      "total_carbon_mt_c": 334.46,
+      "total_co2e_mt": 1227.48,
+      "v4_forest_area_km2": 48643.6,
+      "v4_total_carbon_mt_c": 379.61,
+      "outside_india_forest_km2": 5428.9,
+      "outside_india_carbon_mt_c": 45.15,
+      "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\himalaya_west\\outputs\\himalaya_west_biomass_mosaic_v5_india.tif",
+      "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\himalaya_west\\outputs\\himalaya_west_biomass_preview_v5_india.png"
+    }
+  },
+  "step1_v5_combined": {
+    "forest_area_km2": 437033.6,
+    "agb_min": 3.8,
+    "agb_mean": 119.26,
+    "agb_max": 459.19,
+    "total_carbon_mt_c": 2449.6,
+    "total_co2e_mt": 8990.02,
+    "v4_forest_area_km2": 615089.7,
+    "v4_total_carbon_mt_c": 3798.57,
+    "outside_india_forest_km2": 178056.1,
+    "outside_india_carbon_mt_c": 1348.97,
+    "mosaic_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\india_combined_biomass_mosaic_v5.tif",
+    "preview_path": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\india_combined_biomass_preview_v5.png"
+  },
+  "step2_state_csv": "c:\\Users\\estha\\Downloads\\skill\\india\\outputs\\india_state_biomass_v5.csv",
+  "step2_states": [
+    {
+      "state": "Odisha",
+      "state_area_km2": 156190.3,
+      "tile_coverage_pct": 79.6,
+      "uncovered_area_km2": 31858.5,
+      "status": "PARTIAL",
+      "forest_area_km2": 63236.9,
+      "mean_agb_mg_ha": 82.03,
+      "total_carbon_mt_c": 243.81,
+      "known_forested": true
+    },
+    {
+      "state": "Assam",
+      "state_area_km2": 78685.2,
+      "tile_coverage_pct": 97.3,
+      "uncovered_area_km2": 2122.5,
+      "status": "COMPLETE",
+      "forest_area_km2": 41364.1,
+      "mean_agb_mg_ha": 105.57,
+      "total_carbon_mt_c": 205.24,
+      "known_forested": true
+    },
+    {
+      "state": "Maharashtra",
+      "state_area_km2": 308520.6,
+      "tile_coverage_pct": 38.6,
+      "uncovered_area_km2": 189446.5,
+      "status": "PARTIAL",
+      "forest_area_km2": 38549.5,
+      "mean_agb_mg_ha": 73.92,
+      "total_carbon_mt_c": 133.93,
+      "known_forested": true
+    },
+    {
+      "state": "Kerala",
+      "state_area_km2": 37877.9,
+      "tile_coverage_pct": 99.3,
+      "uncovered_area_km2": 269.1,
+      "status": "COMPLETE",
+      "forest_area_km2": 32742.7,
+      "mean_agb_mg_ha": 121.04,
+      "total_carbon_mt_c": 186.27,
+      "known_forested": true
+    },
+    {
+      "state": "Karnataka",
+      "state_area_km2": 192259.5,
+      "tile_coverage_pct": 30.4,
+      "uncovered_area_km2": 133724.1,
+      "status": "PARTIAL",
+      "forest_area_km2": 30776.4,
+      "mean_agb_mg_ha": 102.82,
+      "total_carbon_mt_c": 148.72,
+      "known_forested": true
+    },
+    {
+      "state": "Uttarakhand",
+      "state_area_km2": 52661.9,
+      "tile_coverage_pct": 87.3,
+      "uncovered_area_km2": 6668.3,
+      "status": "COMPLETE",
+      "forest_area_km2": 28458.5,
+      "mean_agb_mg_ha": 173.89,
+      "total_carbon_mt_c": 232.59,
+      "known_forested": true
+    },
+    {
+      "state": "ArunachalPradesh",
+      "state_area_km2": 67271.9,
+      "tile_coverage_pct": 40.2,
+      "uncovered_area_km2": 40235.1,
+      "status": "PARTIAL",
+      "forest_area_km2": 24411.6,
+      "mean_agb_mg_ha": 243.6,
+      "total_carbon_mt_c": 279.49,
+      "known_forested": false
+    },
+    {
+      "state": "MadhyaPradesh",
+      "state_area_km2": 309020.5,
+      "tile_coverage_pct": 28.5,
+      "uncovered_area_km2": 221088.2,
+      "status": "PARTIAL",
+      "forest_area_km2": 24367.3,
+      "mean_agb_mg_ha": 82.21,
+      "total_carbon_mt_c": 94.15,
+      "known_forested": false
+    },
+    {
+      "state": "Mizoram",
+      "state_area_km2": 21315.8,
+      "tile_coverage_pct": 99.9,
+      "uncovered_area_km2": 20.9,
+      "status": "COMPLETE",
+      "forest_area_km2": 20263.7,
+      "mean_agb_mg_ha": 154.82,
+      "total_carbon_mt_c": 147.45,
+      "known_forested": true
+    },
+    {
+      "state": "Manipur",
+      "state_area_km2": 22382.7,
+      "tile_coverage_pct": 100.0,
+      "uncovered_area_km2": 0.0,
+      "status": "COMPLETE",
+      "forest_area_km2": 18785.4,
+      "mean_agb_mg_ha": 155.94,
+      "total_carbon_mt_c": 137.69,
+      "known_forested": true
+    },
+    {
+      "state": "Meghalaya",
+      "state_area_km2": 22574.0,
+      "tile_coverage_pct": 97.2,
+      "uncovered_area_km2": 625.1,
+      "status": "COMPLETE",
+      "forest_area_km2": 17816.6,
+      "mean_agb_mg_ha": 119.96,
+      "total_carbon_mt_c": 100.45,
+      "known_forested": true
+    },
+    {
+      "state": "TamilNadu",
+      "state_area_km2": 130903.9,
+      "tile_coverage_pct": 28.7,
+      "uncovered_area_km2": 93366.6,
+      "status": "PARTIAL",
+      "forest_area_km2": 17272.5,
+      "mean_agb_mg_ha": 93.05,
+      "total_carbon_mt_c": 75.54,
+      "known_forested": false
+    },
+    {
+      "state": "Chhattisgarh",
+      "state_area_km2": 135932.1,
+      "tile_coverage_pct": 30.3,
+      "uncovered_area_km2": 94695.7,
+      "status": "PARTIAL",
+      "forest_area_km2": 15589.3,
+      "mean_agb_mg_ha": 78.16,
+      "total_carbon_mt_c": 57.27,
+      "known_forested": true
+    },
+    {
+      "state": "Nagaland",
+      "state_area_km2": 16640.0,
+      "tile_coverage_pct": 100.0,
+      "uncovered_area_km2": 0.0,
+      "status": "COMPLETE",
+      "forest_area_km2": 15518.0,
+      "mean_agb_mg_ha": 149.03,
+      "total_carbon_mt_c": 108.69,
+      "known_forested": true
+    },
+    {
+      "state": "ArunachalPradesh",
+      "state_area_km2": 14898.2,
+      "tile_coverage_pct": 80.7,
+      "uncovered_area_km2": 2873.7,
+      "status": "COMPLETE",
+      "forest_area_km2": 10405.7,
+      "mean_agb_mg_ha": 198.2,
+      "total_carbon_mt_c": 96.93,
+      "known_forested": false
+    },
+    {
+      "state": "Tripura",
+      "state_area_km2": 10566.7,
+      "tile_coverage_pct": 100.0,
+      "uncovered_area_km2": 0.0,
+      "status": "COMPLETE",
+      "forest_area_km2": 9390.0,
+      "mean_agb_mg_ha": 108.88,
+      "total_carbon_mt_c": 48.05,
+      "known_forested": true
+    },
+    {
+      "state": "HimachalPradesh",
+      "state_area_km2": 55262.3,
+      "tile_coverage_pct": 37.2,
+      "uncovered_area_km2": 34687.4,
+      "status": "PARTIAL",
+      "forest_area_km2": 9142.8,
+      "mean_agb_mg_ha": 181.78,
+      "total_carbon_mt_c": 78.11,
+      "known_forested": false
+    },
+    {
+      "state": "UttarPradesh",
+      "state_area_km2": 241367.4,
+      "tile_coverage_pct": 6.7,
+      "uncovered_area_km2": 225247.9,
+      "status": "PARTIAL",
+      "forest_area_km2": 4909.3,
+      "mean_agb_mg_ha": 89.22,
+      "total_carbon_mt_c": 20.59,
+      "known_forested": false
+    },
+    {
+      "state": "Gujarat",
+      "state_area_km2": 186316.6,
+      "tile_coverage_pct": 3.2,
+      "uncovered_area_km2": 180310.2,
+      "status": "PARTIAL",
+      "forest_area_km2": 3579.9,
+      "mean_agb_mg_ha": 68.79,
+      "total_carbon_mt_c": 11.57,
+      "known_forested": false
+    },
+    {
+      "state": "Jharkhand",
+      "state_area_km2": 80276.4,
+      "tile_coverage_pct": 6.9,
+      "uncovered_area_km2": 74714.7,
+      "status": "PARTIAL",
+      "forest_area_km2": 3469.8,
+      "mean_agb_mg_ha": 87.95,
+      "total_carbon_mt_c": 14.34,
+      "known_forested": true
+    },
+    {
+      "state": "AndhraPradesh",
+      "state_area_km2": 160753.3,
+      "tile_coverage_pct": 4.1,
+      "uncovered_area_km2": 154130.3,
+      "status": "PARTIAL",
+      "forest_area_km2": 3176.4,
+      "mean_agb_mg_ha": 78.08,
+      "total_carbon_mt_c": 11.66,
+      "known_forested": false
+    },
+    {
+      "state": "Goa",
+      "state_area_km2": 3710.9,
+      "tile_coverage_pct": 100.0,
+      "uncovered_area_km2": 0.0,
+      "status": "COMPLETE",
+      "forest_area_km2": 2807.3,
+      "mean_agb_mg_ha": 97.65,
+      "total_carbon_mt_c": 12.88,
+      "known_forested": true
+    },
+    {
+      "state": "Haryana",
+      "state_area_km2": 44108.8,
+      "tile_coverage_pct": 9.6,
+      "uncovered_area_km2": 39862.4,
+      "status": "PARTIAL",
+      "forest_area_km2": 704.0,
+      "mean_agb_mg_ha": 95.92,
+      "total_carbon_mt_c": 3.17,
+      "known_forested": false
+    },
+    {
+      "state": "DadraandNagarHaveli",
+      "state_area_km2": 493.0,
+      "tile_coverage_pct": 86.4,
+      "uncovered_area_km2": 67.0,
+      "status": "COMPLETE",
+      "forest_area_km2": 196.4,
+      "mean_agb_mg_ha": 63.49,
+      "total_carbon_mt_c": 0.59,
+      "known_forested": false
+    },
+    {
+      "state": "Puducherry",
+      "state_area_km2": 549.1,
+      "tile_coverage_pct": 23.4,
+      "uncovered_area_km2": 420.5,
+      "status": "PARTIAL",
+      "forest_area_km2": 98.0,
+      "mean_agb_mg_ha": 84.55,
+      "total_carbon_mt_c": 0.39,
+      "known_forested": false
+    },
+    {
+      "state": "AndamanandNicobar",
+      "state_area_km2": 7646.1,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 7646.1,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "Bihar",
+      "state_area_km2": 94478.7,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 94478.7,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "Chandigarh",
+      "state_area_km2": 118.1,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 118.1,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "DamanandDiu",
+      "state_area_km2": 83.8,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 83.8,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "HimachalPradesh",
+      "state_area_km2": 307.4,
+      "tile_coverage_pct": 17.3,
+      "uncovered_area_km2": 254.2,
+      "status": "PARTIAL",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "HimachalPradesh",
+      "state_area_km2": 100.4,
+      "tile_coverage_pct": 100.0,
+      "uncovered_area_km2": 0.0,
+      "status": "COMPLETE",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "JammuandKashmir",
+      "state_area_km2": 104343.5,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 104343.5,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "Lakshadweep",
+      "state_area_km2": 34.1,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 34.1,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "NCTofDelhi",
+      "state_area_km2": 1505.1,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 1505.1,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "Punjab",
+      "state_area_km2": 50304.4,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 50304.4,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "Rajasthan",
+      "state_area_km2": 342814.8,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 342814.8,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    },
+    {
+      "state": "Sikkim",
+      "state_area_km2": 7098.9,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 7098.9,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": true
+    },
+    {
+      "state": "Telangana",
+      "state_area_km2": 115159.4,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 115159.4,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": true
+    },
+    {
+      "state": "Uttarakhand",
+      "state_area_km2": 258.7,
+      "tile_coverage_pct": 3.8,
+      "uncovered_area_km2": 248.9,
+      "status": "PARTIAL",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": true
+    },
+    {
+      "state": "Uttarakhand",
+      "state_area_km2": 985.4,
+      "tile_coverage_pct": 15.8,
+      "uncovered_area_km2": 829.5,
+      "status": "PARTIAL",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": true
+    },
+    {
+      "state": "WestBengal",
+      "state_area_km2": 85638.0,
+      "tile_coverage_pct": 0.0,
+      "uncovered_area_km2": 85638.0,
+      "status": "UNCOVERED",
+      "forest_area_km2": 0.0,
+      "mean_agb_mg_ha": 0.0,
+      "total_carbon_mt_c": 0.0,
+      "known_forested": false
+    }
+  ],
+  "step3_stricter_cv": {
+    "western_ghats": {
+      "model_type": "rf",
+      "rows": 261773,
+      "tiles": 13,
+      "cv_025deg_r2": 0.4304,
+      "cv_025deg_rmse": 45.05,
+      "cv_025deg_bias": 0.73,
+      "cv_1deg": {
+        "n_folds": 5,
+        "r2": 0.3992,
+        "rmse": 46.27,
+        "bias": 0.88,
+        "mean_gedi_agb": 122.33,
+        "mean_pred_agb": 123.21
+      },
+      "cv_loto": {
+        "n_folds": 13,
+        "r2": 0.4023,
+        "rmse": 46.15,
+        "bias": 1.16,
+        "mean_gedi_agb": 122.33,
+        "mean_pred_agb": 123.49
+      },
+      "note": ""
+    },
+    "moist_deciduous": {
+      "model_type": "rf",
+      "rows": 172897,
+      "tiles": 19,
+      "cv_025deg_r2": 0.3548,
+      "cv_025deg_rmse": 32.9,
+      "cv_025deg_bias": -0.46,
+      "cv_1deg": {
+        "n_folds": 5,
+        "r2": 0.3175,
+        "rmse": 33.84,
+        "bias": -0.67,
+        "mean_gedi_agb": 92.71,
+        "mean_pred_agb": 92.04
+      },
+      "cv_loto": {
+        "n_folds": 19,
+        "r2": 0.3182,
+        "rmse": 33.82,
+        "bias": -1.1,
+        "mean_gedi_agb": 92.71,
+        "mean_pred_agb": 91.61
+      },
+      "note": ""
+    },
+    "dry_deciduous": {
+      "model_type": "hist_gbr",
+      "rows": 109124,
+      "tiles": 16,
+      "cv_025deg_r2": 0.2629,
+      "cv_025deg_rmse": 31.64,
+      "cv_025deg_bias": -0.79,
+      "cv_1deg": {
+        "n_folds": 5,
+        "r2": 0.1847,
+        "rmse": 33.28,
+        "bias": -1.53,
+        "mean_gedi_agb": 85.6,
+        "mean_pred_agb": 84.07
+      },
+      "cv_loto": {
+        "n_folds": 16,
+        "r2": 0.1886,
+        "rmse": 33.2,
+        "bias": -2.5,
+        "mean_gedi_agb": 85.6,
+        "mean_pred_agb": 83.1
+      },
+      "note": ""
+    },
+    "northern_western_ghats": {
+      "model_type": "hist_gbr",
+      "rows": 109891,
+      "tiles": 10,
+      "cv_025deg_r2": 0.4011,
+      "cv_025deg_rmse": 38.07,
+      "cv_025deg_bias": 0.14,
+      "cv_1deg": {
+        "n_folds": 5,
+        "r2": 0.2675,
+        "rmse": 42.1,
+        "bias": 1.29,
+        "mean_gedi_agb": 103.4,
+        "mean_pred_agb": 104.69
+      },
+      "cv_loto": {
+        "n_folds": 10,
+        "r2": 0.316,
+        "rmse": 40.68,
+        "bias": -1.79,
+        "mean_gedi_agb": 103.4,
+        "mean_pred_agb": 101.61
+      },
+      "note": ""
+    },
+    "north_east": {
+      "model_type": "rf_calibrated",
+      "rows": 2088777,
+      "tiles": 41,
+      "cv_025deg_r2": 0.4931,
+      "cv_025deg_rmse": 57.92,
+      "cv_025deg_bias": -0.01,
+      "cv_1deg": {
+        "n_folds": 5,
+        "r2": 0.4444,
+        "rmse": 60.64,
+        "bias": -0.21,
+        "mean_gedi_agb": 168.0,
+        "mean_pred_agb": 167.79
+      },
+      "cv_loto": {
+        "n_folds": 41,
+        "r2": 0.4494,
+        "rmse": 60.36,
+        "bias": -0.11,
+        "mean_gedi_agb": 168.0,
+        "mean_pred_agb": 167.89
+      },
+      "note": "RF subsampled max_samples=200k, n_estimators=50 for 41-tile LOTO speed"
+    },
+    "himalaya_west": {
+      "model_type": "rf",
+      "rows": 227017,
+      "tiles": 9,
+      "cv_025deg_r2": 0.3939,
+      "cv_025deg_rmse": 67.41,
+      "cv_025deg_bias": -0.59,
+      "cv_1deg": {
+        "n_folds": 5,
+        "r2": 0.3591,
+        "rmse": 69.31,
+        "bias": 0.29,
+        "mean_gedi_agb": 185.65,
+        "mean_pred_agb": 185.95
+      },
+      "cv_loto": {
+        "n_folds": 9,
+        "r2": 0.3594,
+        "rmse": 69.3,
+        "bias": 0.42,
+        "mean_gedi_agb": 185.65,
+        "mean_pred_agb": 186.07
+      },
+      "note": ""
+    }
+  }
+}

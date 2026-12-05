@@ -1,0 +1,30 @@
+# Large datasets, rasters, zips, and trained models (exceed GitHub 100MB limit)
+datasets/
+*.tif
+*.tiff
+*.zip
+*.joblib
+*.parquet
+*.pkl
+
+# Python environments & caches
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Frontend build & dependencies
+node_modules/
+canopy-prototype/node_modules/
+canopy-prototype/dist/
+canopy-prototype/frontend_backup_v5/
+
+# Environment & local secrets
+.env
+canopy-prototype/.env
+canopy-prototype/backend/.env
+
+# OS / IDE / scratch
+.DS_Store
+Thumbs.db
+.taste-skill/
