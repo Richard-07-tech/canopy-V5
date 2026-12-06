@@ -758,42 +758,39 @@ app.add_middleware(
 MAX_REQUEST_BYTES = int(os.environ.get("CANOPY_MAX_REQUEST_BYTES", str(1024 * 1024)))
 
 
-@app.middleware("http")
-async def enforce_request_size_limit(request: Request, call_next):
-    if request.method in ("POST", "PUT", "PATCH"):
-        cl = request.headers.get("content-length")
-        if cl is not None:
-            try:
-                if int(cl) > MAX_REQUEST_BYTES:
-                    return JSONResponse(
-                        status_code=413,
-                        content={
-                            "data_version": CFG.data_version,
-                            "detail": {
-                                "error": "payload_too_large",
-                                "message": f"Request body exceeds the {MAX_REQUEST_BYTES:,}-byte limit.",
-                                "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
+class RequestSizeLimitMiddleware:
+    """Pure ASGI middleware enforcing a POST/PUT/PATCH body-size cap without consuming BaseHTTPMiddleware streams."""
+
+    def __init__(self, app_inner, max_bytes: int = MAX_REQUEST_BYTES):
+        self.app_inner = app_inner
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope.get("method") not in ("POST", "PUT", "PATCH"):
+            return await self.app_inner(scope, receive, send)
+        for k, v in scope.get("headers", []):
+            if k.lower() == b"content-length":
+                try:
+                    if int(v.decode("ascii")) > self.max_bytes:
+                        resp = JSONResponse(
+                            status_code=413,
+                            content={
+                                "data_version": CFG.data_version,
+                                "detail": {
+                                    "error": "payload_too_large",
+                                    "message": f"Request body exceeds the {self.max_bytes:,}-byte limit.",
+                                    "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
+                                },
                             },
-                        },
-                        headers={"X-Canopy-Data-Version": CFG.data_version},
-                    )
-            except ValueError:
-                pass
-        body = await request.body()
-        if len(body) > MAX_REQUEST_BYTES:
-            return JSONResponse(
-                status_code=413,
-                content={
-                    "data_version": CFG.data_version,
-                    "detail": {
-                        "error": "payload_too_large",
-                        "message": f"Request body exceeds the {MAX_REQUEST_BYTES:,}-byte limit.",
-                        "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
-                    },
-                },
-                headers={"X-Canopy-Data-Version": CFG.data_version},
-            )
-    return await call_next(request)
+                            headers={"X-Canopy-Data-Version": CFG.data_version},
+                        )
+                        return await resp(scope, receive, send)
+                except ValueError:
+                    pass
+        return await self.app_inner(scope, receive, send)
+
+
+app.add_middleware(RequestSizeLimitMiddleware, max_bytes=MAX_REQUEST_BYTES)
 
 
 @app.middleware("http")
