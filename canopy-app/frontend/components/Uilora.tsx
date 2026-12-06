@@ -33,7 +33,7 @@ export function Brand(){
   motion.addEventListener('change',stop);
   return()=>{window.clearInterval(timer);motion.removeEventListener('change',stop);};
  },[]);
- return <a className="canopy-brand" href="#home" aria-label="Canopy home"><Logo/><span className="canopy-wordmark" aria-hidden="true">{label}<span className="brand-period">.</span></span></a>;
+ return <a className="canopy-brand" href="#home" aria-label="canopy. home"><Logo/><span className="canopy-wordmark" aria-hidden="true">{label}<span className="brand-period">.</span></span></a>;
 }
 export function ActionArrow(){return <span className="arrow-disc" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>;}
 

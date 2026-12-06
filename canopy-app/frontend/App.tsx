@@ -470,10 +470,10 @@ export default function App() {
         </div>
       </header>
 
-      <div className="workspace-toolbar">
+      <nav aria-label="Workspace region selector" className="workspace-toolbar">
         <div className="workspace-context"><span className="context-dot"/> INDIA FOREST ATLAS <span className="toolbar-divider">/</span> <span>Biomass & carbon</span></div>
         <label className="region-select">Explore region<select aria-label="Explore region" defaultValue="All India" onChange={e=>{const q=QUICK_JUMPS.find(x=>x.label===e.target.value)!;setFlyTarget({...q,seq:Date.now()});}}>{QUICK_JUMPS.map(q=><option key={q.label}>{q.label}</option>)}</select></label>
-      </div>
+      </nav>
       {!liveRaster && <div className="connection-notice" role="status"><span>{backendErr ? `Cannot reach backend at ${API_BASE_URL} — check that the local API server is running.` : health ? `Backend at ${API_BASE_URL} is not serving the v6 India raster.` : `Connecting to the analysis service at ${API_BASE_URL}…`}</span><UtilityButton onClick={()=>setRetry(v=>v+1)}>Reconnect ↻</UtilityButton></div>}
       {health?.dev_sample&&<div className="sample-notice" role="status">Development sample · {health.tile_count} tiles available. Draw near Western Ghats to try area analysis. State summaries describe the full published V6 coverage, not this sample.</div>}
       {rasterError && liveRaster && <div className="connection-notice" role="status">Some biomass tiles could not load. Point queries remain available.<UtilityButton onClick={()=>{setRasterError(false);setRetry(v=>v+1);}}>Retry</UtilityButton></div>}
@@ -481,6 +481,7 @@ export default function App() {
       <div className="workspace-split flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
         {/* Map Canvas */}
         <main className="workspace-map relative h-[52vh] min-h-[340px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1">
+          <h1 className="sr-only">Canopy India Forest Biomass and Carbon Atlas</h1>
           <MapContainer
             center={INDIA_CENTER}
             zoom={INDIA_ZOOM}
