@@ -1,43 +1,70 @@
 {
-  "note": "60-second sustained mixed load (20s per tier) across /agb, /stats, /stats/polygon, /stats/circle, /states, /tiles",
+  "client": "httpx.Client (HTTP/1.1 keep-alive, bounded connection pool)",
+  "rss_start_mb": 111.8,
   "tiers": [
     {
       "concurrency": 10,
       "duration_s": 20.0,
-      "total_requests": 7177,
-      "rps": 358.4,
-      "errors": 0,
-      "error_rate_pct": 0.0,
-      "p50_ms": 25.2,
-      "p95_ms": 56.9,
-      "p99_ms": 67.2,
-      "rss_mb": 322.4
+      "total_requests": 8231,
+      "rps": 411.1,
+      "server_5xx": 0,
+      "http_4xx": 0,
+      "client_errors": 0,
+      "server_error_rate_pct": 0.0,
+      "client_error_rate_pct": 0.0,
+      "p50_ms": 14.2,
+      "p95_ms": 55.1,
+      "p99_ms": 65.1,
+      "rss_mb": 201.5
     },
     {
       "concurrency": 30,
-      "duration_s": 20.0,
-      "total_requests": 5857,
-      "rps": 291.6,
-      "errors": 0,
-      "error_rate_pct": 0.0,
-      "p50_ms": 91.4,
-      "p95_ms": 154.8,
-      "p99_ms": 172.6,
-      "rss_mb": 496.9
+      "duration_s": 20.1,
+      "total_requests": 8390,
+      "rps": 418.1,
+      "server_5xx": 0,
+      "http_4xx": 0,
+      "client_errors": 0,
+      "server_error_rate_pct": 0.0,
+      "client_error_rate_pct": 0.0,
+      "p50_ms": 49.8,
+      "p95_ms": 133.7,
+      "p99_ms": 145.1,
+      "rss_mb": 223.5
     },
     {
       "concurrency": 60,
-      "duration_s": 20.0,
-      "total_requests": 7364,
-      "rps": 368.1,
-      "errors": 4167,
-      "error_rate_pct": 56.586,
-      "p50_ms": 135.1,
-      "p95_ms": 276.2,
-      "p99_ms": 320.8,
-      "rss_mb": 615.3,
-      "error_cause": "Windows client-side ephemeral port exhaustion (WinError 10048) after >16,000 non-keepalive urllib sockets in 60s"
+      "duration_s": 20.2,
+      "total_requests": 7079,
+      "rps": 351.1,
+      "server_5xx": 0,
+      "http_4xx": 0,
+      "client_errors": 0,
+      "server_error_rate_pct": 0.0,
+      "client_error_rate_pct": 0.0,
+      "p50_ms": 134.0,
+      "p95_ms": 326.5,
+      "p99_ms": 498.0,
+      "rss_mb": 268.2
     }
   ],
+  "gdal_cachemax_rss": {
+    "GDAL_CACHEMAX_64MB": {
+      "idle_rss_mb": 112.0,
+      "loaded_30c_rss_mb": 233.5,
+      "rps": 378.4,
+      "p95_ms": 160.9,
+      "server_5xx": 0,
+      "client_errors": 0
+    },
+    "GDAL_CACHEMAX_128MB": {
+      "idle_rss_mb": 111.6,
+      "loaded_30c_rss_mb": 216.3,
+      "rps": 415.2,
+      "p95_ms": 135.7,
+      "server_5xx": 0,
+      "client_errors": 0
+    }
+  },
   "cancel_recovery_status": 200
 }
