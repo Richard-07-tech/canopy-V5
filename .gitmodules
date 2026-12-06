@@ -1,0 +1,3 @@
+[submodule "canopy-prototype"]
+	path = canopy-prototype
+	url = https://github.com/Richard-07-tech/canopy-prototype.git
