@@ -45,6 +45,7 @@ from shapely.ops import unary_union
 from shapely.prepared import prep
 
 from api.config import ALL_REGIONS, REGION_LABELS, CanopyConfig, load_config
+from api.spatial_index import SpatialIndex, ThreadLocalCOGPool
 
 logger = logging.getLogger("biomass_api")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -166,6 +167,9 @@ STATE: dict[str, Any] = {
     "boundaries_loaded": False,
     "sample_tiles": [],
     "states_spatial": [],          # list of (name, prep_geom, bbox)
+    "states_geoms_raw": [],        # list of (name, geom, prep_geom) for STRtree
+    "spatial_index": None,
+    "cog_pool": None,
     "states_table": [],            # list of dicts for /states
     "states_by_name": {},          # name -> dict
     "states_geojson": None,        # simplified FeatureCollection
@@ -479,6 +483,7 @@ def _load_india_v6(cfg: CanopyConfig) -> None:
 
     # 5. Load Admin-1 state geometries with same normalised state names (optional when boundaries not loaded)
     STATE["states_spatial"] = []
+    STATE["states_geoms_raw"] = []
     if cfg.adm1_path.exists():
         adm1 = json.loads(cfg.adm1_path.read_text(encoding="utf-8"))
         simp_features = []
@@ -488,7 +493,9 @@ def _load_india_v6(cfg: CanopyConfig) -> None:
             g = shape(feat["geometry"])
             if not g.is_valid:
                 g = g.buffer(0)
-            STATE["states_spatial"].append((name, prep(g), g.bounds))
+            pg = prep(g)
+            STATE["states_spatial"].append((name, pg, g.bounds))
+            STATE["states_geoms_raw"].append((name, g, pg))
             st_info = STATE["states_by_name"].get(name, {})
             simp = g.simplify(0.02, preserve_topology=True)
             simp_features.append({
@@ -714,13 +721,26 @@ def _load_india_v6(cfg: CanopyConfig) -> None:
             "local_gedi_coverage": has_local_gedi,
         })
     STATE["regions_table"] = regions_table
+    if cfg.spatial_index:
+        india_geom = STATE["india_prep"].context if STATE["india_prep"] is not None else None
+        STATE["spatial_index"] = SpatialIndex(
+            tiles_list=STATE["tiles_list"],
+            states_geoms=STATE["states_geoms_raw"],
+            region_unions=STATE["region_unions"],
+            india_geom=india_geom,
+        )
+        STATE["cog_pool"] = ThreadLocalCOGPool(cfg.cog_path)
+    else:
+        STATE["spatial_index"] = None
+        STATE["cog_pool"] = None
     STATE["mode"] = "india_v6"
     logger.info(
-        "India v6 API ready: %d tiles across %d regions, %d states, COG=%s",
+        "India v6 API ready: %d tiles across %d regions, %d states, COG=%s, spatial_index=%s",
         len(STATE["tiles_list"]),
         len(ALL_REGIONS),
         len(STATE["states_table"]),
         cfg.cog_path.name,
+        cfg.spatial_index,
     )
 
 
@@ -728,6 +748,9 @@ def _load_india_v6(cfg: CanopyConfig) -> None:
 async def lifespan(app: FastAPI):
     _load_india_v6(CFG)
     yield
+    if STATE["cog_pool"] is not None:
+        STATE["cog_pool"].close_all()
+        STATE["cog_pool"] = None
     if STATE["cog"] is not None:
         STATE["cog"].close()
         STATE["cog"] = None
@@ -758,42 +781,39 @@ app.add_middleware(
 MAX_REQUEST_BYTES = int(os.environ.get("CANOPY_MAX_REQUEST_BYTES", str(1024 * 1024)))
 
 
-@app.middleware("http")
-async def enforce_request_size_limit(request: Request, call_next):
-    if request.method in ("POST", "PUT", "PATCH"):
-        cl = request.headers.get("content-length")
-        if cl is not None:
-            try:
-                if int(cl) > MAX_REQUEST_BYTES:
-                    return JSONResponse(
-                        status_code=413,
-                        content={
-                            "data_version": CFG.data_version,
-                            "detail": {
-                                "error": "payload_too_large",
-                                "message": f"Request body exceeds the {MAX_REQUEST_BYTES:,}-byte limit.",
-                                "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
+class RequestSizeLimitMiddleware:
+    """Pure ASGI middleware enforcing a POST/PUT/PATCH body-size cap without consuming BaseHTTPMiddleware streams."""
+
+    def __init__(self, app_inner, max_bytes: int = MAX_REQUEST_BYTES):
+        self.app_inner = app_inner
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope.get("method") not in ("POST", "PUT", "PATCH"):
+            return await self.app_inner(scope, receive, send)
+        for k, v in scope.get("headers", []):
+            if k.lower() == b"content-length":
+                try:
+                    if int(v.decode("ascii")) > self.max_bytes:
+                        resp = JSONResponse(
+                            status_code=413,
+                            content={
+                                "data_version": CFG.data_version,
+                                "detail": {
+                                    "error": "payload_too_large",
+                                    "message": f"Request body exceeds the {self.max_bytes:,}-byte limit.",
+                                    "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
+                                },
                             },
-                        },
-                        headers={"X-Canopy-Data-Version": CFG.data_version},
-                    )
-            except ValueError:
-                pass
-        body = await request.body()
-        if len(body) > MAX_REQUEST_BYTES:
-            return JSONResponse(
-                status_code=413,
-                content={
-                    "data_version": CFG.data_version,
-                    "detail": {
-                        "error": "payload_too_large",
-                        "message": f"Request body exceeds the {MAX_REQUEST_BYTES:,}-byte limit.",
-                        "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
-                    },
-                },
-                headers={"X-Canopy-Data-Version": CFG.data_version},
-            )
-    return await call_next(request)
+                            headers={"X-Canopy-Data-Version": CFG.data_version},
+                        )
+                        return await resp(scope, receive, send)
+                except ValueError:
+                    pass
+        return await self.app_inner(scope, receive, send)
+
+
+app.add_middleware(RequestSizeLimitMiddleware, max_bytes=MAX_REQUEST_BYTES)
 
 
 @app.middleware("http")
@@ -850,6 +870,8 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 
 def _find_state(lon: float, lat: float) -> str | None:
+    if CFG.spatial_index and STATE["spatial_index"] is not None:
+        return STATE["spatial_index"].find_state_for_point(lon, lat)
     pt = Point(lon, lat)
     for name, pgeom, (bx0, by0, bx1, by1) in STATE["states_spatial"]:
         if bx0 <= lon <= bx1 and by0 <= lat <= by1 and pgeom.contains(pt):
@@ -858,6 +880,8 @@ def _find_state(lon: float, lat: float) -> str | None:
 
 
 def _find_tile(lon: float, lat: float) -> dict[str, Any] | None:
+    if CFG.spatial_index and STATE["spatial_index"] is not None:
+        return STATE["spatial_index"].find_tile_for_point(lon, lat)
     for t in STATE["tiles_list"]:
         if t["min_lon"] <= lon <= t["max_lon"] and t["min_lat"] <= lat <= t["max_lat"]:
             return t

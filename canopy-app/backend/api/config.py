@@ -84,6 +84,7 @@ class CanopyConfig:
     strict_startup: bool = True
     dev_sample: bool = False
     allow_no_boundaries: bool = False
+    spatial_index: bool = True
 
     def required_files(self) -> dict[str, Path]:
         req = {
@@ -192,4 +193,5 @@ def load_config() -> CanopyConfig:
         strict_startup=_env_flag("CANOPY_STRICT_STARTUP", "true"),
         dev_sample=dev_sample,
         allow_no_boundaries=_env_flag("CANOPY_ALLOW_NO_BOUNDARIES", "0"),
+        spatial_index=_env_flag("CANOPY_SPATIAL_INDEX", "1"),
     )
