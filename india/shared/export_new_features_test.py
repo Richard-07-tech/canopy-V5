@@ -15,7 +15,7 @@ from pathlib import Path
 
 import ee
 
-EE_PROJECT = "project-c7612198-0a88-4823-8cc"
+EE_PROJECT = "your-gee-project-id"
 DRIVE_FOLDER = "canopy_india/new_features_test"
 SCALE_M = 250
 QUOTA_GUARD_HOURS = 135.0

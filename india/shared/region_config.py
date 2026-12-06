@@ -10,7 +10,7 @@ Each region defines:
 
 from pathlib import Path
 
-EE_PROJECT = "project-c7612198-0a88-4823-8cc"
+EE_PROJECT = "your-gee-project-id"
 DEFAULT_START = "2019-01-01"
 DEFAULT_END = "2023-12-31"
 SCALE_M = 250

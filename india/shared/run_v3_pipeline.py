@@ -497,7 +497,7 @@ def step6_nilgiri_reconciliation(region_data, best_bundles, issues):
     mean_b_q_forest = None
     try:
         import ee
-        ee.Initialize(project="project-c7612198-0a88-4823-8cc")
+        ee.Initialize(project="your-gee-project-id")
         nil_geom = ee.Geometry.Rectangle(list(NILGIRI_BOUNDS))
         forest = ee.ImageCollection("ESA/WorldCover/v200").first().select("Map").eq(10)
         gedi_col = ee.ImageCollection("LARSE/GEDI/GEDI04_A_002_MONTHLY").filterBounds(nil_geom).filterDate("2019-01-01", "2023-12-31")

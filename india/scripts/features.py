@@ -17,7 +17,7 @@ when sampled or exported.
 import ee
 
 # Earth Engine project and default Southern Western Ghats study box
-EE_PROJECT = "project-c7612198-0a88-4823-8cc"
+EE_PROJECT = "your-gee-project-id"
 DEFAULT_BOUNDS = [75.0, 8.0, 77.8, 13.0]  # [West, South, East, North]
 DEFAULT_START = "2019-01-01"
 DEFAULT_END = "2023-12-31"

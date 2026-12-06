@@ -535,7 +535,7 @@ def step6_gap_report(region_data):
     eecu_details = []
     try:
         import ee
-        ee.Initialize(project="project-c7612198-0a88-4823-8cc")
+        ee.Initialize(project="your-gee-project-id")
         tasks = ee.batch.Task.list()[:12]
         feat_sec, gedi_sec = [], []
         for t in tasks:
