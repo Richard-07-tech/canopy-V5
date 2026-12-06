@@ -66,3 +66,18 @@ credentials.json
 Thumbs.db
 .idea/
 .vscode/
+
+# canopy-app (integrated v6/v7/v12 app)
+canopy-app/**/.venv/
+canopy-app/**/node_modules/
+canopy-app/**/dist/
+canopy-app/**/__pycache__/
+canopy-app/**/.pytest_cache/
+canopy-app/**/.env
+canopy-app/**/*.tif
+canopy-app/**/*.tiff
+canopy-app/**/*.joblib
+canopy-app/**/boundaries/
+canopy-app/**/*gadm*.json
+canopy_merged/
+Canopy-Integrated/

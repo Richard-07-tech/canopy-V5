@@ -79,3 +79,8 @@ Large GeoTIFF mosaics/COGs, GEDI CSVs, `.joblib` models, and GADM 4.1 boundaries
 
 ## Licence
 **Licence: to be decided.** Underlying satellite and boundary datasets (GEDI, Sentinel, NASADEM, WorldCover, CHIRPS, ERA5-Land, ESA CCI, GADM 4.1) carry their own licences (see [docs/DATA.md](docs/DATA.md)).
+
+## Integrated Application (`canopy-app/`)
+
+- **Integrated v6/v7/v12 app:** [`canopy-app/`](canopy-app/README.md) contains the merged production backend (including `POST /stats/polygon` and `POST /stats/circle`), frontend, verification scripts, and API docs as ordinary tracked files.
+- **Legacy demo:** `canopy-prototype/` is the legacy v5 demo submodule and is left untouched.
