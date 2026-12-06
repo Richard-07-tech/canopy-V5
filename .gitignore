@@ -1,30 +1,68 @@
-# Large datasets, rasters, zips, and trained models (exceed GitHub 100MB limit)
-datasets/
+# Large datasets, rasters, zips, and trained models (exceed GitHub 100 MB limit)
+datasets/*
+!datasets/README.md
+
+india/boundaries/
+india/tiles/*
+!india/tiles/README.md
+india/*/tiles/*
+!india/*/tiles/README.md
+india/models/*
+!india/models/README.md
+india/*/models/*
+!india/*/models/README.md
+
+india/outputs/oof_loto_*/
+india/outputs/pred_tiles_*/
+india/outputs/app_checks*/
+india/*/outputs/pred_tiles_*/
+india/*/outputs/*.tif
+india/outputs/*.tif
+india/outputs/*.tif.bak
+
 *.tif
 *.tiff
+*.tif.bak
 *.zip
 *.joblib
 *.parquet
 *.pkl
+*.log
+
+# Backups, extracted friend zip, and local caches
+backup_before_*/
+friend_zip/
+.taste-skill/
 
 # Python environments & caches
 .venv/
+venv/
 **/__pycache__/
 *.pyc
 .pytest_cache/
 
 # Node / Frontend build & dependencies
 node_modules/
+dist/
+build/
 canopy-prototype/node_modules/
 canopy-prototype/dist/
+canopy-prototype/dist-portable/
 canopy-prototype/frontend_backup_v5/
 
 # Environment & local secrets
 .env
+.env.*
+!.env.example
 canopy-prototype/.env
 canopy-prototype/backend/.env
+credentials.json
+*service-account*.json
+*.pem
+*.key
 
-# OS / IDE / scratch
+# OS / IDE
 .DS_Store
 Thumbs.db
-.taste-skill/
+.idea/
+.vscode/

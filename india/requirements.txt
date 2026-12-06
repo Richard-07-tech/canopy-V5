@@ -1,0 +1,9 @@
+earthengine-api==1.7.55
+joblib==1.6.0
+matplotlib==3.11.0
+numpy==2.4.6
+pandas==3.0.6
+rasterio==1.5.2
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0
