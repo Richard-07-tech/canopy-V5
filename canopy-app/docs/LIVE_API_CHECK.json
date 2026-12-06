@@ -1,0 +1,41 @@
+{
+  "health": {
+    "status": 200,
+    "data_version": "v6",
+    "count": 14
+  },
+  "meta": {
+    "status": 200,
+    "data_version": "v6",
+    "count": 7
+  },
+  "coverage": {
+    "status": 200,
+    "data_version": "v6",
+    "count": 14
+  },
+  "states": {
+    "status": 200,
+    "data_version": "v6",
+    "count": 36
+  },
+  "regions": {
+    "status": 200,
+    "data_version": "v6",
+    "count": 7
+  },
+  "stats/circle": {
+    "data_version": "v6",
+    "dev_sample": true,
+    "covered_fraction": 1.0,
+    "mean_agb_mg_ha": 141.7455,
+    "total_carbon_mt_c": 0.469331
+  },
+  "stats/polygon": {
+    "data_version": "v6",
+    "dev_sample": true,
+    "covered_fraction": 0.500251,
+    "mean_agb_mg_ha": 56.328,
+    "total_carbon_mt_c": 1.533291
+  }
+}

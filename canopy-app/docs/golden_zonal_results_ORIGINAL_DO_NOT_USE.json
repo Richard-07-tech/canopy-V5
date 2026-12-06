@@ -1,0 +1,70 @@
+{
+  "method": "native 250 m windowed read + shapely pixel-centre containment + true latitude pixel area (cos(lat))",
+  "recommended_tolerance": {
+    "mean_agb_mg_ha": "+/- 0.5 Mg/ha (or +/- 1.5% when using overview resampling on large shapes)",
+    "tree_cover_area_km2": "+/- 1.0% (native pixel-centre) or +/- 3.0% (overview)",
+    "total_carbon_mt_c": "+/- 1.5% (native pixel-centre) or +/- 3.5% (overview)"
+  },
+  "shapes": {
+    "01_small_circle.geojson": {
+      "description": "Small 5 km circle inside Nilgiri/Wayanad (N11_E76)",
+      "shape_area_km2": 78.41,
+      "covered_fraction": 1.0,
+      "tree_cover_pixels": 1148,
+      "tree_cover_area_km2": 70.2,
+      "mean_agb_mg_ha": 141.56,
+      "total_carbon_mt_c": 0.4671,
+      "total_co2e_mt": 1.7142
+    },
+    "02_large_circle_cross_tile.geojson": {
+      "description": "Large 25 km circle crossing the E76/E77 and N11/N12 tile edges in the 3x3 block",
+      "shape_area_km2": 1960.34,
+      "covered_fraction": 1.0,
+      "tree_cover_pixels": 8591,
+      "tree_cover_area_km2": 524.45,
+      "mean_agb_mg_ha": 74.45,
+      "total_carbon_mt_c": 1.8353,
+      "total_co2e_mt": 6.7354
+    },
+    "03_simple_polygon.geojson": {
+      "description": "Simple quadrilateral in Kodagu / Western Ghats (N12_E75)",
+      "shape_area_km2": 1691.73,
+      "covered_fraction": 1.0,
+      "tree_cover_pixels": 25865,
+      "tree_cover_area_km2": 1576.34,
+      "mean_agb_mg_ha": 150.24,
+      "total_carbon_mt_c": 11.1312,
+      "total_co2e_mt": 40.8516
+    },
+    "04_irregular_polygon_with_hole.geojson": {
+      "description": "Irregular polygon with an interior hole in N11_E76",
+      "shape_area_km2": 2375.97,
+      "covered_fraction": 1.0,
+      "tree_cover_pixels": 33039,
+      "tree_cover_area_km2": 2020.47,
+      "mean_agb_mg_ha": 126.81,
+      "total_carbon_mt_c": 12.0421,
+      "total_co2e_mt": 44.1944
+    },
+    "05_thin_diagonal_polygon.geojson": {
+      "description": "Thin diagonal corridor crossing from N10_E76 into N11_E77",
+      "shape_area_km2": 601.12,
+      "covered_fraction": 1.0,
+      "tree_cover_pixels": 3396,
+      "tree_cover_area_km2": 208.07,
+      "mean_agb_mg_ha": 91.88,
+      "total_carbon_mt_c": 0.8985,
+      "total_co2e_mt": 3.2974
+    },
+    "06_partly_outside_sample.geojson": {
+      "description": "Polygon straddling the northern edge of the 3x3 block (half in N12_E76, half outside sample in N13_E76)",
+      "shape_area_km2": 2712.18,
+      "covered_fraction": 0.5003,
+      "tree_cover_pixels": 9489,
+      "tree_cover_area_km2": 577.16,
+      "mean_agb_mg_ha": 56.33,
+      "total_carbon_mt_c": 1.5281,
+      "total_co2e_mt": 5.608
+    }
+  }
+}
