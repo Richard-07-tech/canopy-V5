@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "03_simple_polygon",
+        "description": "Simple quadrilateral in Kodagu / Western Ghats (N12_E75)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.35,
+              12.2
+            ],
+            [
+              75.75,
+              12.2
+            ],
+            [
+              75.75,
+              12.55
+            ],
+            [
+              75.35,
+              12.55
+            ],
+            [
+              75.35,
+              12.2
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
