@@ -1,0 +1,43 @@
+{
+  "note": "60-second sustained mixed load (20s per tier) across /agb, /stats, /stats/polygon, /stats/circle, /states, /tiles",
+  "tiers": [
+    {
+      "concurrency": 10,
+      "duration_s": 20.0,
+      "total_requests": 7177,
+      "rps": 358.4,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 25.2,
+      "p95_ms": 56.9,
+      "p99_ms": 67.2,
+      "rss_mb": 322.4
+    },
+    {
+      "concurrency": 30,
+      "duration_s": 20.0,
+      "total_requests": 5857,
+      "rps": 291.6,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "p50_ms": 91.4,
+      "p95_ms": 154.8,
+      "p99_ms": 172.6,
+      "rss_mb": 496.9
+    },
+    {
+      "concurrency": 60,
+      "duration_s": 20.0,
+      "total_requests": 7364,
+      "rps": 368.1,
+      "errors": 4167,
+      "error_rate_pct": 56.586,
+      "p50_ms": 135.1,
+      "p95_ms": 276.2,
+      "p99_ms": 320.8,
+      "rss_mb": 615.3,
+      "error_cause": "Windows client-side ephemeral port exhaustion (WinError 10048) after >16,000 non-keepalive urllib sockets in 60s"
+    }
+  ],
+  "cancel_recovery_status": 200
+}
