@@ -22,6 +22,7 @@ import io
 import json
 import logging
 import math
+import os
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -754,6 +755,47 @@ app.add_middleware(
 )
 
 
+MAX_REQUEST_BYTES = int(os.environ.get("CANOPY_MAX_REQUEST_BYTES", str(1024 * 1024)))
+
+
+@app.middleware("http")
+async def enforce_request_size_limit(request: Request, call_next):
+    if request.method in ("POST", "PUT", "PATCH"):
+        cl = request.headers.get("content-length")
+        if cl is not None:
+            try:
+                if int(cl) > MAX_REQUEST_BYTES:
+                    return JSONResponse(
+                        status_code=413,
+                        content={
+                            "data_version": CFG.data_version,
+                            "detail": {
+                                "error": "payload_too_large",
+                                "message": f"Request body exceeds the {MAX_REQUEST_BYTES:,}-byte limit.",
+                                "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
+                            },
+                        },
+                        headers={"X-Canopy-Data-Version": CFG.data_version},
+                    )
+            except ValueError:
+                pass
+        body = await request.body()
+        if len(body) > MAX_REQUEST_BYTES:
+            return JSONResponse(
+                status_code=413,
+                content={
+                    "data_version": CFG.data_version,
+                    "detail": {
+                        "error": "payload_too_large",
+                        "message": f"Request body exceeds the {MAX_REQUEST_BYTES:,}-byte limit.",
+                        "warnings": ["Reduce payload size or simplify the GeoJSON geometry."],
+                    },
+                },
+                headers={"X-Canopy-Data-Version": CFG.data_version},
+            )
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def add_version_header(request: Request, call_next):
     response = await call_next(request)
@@ -1029,7 +1071,7 @@ async def health_check():
         "data_version": CFG.data_version,
         "mode": "india_v6",
         "model_version": "india_v6_regional_cog",
-        "cog_path": STATE["cog_path"],
+        "cog_path": Path(STATE["cog_path"]).name if STATE["cog_path"] else None,
         "cog_found": STATE["cog"] is not None,
         "tile_count": len(STATE["tiles_list"]),
         "covered_tiles": len(STATE["tiles_list"]),

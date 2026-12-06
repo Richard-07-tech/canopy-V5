@@ -54,7 +54,7 @@ GET /health
   "data_version": "v6",
   "mode": "india_v6",
   "model_version": "india_v6_regional_cog",
-  "cog_path": "<local-path> V5\\india\\outputs\\india_combined_biomass_mosaic_v6_cog.tif",
+  "cog_path": "india_combined_biomass_mosaic_v6_cog.tif",
   "cog_found": true,
   "tile_count": 148,
   "covered_tiles": 148,

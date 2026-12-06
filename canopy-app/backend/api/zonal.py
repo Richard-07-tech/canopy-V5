@@ -98,7 +98,7 @@ def statistics(geom, repaired=False):
         areas=np.broadcast_to(m.pixel_area_km2_per_row(trans,arr.shape[0])[:,None],arr.shape).copy()
         if tiny:
             for r,c in zip(*np.where(valid)):
-                x,y=trans*(int(c),int(r)); cell=box(x,y+trans.e,x+trans.a,y)
+                x,y=trans @ (int(c),int(r)); cell=box(x,y+trans.e,x+trans.a,y)
                 areas[r,c]*=max(0.,min(1.,mapped.intersection(cell).area/cell.area))
         tree_area+=float(areas[valid].sum());weighted_agb+=float((arr[valid].astype(float)*areas[valid]).sum());pixels+=int(valid.sum())
     if tree_area==0:warnings.append('No valid tree-cover pixels were found. The mean is unavailable; missing raster cells are not assumed to have zero biomass.')
