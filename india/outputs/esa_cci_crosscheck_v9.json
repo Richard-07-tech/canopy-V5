@@ -1,0 +1,141 @@
+{
+  "data_version": "v9",
+  "elapsed_sec": 12.8,
+  "ee_reduce_regions_sec": 3.3,
+  "quota_guard_completed_eecu_hours": 117.2456,
+  "reference_dataset": {
+    "id": "projects/sat-io/open-datasets/ESA/ESA_CCI_AGB/CCI_BIOMASS_100m_AGB_2020_V6",
+    "version": "6.0",
+    "year": 2020,
+    "native_resolution_m": 100,
+    "extraction_scale_m": 1000,
+    "units": "Mg/ha",
+    "bands": [
+      "AGB",
+      "SD"
+    ],
+    "built_from": "ALOS-2 PALSAR-2 (L-band SAR) + Sentinel-1A/B (C-band SAR) via BIOMASAR physical water-cloud inversion, calibrated globally with ICESat-2 and GEDI spaceborne LiDAR and allometric models.",
+    "uses_gedi": true,
+    "uses_gedi_note": "Yes \u2014 ESA CCI v6 uses GEDI and ICESat-2 LiDAR to calibrate global allometric retrieval parameters, though its wall-to-wall predictor is physical L+C-band SAR backscatter rather than direct pixel-level ML on GEDI footprints.",
+    "license": "ESA CCI Data Policy: free and open access (Santoro & Cartus, GAMMA Remote Sensing)"
+  },
+  "overall": {
+    "n_tiles": 133,
+    "our_mean_agb": 97.6,
+    "ref_mean_agb": 46.67,
+    "ref_mean_sd": 25.73,
+    "mean_diff_our_minus_ref": 50.93,
+    "rmse_vs_ref": 55.8,
+    "gedi_1deg_rmse_v7": 9.29,
+    "pearson_r": 0.877,
+    "ols_slope_our_vs_ref": 1.193,
+    "ols_intercept": 41.9
+  },
+  "by_region": {
+    "western_ghats": {
+      "n_tiles": 13,
+      "our_mean_agb": 101.42,
+      "ref_mean_agb": 52.15,
+      "ref_mean_sd": 30.41,
+      "mean_diff_our_minus_ref": 49.27,
+      "rmse_vs_ref": 49.94,
+      "gedi_1deg_rmse_v7": 6.92,
+      "pearson_r": 0.936,
+      "ols_slope_our_vs_ref": 1.028,
+      "ols_intercept": 47.82
+    },
+    "moist_deciduous": {
+      "n_tiles": 19,
+      "our_mean_agb": 79.69,
+      "ref_mean_agb": 31.57,
+      "ref_mean_sd": 15.93,
+      "mean_diff_our_minus_ref": 48.12,
+      "rmse_vs_ref": 48.41,
+      "gedi_1deg_rmse_v7": 7.1,
+      "pearson_r": 0.8583,
+      "ols_slope_our_vs_ref": 0.595,
+      "ols_intercept": 60.9
+    },
+    "dry_deciduous": {
+      "n_tiles": 16,
+      "our_mean_agb": 74.25,
+      "ref_mean_agb": 29.98,
+      "ref_mean_sd": 13.98,
+      "mean_diff_our_minus_ref": 44.26,
+      "rmse_vs_ref": 44.73,
+      "gedi_1deg_rmse_v7": 9.96,
+      "pearson_r": 0.8512,
+      "ols_slope_our_vs_ref": 1.287,
+      "ols_intercept": 35.65
+    },
+    "northern_western_ghats": {
+      "n_tiles": 10,
+      "our_mean_agb": 81.49,
+      "ref_mean_agb": 33.59,
+      "ref_mean_sd": 16.52,
+      "mean_diff_our_minus_ref": 47.9,
+      "rmse_vs_ref": 48.21,
+      "gedi_1deg_rmse_v7": 5.86,
+      "pearson_r": 0.9592,
+      "ols_slope_our_vs_ref": 0.909,
+      "ols_intercept": 50.95
+    },
+    "north_east": {
+      "n_tiles": 29,
+      "our_mean_agb": 150.1,
+      "ref_mean_agb": 93.68,
+      "ref_mean_sd": 56.41,
+      "mean_diff_our_minus_ref": 56.42,
+      "rmse_vs_ref": 64.61,
+      "gedi_1deg_rmse_v7": 10.31,
+      "pearson_r": 0.7093,
+      "ols_slope_our_vs_ref": 1.045,
+      "ols_intercept": 52.22
+    },
+    "himalaya_west": {
+      "n_tiles": 9,
+      "our_mean_agb": 164.37,
+      "ref_mean_agb": 64.34,
+      "ref_mean_sd": 29.66,
+      "mean_diff_our_minus_ref": 100.03,
+      "rmse_vs_ref": 103.12,
+      "gedi_1deg_rmse_v7": 9.68,
+      "pearson_r": 0.6888,
+      "ols_slope_our_vs_ref": 1.192,
+      "ols_intercept": 87.68
+    },
+    "south_india": {
+      "n_tiles": 37,
+      "our_mean_agb": 62.51,
+      "ref_mean_agb": 22.1,
+      "ref_mean_sd": 11.68,
+      "mean_diff_our_minus_ref": 40.41,
+      "rmse_vs_ref": 41.95,
+      "gedi_1deg_rmse_v7": 11.26,
+      "pearson_r": 0.7462,
+      "ols_slope_our_vs_ref": 0.976,
+      "ols_intercept": 40.94
+    }
+  },
+  "bias_by_ref_bin": {
+    "low (<75)": {
+      "n_tiles": 108,
+      "mean_diff_our_minus_ref": 48.51,
+      "our_mean": 82.26,
+      "ref_mean": 33.75
+    },
+    "medium (75-150)": {
+      "n_tiles": 24,
+      "mean_diff_our_minus_ref": 60.58,
+      "our_mean": 160.62,
+      "ref_mean": 100.04
+    },
+    "high (>150)": {
+      "n_tiles": 1,
+      "mean_diff_our_minus_ref": 80.59,
+      "our_mean": 241.79,
+      "ref_mean": 161.2
+    }
+  },
+  "per_tile_csv": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\outputs\\esa_cci_crosscheck_v9.csv"
+}

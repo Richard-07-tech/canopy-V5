@@ -1,0 +1,9 @@
+tile_key,region,tile_id,model_A_mean,model_B_mean,gedi_basic_mean,esa_mean,A_div_gedi_basic,B_div_gedi_basic,A_div_esa,B_div_esa,B_closer_to_gedi_basic
+western_ghats_N12_E75,western_ghats,N12_E75,126.26,113.93,125.54,81.98,1.006,0.907,1.54,1.39,False
+moist_deciduous_N21_E85,moist_deciduous,N21_E85,94.61,76.0,74.8,31.05,1.265,1.016,3.047,2.448,True
+dry_deciduous_N20_E80,dry_deciduous,N20_E80,71.65,53.77,74.45,33.11,0.962,0.722,2.164,1.624,False
+northern_western_ghats_N15_E74,northern_western_ghats,N15_E74,122.44,114.01,97.45,64.4,1.256,1.17,1.901,1.77,True
+north_east_N23_E92,north_east,N23_E92,135.78,118.27,155.87,119.71,0.871,0.759,1.134,0.988,False
+himalaya_west_N29_E79,himalaya_west,N29_E79,146.33,127.61,182.9,77.64,0.8,0.698,1.885,1.644,False
+south_india_N13_E75,south_india,N13_E75,114.98,99.16,120.12,64.71,0.957,0.825,1.777,1.532,False
+north_east_N26_E96,north_east,N26_E96,201.9,199.84,,,,,,,

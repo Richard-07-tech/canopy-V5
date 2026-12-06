@@ -1,0 +1,33 @@
+region,scale,n_units,mean_obs_agb,mean_pred_agb,rmse,mae,bias,r2,rmse_pct_of_mean,mae_pct_of_mean,reliability_note
+western_ghats,250m_cell,261773,122.33,123.49,46.15,33.13,1.16,0.4023,37.7,27.1,OK
+western_ghats,1km_block_min8,12387,126.9,127.14,27.38,19.75,0.24,0.6383,21.6,15.6,OK
+western_ghats,0.25deg_block_min20,147,98.97,102.86,12.39,9.44,3.89,0.8832,12.5,9.5,OK
+western_ghats,1deg_tile_mean,13,109.87,112.5,6.92,5.52,2.63,0.9259,6.3,5.0,LOW_N (<15 units — treat with caution)
+moist_deciduous,250m_cell,172897,92.71,91.61,33.82,24.87,-1.1,0.3182,36.5,26.8,OK
+moist_deciduous,1km_block_min8,4790,111.51,103.57,23.77,18.6,-7.93,0.4115,21.3,16.7,OK
+moist_deciduous,0.25deg_block_min20,229,80.33,84.35,11.45,9.24,4.02,0.626,14.3,11.5,OK
+moist_deciduous,1deg_tile_mean,19,88.52,89.59,7.1,6.18,1.08,0.6457,8.0,7.0,OK
+dry_deciduous,250m_cell,109124,85.6,83.1,33.2,24.79,-2.5,0.1886,38.8,29.0,OK
+dry_deciduous,1km_block_min8,2008,94.76,88.31,23.31,17.95,-6.45,0.2138,24.6,18.9,OK
+dry_deciduous,0.25deg_block_min20,197,75.38,77.68,13.71,10.69,2.3,0.5163,18.2,14.2,OK
+dry_deciduous,1deg_tile_mean,16,78.05,78.83,9.96,6.6,0.78,0.5477,12.8,8.5,OK
+northern_western_ghats,250m_cell,109891,103.4,101.61,40.68,29.71,-1.79,0.316,39.3,28.7,OK
+northern_western_ghats,1km_block_min8,4000,116.91,112.98,27.64,20.64,-3.93,0.3381,23.6,17.7,OK
+northern_western_ghats,0.25deg_block_min20,126,78.31,82.41,15.82,12.13,4.1,0.7005,20.2,15.5,OK
+northern_western_ghats,1deg_tile_mean,10,90.72,90.75,5.86,4.53,0.03,0.9107,6.5,5.0,LOW_N (<15 units — treat with caution)
+north_east,250m_cell,2088777,168.0,167.89,60.36,45.64,-0.11,0.4494,35.9,27.2,OK
+north_east,1km_block_min8,127469,174.65,173.69,37.04,28.63,-0.95,0.637,21.2,16.4,OK
+north_east,0.25deg_block_min20,646,147.88,150.12,16.16,12.29,2.24,0.9098,10.9,8.3,OK
+north_east,1deg_tile_mean,41,159.12,159.78,10.31,7.81,0.65,0.9429,6.5,4.9,OK
+himalaya_west,250m_cell,227017,185.65,186.07,69.3,54.39,0.42,0.3594,37.3,29.3,OK
+himalaya_west,1km_block_min8,11295,193.5,192.3,43.11,34.08,-1.2,0.47,22.3,17.6,OK
+himalaya_west,0.25deg_block_min20,127,161.66,168.83,26.66,17.84,7.16,0.7689,16.5,11.0,OK
+himalaya_west,1deg_tile_mean,9,177.8,179.89,9.68,6.45,2.08,0.9306,5.4,3.6,LOW_N (<15 units — treat with caution)
+south_india,250m_cell,116485,94.59,94.42,38.1,28.22,-0.17,0.4716,40.3,29.8,OK
+south_india,1km_block_min8,3337,116.76,113.36,26.97,21.18,-3.4,0.5999,23.1,18.1,OK
+south_india,0.25deg_block_min20,177,64.51,67.48,15.22,12.65,2.97,0.7622,23.6,19.6,OK
+south_india,1deg_tile_mean,15,67.11,67.37,11.26,10.09,0.26,0.8235,16.8,15.0,OK
+ALL_7_REGIONS,250m_cell,3085964,153.22,153.06,56.72,42.1,-0.17,0.5093,37.0,27.5,OK
+ALL_7_REGIONS,1km_block_min8,165291,166.99,165.72,36.02,27.57,-1.27,0.6664,21.6,16.5,OK
+ALL_7_REGIONS,0.25deg_block_min20,1649,112.27,115.52,15.98,11.87,3.24,0.9173,14.2,10.6,OK
+ALL_7_REGIONS,1deg_tile_mean,123,117.05,118.0,9.29,7.07,0.95,0.9656,7.9,6.0,OK

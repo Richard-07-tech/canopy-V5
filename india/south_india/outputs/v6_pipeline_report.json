@@ -1,0 +1,1242 @@
+{
+  "elapsed_sec": 246.3,
+  "issues": [],
+  "step1_inventory": {
+    "expected_features": 37,
+    "arrived_features": 37,
+    "missing_features": [],
+    "truncated_features": [],
+    "expected_gedi": 15,
+    "arrived_gedi": 15,
+    "missing_gedi": [],
+    "truncated_gedi": [],
+    "total_files_arrived": 52,
+    "band_order_ok": true,
+    "band_mismatches": [],
+    "crs": [
+      "EPSG:4326"
+    ],
+    "resolutions": [
+      [
+        0.002246,
+        0.002246
+      ]
+    ],
+    "mean_nan_frac": 0.0191,
+    "temp_c_range": [
+      20.98,
+      28.92
+    ],
+    "ndvi_range": [
+      -0.78,
+      0.885
+    ],
+    "total_gedi_rows": 116485,
+    "rows_per_tile_min": 255,
+    "rows_per_tile_median": 2160.0,
+    "rows_per_tile_max": 28760,
+    "dropped_nan": 0,
+    "dropped_neg": 0,
+    "dropped_oob": 0,
+    "dropped_dup": 0,
+    "gedi_per_tile": {
+      "N08_E78": {
+        "raw": 255,
+        "clean": 255
+      },
+      "N09_E78": {
+        "raw": 1101,
+        "clean": 1101
+      },
+      "N11_E78": {
+        "raw": 6152,
+        "clean": 6152
+      },
+      "N12_E79": {
+        "raw": 1404,
+        "clean": 1404
+      },
+      "N13_E75": {
+        "raw": 28760,
+        "clean": 28760
+      },
+      "N13_E77": {
+        "raw": 2022,
+        "clean": 2022
+      },
+      "N13_E79": {
+        "raw": 8909,
+        "clean": 8909
+      },
+      "N14_E78": {
+        "raw": 4753,
+        "clean": 4753
+      },
+      "N15_E78": {
+        "raw": 7386,
+        "clean": 7386
+      },
+      "N16_E80": {
+        "raw": 2160,
+        "clean": 2160
+      },
+      "N16_E82": {
+        "raw": 681,
+        "clean": 681
+      },
+      "N17_E81": {
+        "raw": 25913,
+        "clean": 25913
+      },
+      "N18_E79": {
+        "raw": 1699,
+        "clean": 1699
+      },
+      "N18_E80": {
+        "raw": 24350,
+        "clean": 24350
+      },
+      "N19_E77": {
+        "raw": 940,
+        "clean": 940
+      }
+    }
+  },
+  "step2_model": {
+    "n_rows": 116485,
+    "n_tiles": 15,
+    "baseline_loto_rmse": 55.33,
+    "baseline_deg1_gkf_rmse": 56.59,
+    "variants": {
+      "rf": {
+        "loto_r2": 0.4042,
+        "loto_rmse": 40.45,
+        "loto_bias": -4.92,
+        "deg1_gkf_r2": 0.39,
+        "deg1_gkf_rmse": 40.93,
+        "deg1_gkf_bias": -4.02,
+        "bias_by_bin": {
+          "low": {
+            "n": 21004,
+            "bias": 24.17,
+            "rmse": 30.12
+          },
+          "medium": {
+            "n": 64480,
+            "bias": 5.6,
+            "rmse": 26.78
+          },
+          "high": {
+            "n": 31001,
+            "bias": -46.53,
+            "rmse": 63.58
+          }
+        },
+        "best_tile": {
+          "tile_id": "N16_E80",
+          "n": 2160,
+          "gedi_mean": 54.18,
+          "pred_mean": 54.1,
+          "r2": 0.3059,
+          "rmse": 21.95,
+          "bias": -0.07
+        },
+        "worst_tile": {
+          "tile_id": "N19_E77",
+          "n": 940,
+          "gedi_mean": 64.04,
+          "pred_mean": 47.45,
+          "r2": -0.861,
+          "rmse": 27.34,
+          "bias": -16.6
+        },
+        "per_tile": [
+          {
+            "tile_id": "N08_E78",
+            "n": 255,
+            "gedi_mean": 41.26,
+            "pred_mean": 41.76,
+            "r2": 0.0782,
+            "rmse": 23.83,
+            "bias": 0.5
+          },
+          {
+            "tile_id": "N09_E78",
+            "n": 1101,
+            "gedi_mean": 33.08,
+            "pred_mean": 42.97,
+            "r2": -0.0379,
+            "rmse": 25.11,
+            "bias": 9.89
+          },
+          {
+            "tile_id": "N11_E78",
+            "n": 6152,
+            "gedi_mean": 88.7,
+            "pred_mean": 101.69,
+            "r2": 0.0292,
+            "rmse": 44.06,
+            "bias": 12.98
+          },
+          {
+            "tile_id": "N12_E79",
+            "n": 1404,
+            "gedi_mean": 53.59,
+            "pred_mean": 59.31,
+            "r2": 0.1228,
+            "rmse": 29.62,
+            "bias": 5.73
+          },
+          {
+            "tile_id": "N13_E75",
+            "n": 28760,
+            "gedi_mean": 128.14,
+            "pred_mean": 117.24,
+            "r2": 0.0976,
+            "rmse": 57.73,
+            "bias": -10.9
+          },
+          {
+            "tile_id": "N13_E77",
+            "n": 2022,
+            "gedi_mean": 56.13,
+            "pred_mean": 55.74,
+            "r2": -0.0658,
+            "rmse": 28.8,
+            "bias": -0.38
+          },
+          {
+            "tile_id": "N13_E79",
+            "n": 8909,
+            "gedi_mean": 44.66,
+            "pred_mean": 61.83,
+            "r2": -0.07,
+            "rmse": 31.83,
+            "bias": 17.17
+          },
+          {
+            "tile_id": "N14_E78",
+            "n": 4753,
+            "gedi_mean": 35.2,
+            "pred_mean": 48.57,
+            "r2": -0.0719,
+            "rmse": 25.27,
+            "bias": 13.37
+          },
+          {
+            "tile_id": "N15_E78",
+            "n": 7386,
+            "gedi_mean": 69.23,
+            "pred_mean": 54.49,
+            "r2": -0.0687,
+            "rmse": 28.58,
+            "bias": -14.75
+          },
+          {
+            "tile_id": "N16_E80",
+            "n": 2160,
+            "gedi_mean": 54.18,
+            "pred_mean": 54.1,
+            "r2": 0.3059,
+            "rmse": 21.95,
+            "bias": -0.07
+          },
+          {
+            "tile_id": "N16_E82",
+            "n": 681,
+            "gedi_mean": 74.03,
+            "pred_mean": 69.09,
+            "r2": 0.0482,
+            "rmse": 19.69,
+            "bias": -4.94
+          },
+          {
+            "tile_id": "N17_E81",
+            "n": 25913,
+            "gedi_mean": 112.42,
+            "pred_mean": 105.1,
+            "r2": 0.2989,
+            "rmse": 34.37,
+            "bias": -7.32
+          },
+          {
+            "tile_id": "N18_E79",
+            "n": 1699,
+            "gedi_mean": 60.41,
+            "pred_mean": 75.25,
+            "r2": -0.4942,
+            "rmse": 25.05,
+            "bias": 14.85
+          },
+          {
+            "tile_id": "N18_E80",
+            "n": 24350,
+            "gedi_mean": 91.64,
+            "pred_mean": 80.06,
+            "r2": 0.1604,
+            "rmse": 33.51,
+            "bias": -11.58
+          },
+          {
+            "tile_id": "N19_E77",
+            "n": 940,
+            "gedi_mean": 64.04,
+            "pred_mean": 47.45,
+            "r2": -0.861,
+            "rmse": 27.34,
+            "bias": -16.6
+          }
+        ]
+      },
+      "hist_gbr": {
+        "loto_r2": 0.4173,
+        "loto_rmse": 40.01,
+        "loto_bias": -3.69,
+        "deg1_gkf_r2": 0.4041,
+        "deg1_gkf_rmse": 40.46,
+        "deg1_gkf_bias": -2.94,
+        "bias_by_bin": {
+          "low": {
+            "n": 21004,
+            "bias": 22.66,
+            "rmse": 29.7
+          },
+          "medium": {
+            "n": 64480,
+            "bias": 6.36,
+            "rmse": 28.92
+          },
+          "high": {
+            "n": 31001,
+            "bias": -42.45,
+            "rmse": 60.64
+          }
+        },
+        "best_tile": {
+          "tile_id": "N17_E81",
+          "n": 25913,
+          "gedi_mean": 112.42,
+          "pred_mean": 104.8,
+          "r2": 0.2664,
+          "rmse": 35.15,
+          "bias": -7.62
+        },
+        "worst_tile": {
+          "tile_id": "N19_E77",
+          "n": 940,
+          "gedi_mean": 64.04,
+          "pred_mean": 46.77,
+          "r2": -1.0312,
+          "rmse": 28.56,
+          "bias": -17.27
+        },
+        "per_tile": [
+          {
+            "tile_id": "N08_E78",
+            "n": 255,
+            "gedi_mean": 41.26,
+            "pred_mean": 37.15,
+            "r2": 0.025,
+            "rmse": 24.51,
+            "bias": -4.11
+          },
+          {
+            "tile_id": "N09_E78",
+            "n": 1101,
+            "gedi_mean": 33.08,
+            "pred_mean": 42.14,
+            "r2": -0.1468,
+            "rmse": 26.39,
+            "bias": 9.06
+          },
+          {
+            "tile_id": "N11_E78",
+            "n": 6152,
+            "gedi_mean": 88.7,
+            "pred_mean": 101.13,
+            "r2": -0.0528,
+            "rmse": 45.88,
+            "bias": 12.42
+          },
+          {
+            "tile_id": "N12_E79",
+            "n": 1404,
+            "gedi_mean": 53.59,
+            "pred_mean": 60.35,
+            "r2": 0.0272,
+            "rmse": 31.2,
+            "bias": 6.76
+          },
+          {
+            "tile_id": "N13_E75",
+            "n": 28760,
+            "gedi_mean": 128.14,
+            "pred_mean": 123.79,
+            "r2": 0.1729,
+            "rmse": 55.26,
+            "bias": -4.35
+          },
+          {
+            "tile_id": "N13_E77",
+            "n": 2022,
+            "gedi_mean": 56.13,
+            "pred_mean": 54.43,
+            "r2": -0.0343,
+            "rmse": 28.37,
+            "bias": -1.7
+          },
+          {
+            "tile_id": "N13_E79",
+            "n": 8909,
+            "gedi_mean": 44.66,
+            "pred_mean": 60.06,
+            "r2": -0.0496,
+            "rmse": 31.53,
+            "bias": 15.4
+          },
+          {
+            "tile_id": "N14_E78",
+            "n": 4753,
+            "gedi_mean": 35.2,
+            "pred_mean": 43.97,
+            "r2": 0.0973,
+            "rmse": 23.19,
+            "bias": 8.77
+          },
+          {
+            "tile_id": "N15_E78",
+            "n": 7386,
+            "gedi_mean": 69.23,
+            "pred_mean": 51.87,
+            "r2": -0.1861,
+            "rmse": 30.11,
+            "bias": -17.37
+          },
+          {
+            "tile_id": "N16_E80",
+            "n": 2160,
+            "gedi_mean": 54.18,
+            "pred_mean": 50.25,
+            "r2": 0.1985,
+            "rmse": 23.59,
+            "bias": -3.92
+          },
+          {
+            "tile_id": "N16_E82",
+            "n": 681,
+            "gedi_mean": 74.03,
+            "pred_mean": 64.39,
+            "r2": -0.203,
+            "rmse": 22.14,
+            "bias": -9.64
+          },
+          {
+            "tile_id": "N17_E81",
+            "n": 25913,
+            "gedi_mean": 112.42,
+            "pred_mean": 104.8,
+            "r2": 0.2664,
+            "rmse": 35.15,
+            "bias": -7.62
+          },
+          {
+            "tile_id": "N18_E79",
+            "n": 1699,
+            "gedi_mean": 60.41,
+            "pred_mean": 76.8,
+            "r2": -0.6271,
+            "rmse": 26.15,
+            "bias": 16.39
+          },
+          {
+            "tile_id": "N18_E80",
+            "n": 24350,
+            "gedi_mean": 91.64,
+            "pred_mean": 81.53,
+            "r2": 0.1357,
+            "rmse": 34.0,
+            "bias": -10.11
+          },
+          {
+            "tile_id": "N19_E77",
+            "n": 940,
+            "gedi_mean": 64.04,
+            "pred_mean": 46.77,
+            "r2": -1.0312,
+            "rmse": 28.56,
+            "bias": -17.27
+          }
+        ]
+      },
+      "rf_calibrated": {
+        "loto_r2": 0.4011,
+        "loto_rmse": 40.56,
+        "loto_bias": -1.12,
+        "deg1_gkf_r2": 0.3616,
+        "deg1_gkf_rmse": 41.88,
+        "deg1_gkf_bias": -0.95,
+        "bias_by_bin": {
+          "low": {
+            "n": 21004,
+            "bias": 27.03,
+            "rmse": 33.28
+          },
+          "medium": {
+            "n": 64480,
+            "bias": 9.04,
+            "rmse": 29.28
+          },
+          "high": {
+            "n": 31001,
+            "bias": -41.3,
+            "rmse": 60.4
+          }
+        },
+        "best_tile": {
+          "tile_id": "N17_E81",
+          "n": 25913,
+          "gedi_mean": 112.42,
+          "pred_mean": 110.98,
+          "r2": 0.3298,
+          "rmse": 33.6,
+          "bias": -1.44
+        },
+        "worst_tile": {
+          "tile_id": "N18_E79",
+          "n": 1699,
+          "gedi_mean": 60.41,
+          "pred_mean": 79.26,
+          "r2": -0.8751,
+          "rmse": 28.07,
+          "bias": 18.86
+        },
+        "per_tile": [
+          {
+            "tile_id": "N08_E78",
+            "n": 255,
+            "gedi_mean": 41.26,
+            "pred_mean": 42.67,
+            "r2": 0.0706,
+            "rmse": 23.93,
+            "bias": 1.41
+          },
+          {
+            "tile_id": "N09_E78",
+            "n": 1101,
+            "gedi_mean": 33.08,
+            "pred_mean": 44.31,
+            "r2": -0.0905,
+            "rmse": 25.74,
+            "bias": 11.23
+          },
+          {
+            "tile_id": "N11_E78",
+            "n": 6152,
+            "gedi_mean": 88.7,
+            "pred_mean": 109.17,
+            "r2": -0.147,
+            "rmse": 47.89,
+            "bias": 20.46
+          },
+          {
+            "tile_id": "N12_E79",
+            "n": 1404,
+            "gedi_mean": 53.59,
+            "pred_mean": 61.8,
+            "r2": 0.0561,
+            "rmse": 30.73,
+            "bias": 8.22
+          },
+          {
+            "tile_id": "N13_E75",
+            "n": 28760,
+            "gedi_mean": 128.14,
+            "pred_mean": 121.22,
+            "r2": 0.1173,
+            "rmse": 57.09,
+            "bias": -6.92
+          },
+          {
+            "tile_id": "N13_E77",
+            "n": 2022,
+            "gedi_mean": 56.13,
+            "pred_mean": 57.83,
+            "r2": -0.0871,
+            "rmse": 29.09,
+            "bias": 1.71
+          },
+          {
+            "tile_id": "N13_E79",
+            "n": 8909,
+            "gedi_mean": 44.66,
+            "pred_mean": 67.47,
+            "r2": -0.3105,
+            "rmse": 35.23,
+            "bias": 22.8
+          },
+          {
+            "tile_id": "N14_E78",
+            "n": 4753,
+            "gedi_mean": 35.2,
+            "pred_mean": 51.87,
+            "r2": -0.2417,
+            "rmse": 27.2,
+            "bias": 16.67
+          },
+          {
+            "tile_id": "N15_E78",
+            "n": 7386,
+            "gedi_mean": 69.23,
+            "pred_mean": 54.32,
+            "r2": -0.0711,
+            "rmse": 28.61,
+            "bias": -14.91
+          },
+          {
+            "tile_id": "N16_E80",
+            "n": 2160,
+            "gedi_mean": 54.18,
+            "pred_mean": 56.11,
+            "r2": 0.2986,
+            "rmse": 22.07,
+            "bias": 1.94
+          },
+          {
+            "tile_id": "N16_E82",
+            "n": 681,
+            "gedi_mean": 74.03,
+            "pred_mean": 72.27,
+            "r2": 0.091,
+            "rmse": 19.25,
+            "bias": -1.76
+          },
+          {
+            "tile_id": "N17_E81",
+            "n": 25913,
+            "gedi_mean": 112.42,
+            "pred_mean": 110.98,
+            "r2": 0.3298,
+            "rmse": 33.6,
+            "bias": -1.44
+          },
+          {
+            "tile_id": "N18_E79",
+            "n": 1699,
+            "gedi_mean": 60.41,
+            "pred_mean": 79.26,
+            "r2": -0.8751,
+            "rmse": 28.07,
+            "bias": 18.86
+          },
+          {
+            "tile_id": "N18_E80",
+            "n": 24350,
+            "gedi_mean": 91.64,
+            "pred_mean": 81.78,
+            "r2": 0.1806,
+            "rmse": 33.1,
+            "bias": -9.86
+          },
+          {
+            "tile_id": "N19_E77",
+            "n": 940,
+            "gedi_mean": 64.04,
+            "pred_mean": 48.44,
+            "r2": -0.8163,
+            "rmse": 27.01,
+            "bias": -15.6
+          }
+        ]
+      }
+    },
+    "best_variant": "hist_gbr",
+    "top5_features": [
+      [
+        "rain_annual_mm",
+        0.1969
+      ],
+      [
+        "s2_dry_NDVI",
+        0.109
+      ],
+      [
+        "s2_dry_B12",
+        0.0946
+      ],
+      [
+        "s2_dry_B4",
+        0.0707
+      ],
+      [
+        "slope",
+        0.0656
+      ]
+    ],
+    "saved_models": {
+      "rf": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\models\\south_india_v6_rf.joblib",
+      "hist_gbr": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\models\\south_india_v6_hist_gbr.joblib",
+      "rf_calibrated": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\models\\south_india_v6_rf_calibrated.joblib",
+      "best": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\models\\south_india_v6_best.joblib"
+    }
+  },
+  "step3_neighbour_comparison": {
+    "comparison": {
+      "south_india_v6_best": {
+        "model_type": "hist_gbr",
+        "r2": 0.4173,
+        "rmse": 40.01,
+        "bias": -3.69
+      },
+      "western_ghats_v4_best": {
+        "model_type": "rf",
+        "r2": 0.4449,
+        "rmse": 39.05,
+        "bias": 2.8
+      },
+      "dry_deciduous_v4_best": {
+        "model_type": "hist_gbr",
+        "r2": 0.3577,
+        "rmse": 42.0,
+        "bias": -9.53
+      },
+      "moist_deciduous_v4_best": {
+        "model_type": "rf",
+        "r2": 0.2143,
+        "rmse": 46.46,
+        "bias": -7.84
+      },
+      "south_india_plus_western_ghats": {
+        "model_type": "hist_gbr_with_region_flag",
+        "wg_rows_added": 261773,
+        "r2": 0.4716,
+        "rmse": 38.1,
+        "bias": -0.17
+      }
+    },
+    "best_approach": "south_india_plus_western_ghats",
+    "comb_model_path": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\models\\south_india_v6_plus_wg.joblib"
+  },
+  "step4_extrapolation": {
+    "counts": {
+      "WITHIN_TRAINING_RANGE": 16,
+      "EXTRAPOLATED": 6,
+      "STRONGLY_EXTRAPOLATED": 0
+    },
+    "tiles": [
+      {
+        "tile_id": "N13_E80",
+        "states": "Tamil Nadu, Andhra Pradesh",
+        "forest_pixels": 6892,
+        "oor_fraction": 0.2313,
+        "oor_pct": 23.13,
+        "mean_nn_dist": 1.931,
+        "flag": "EXTRAPOLATED"
+      },
+      {
+        "tile_id": "N16_E81",
+        "states": "Andhra Pradesh",
+        "forest_pixels": 39352,
+        "oor_fraction": 0.1968,
+        "oor_pct": 19.68,
+        "mean_nn_dist": 1.671,
+        "flag": "EXTRAPOLATED"
+      },
+      {
+        "tile_id": "N10_E79",
+        "states": "Tamil Nadu, Puducherry",
+        "forest_pixels": 32680,
+        "oor_fraction": 0.1429,
+        "oor_pct": 14.29,
+        "mean_nn_dist": 1.709,
+        "flag": "EXTRAPOLATED"
+      },
+      {
+        "tile_id": "N11_E79",
+        "states": "Tamil Nadu, Puducherry",
+        "forest_pixels": 40771,
+        "oor_fraction": 0.118,
+        "oor_pct": 11.8,
+        "mean_nn_dist": 1.692,
+        "flag": "EXTRAPOLATED"
+      },
+      {
+        "tile_id": "N12_E80",
+        "states": "Tamil Nadu",
+        "forest_pixels": 6542,
+        "oor_fraction": 0.109,
+        "oor_pct": 10.9,
+        "mean_nn_dist": 1.713,
+        "flag": "EXTRAPOLATED"
+      },
+      {
+        "tile_id": "N15_E79",
+        "states": "Andhra Pradesh",
+        "forest_pixels": 32250,
+        "oor_fraction": 0.1018,
+        "oor_pct": 10.18,
+        "mean_nn_dist": 1.607,
+        "flag": "EXTRAPOLATED"
+      },
+      {
+        "tile_id": "N16_E79",
+        "states": "Andhra Pradesh, Telangana",
+        "forest_pixels": 19989,
+        "oor_fraction": 0.0807,
+        "oor_pct": 8.07,
+        "mean_nn_dist": 1.636,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N10_E78",
+        "states": "Tamil Nadu",
+        "forest_pixels": 49328,
+        "oor_fraction": 0.0723,
+        "oor_pct": 7.23,
+        "mean_nn_dist": 1.552,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N13_E76",
+        "states": "Karnataka, Andhra Pradesh",
+        "forest_pixels": 48022,
+        "oor_fraction": 0.0635,
+        "oor_pct": 6.35,
+        "mean_nn_dist": 1.532,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N14_E79",
+        "states": "Andhra Pradesh",
+        "forest_pixels": 57613,
+        "oor_fraction": 0.0619,
+        "oor_pct": 6.19,
+        "mean_nn_dist": 1.586,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N16_E78",
+        "states": "Telangana, Andhra Pradesh",
+        "forest_pixels": 24280,
+        "oor_fraction": 0.0595,
+        "oor_pct": 5.95,
+        "mean_nn_dist": 1.68,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N13_E78",
+        "states": "Andhra Pradesh, Karnataka, Tamil Nadu",
+        "forest_pixels": 22135,
+        "oor_fraction": 0.0459,
+        "oor_pct": 4.59,
+        "mean_nn_dist": 1.492,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N17_E80",
+        "states": "Telangana, Andhra Pradesh",
+        "forest_pixels": 76712,
+        "oor_fraction": 0.0427,
+        "oor_pct": 4.27,
+        "mean_nn_dist": 1.374,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N14_E75",
+        "states": "Karnataka",
+        "forest_pixels": 48568,
+        "oor_fraction": 0.0407,
+        "oor_pct": 4.07,
+        "mean_nn_dist": 1.707,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N17_E83",
+        "states": "Andhra Pradesh",
+        "forest_pixels": 16551,
+        "oor_fraction": 0.0384,
+        "oor_pct": 3.84,
+        "mean_nn_dist": 1.549,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N12_E74",
+        "states": "Karnataka",
+        "forest_pixels": 8826,
+        "oor_fraction": 0.0365,
+        "oor_pct": 3.65,
+        "mean_nn_dist": 1.824,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N18_E78",
+        "states": "Telangana",
+        "forest_pixels": 27397,
+        "oor_fraction": 0.0252,
+        "oor_pct": 2.52,
+        "mean_nn_dist": 1.618,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N12_E78",
+        "states": "Tamil Nadu, Andhra Pradesh, Karnataka",
+        "forest_pixels": 67697,
+        "oor_fraction": 0.0234,
+        "oor_pct": 2.34,
+        "mean_nn_dist": 1.428,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N18_E81",
+        "states": "Andhra Pradesh",
+        "forest_pixels": 116930,
+        "oor_fraction": 0.0216,
+        "oor_pct": 2.16,
+        "mean_nn_dist": 1.352,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N19_E79",
+        "states": "Telangana",
+        "forest_pixels": 71184,
+        "oor_fraction": 0.0199,
+        "oor_pct": 1.99,
+        "mean_nn_dist": 1.393,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N19_E78",
+        "states": "Telangana",
+        "forest_pixels": 55806,
+        "oor_fraction": 0.0196,
+        "oor_pct": 1.96,
+        "mean_nn_dist": 1.512,
+        "flag": "WITHIN_TRAINING_RANGE"
+      },
+      {
+        "tile_id": "N17_E82",
+        "states": "Andhra Pradesh",
+        "forest_pixels": 104027,
+        "oor_fraction": 0.0109,
+        "oor_pct": 1.09,
+        "mean_nn_dist": 1.475,
+        "flag": "WITHIN_TRAINING_RANGE"
+      }
+    ],
+    "csv_path": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\tile_flags_v6.csv"
+  },
+  "step5_mosaic_and_states": {
+    "south_india_raw_stats": {
+      "forest_area_km2": 110024.1,
+      "agb_min": 12.91,
+      "agb_mean": 72.13,
+      "agb_max": 284.61,
+      "total_carbon_mt_c": 372.97,
+      "total_co2e_mt": 1368.81
+    },
+    "south_india_india_stats": {
+      "forest_area_km2": 110017.2,
+      "agb_min": 12.91,
+      "agb_mean": 72.13,
+      "agb_max": 284.61,
+      "total_carbon_mt_c": 372.96,
+      "total_co2e_mt": 1368.75
+    },
+    "combined_v6_stats": {
+      "forest_area_km2": 546934.2,
+      "agb_min": 3.8,
+      "agb_mean": 109.78,
+      "agb_max": 459.19,
+      "total_carbon_mt_c": 2822.06,
+      "total_co2e_mt": 10356.96
+    },
+    "overlapping_tiles": [],
+    "tile_pred_means": {
+      "N13_E75": 112.6,
+      "N18_E80": 81.88,
+      "N17_E81": 95.16,
+      "N13_E79": 49.98,
+      "N11_E78": 75.93,
+      "N15_E78": 62.1,
+      "N12_E79": 59.56,
+      "N16_E80": 49.39,
+      "N18_E79": 61.38,
+      "N09_E78": 32.26,
+      "N14_E78": 41.63,
+      "N19_E77": 49.41,
+      "N16_E82": 63.92,
+      "N13_E77": 55.47,
+      "N08_E78": 39.32,
+      "N18_E81": 87.18,
+      "N17_E82": 87.85,
+      "N17_E80": 71.88,
+      "N19_E79": 78.12,
+      "N12_E78": 74.51,
+      "N19_E78": 62.27,
+      "N14_E79": 41.9,
+      "N10_E78": 64.32,
+      "N14_E75": 72.62,
+      "N13_E76": 54.26,
+      "N16_E81": 61.4,
+      "N17_E83": 52.98,
+      "N11_E79": 60.67,
+      "N12_E74": 81.74,
+      "N10_E79": 61.75,
+      "N15_E79": 40.62,
+      "N18_E78": 52.52,
+      "N16_E78": 52.51,
+      "N13_E78": 58.23,
+      "N12_E80": 67.75,
+      "N16_E79": 40.77,
+      "N13_E80": 56.99
+    },
+    "south_state_comparison": [
+      {
+        "state": "Tamil Nadu",
+        "v5_cov_pct": 0.0,
+        "v6_cov_pct": 0,
+        "v6_status": "UNCOVERED",
+        "v5_forest_km2": 0.0,
+        "v6_forest_km2": 0,
+        "v5_mean_agb": 0.0,
+        "v6_mean_agb": 0,
+        "v5_carbon_mt_c": 0.0,
+        "v6_carbon_mt_c": 0
+      },
+      {
+        "state": "Karnataka",
+        "v5_cov_pct": 30.4,
+        "v6_cov_pct": 56.9,
+        "v6_status": "PARTIAL",
+        "v5_forest_km2": 30776.4,
+        "v6_forest_km2": 47305.4,
+        "v5_mean_agb": 102.82,
+        "v6_mean_agb": 98.65,
+        "v5_carbon_mt_c": 148.72,
+        "v6_carbon_mt_c": 219.34
+      },
+      {
+        "state": "Andhra Pradesh",
+        "v5_cov_pct": 0.0,
+        "v6_cov_pct": 0,
+        "v6_status": "UNCOVERED",
+        "v5_forest_km2": 0.0,
+        "v6_forest_km2": 0,
+        "v5_mean_agb": 0.0,
+        "v6_mean_agb": 0,
+        "v5_carbon_mt_c": 0.0,
+        "v6_carbon_mt_c": 0
+      },
+      {
+        "state": "Telangana",
+        "v5_cov_pct": 0.0,
+        "v6_cov_pct": 65.0,
+        "v6_status": "PARTIAL",
+        "v5_forest_km2": 0.0,
+        "v6_forest_km2": 19892.8,
+        "v5_mean_agb": 0.0,
+        "v6_mean_agb": 71.34,
+        "v5_carbon_mt_c": 0.0,
+        "v6_carbon_mt_c": 66.7
+      },
+      {
+        "state": "Puducherry",
+        "v5_cov_pct": 23.4,
+        "v6_cov_pct": 100.0,
+        "v6_status": "COMPLETE",
+        "v5_forest_km2": 98.0,
+        "v6_forest_km2": 217.4,
+        "v5_mean_agb": 84.55,
+        "v6_mean_agb": 72.04,
+        "v5_carbon_mt_c": 0.39,
+        "v6_carbon_mt_c": 0.74
+      }
+    ],
+    "outputs": {
+      "pred_tiles_dir": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\outputs\\pred_tiles_v6",
+      "south_india_mosaic_v6": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\outputs\\south_india_biomass_mosaic_v6.tif",
+      "south_india_preview_v6": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\outputs\\south_india_biomass_preview_v6.png",
+      "south_india_mosaic_v6_india": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\outputs\\south_india_biomass_mosaic_v6_india.tif",
+      "south_india_preview_v6_india": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\south_india\\outputs\\south_india_biomass_preview_v6_india.png",
+      "india_combined_mosaic_v6": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\outputs\\india_combined_biomass_mosaic_v6.tif",
+      "india_combined_preview_v6": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\outputs\\india_combined_biomass_preview_v6.png",
+      "india_state_biomass_v6_csv": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\outputs\\india_state_biomass_v6.csv"
+    }
+  },
+  "step6_sanity": {
+    "per_tile_gedi_vs_pred": [
+      {
+        "tile_id": "N08_E78",
+        "gedi_rows": 255,
+        "gedi_mean_agb": 41.26,
+        "tile_pred_mean_agb": 39.32,
+        "diff_pred_minus_gedi": -1.94
+      },
+      {
+        "tile_id": "N09_E78",
+        "gedi_rows": 1101,
+        "gedi_mean_agb": 33.08,
+        "tile_pred_mean_agb": 32.26,
+        "diff_pred_minus_gedi": -0.82
+      },
+      {
+        "tile_id": "N11_E78",
+        "gedi_rows": 6152,
+        "gedi_mean_agb": 88.7,
+        "tile_pred_mean_agb": 75.93,
+        "diff_pred_minus_gedi": -12.77
+      },
+      {
+        "tile_id": "N12_E79",
+        "gedi_rows": 1404,
+        "gedi_mean_agb": 53.59,
+        "tile_pred_mean_agb": 59.56,
+        "diff_pred_minus_gedi": 5.97
+      },
+      {
+        "tile_id": "N13_E75",
+        "gedi_rows": 28760,
+        "gedi_mean_agb": 128.14,
+        "tile_pred_mean_agb": 112.6,
+        "diff_pred_minus_gedi": -15.54
+      },
+      {
+        "tile_id": "N13_E77",
+        "gedi_rows": 2022,
+        "gedi_mean_agb": 56.13,
+        "tile_pred_mean_agb": 55.47,
+        "diff_pred_minus_gedi": -0.66
+      },
+      {
+        "tile_id": "N13_E79",
+        "gedi_rows": 8909,
+        "gedi_mean_agb": 44.66,
+        "tile_pred_mean_agb": 49.98,
+        "diff_pred_minus_gedi": 5.32
+      },
+      {
+        "tile_id": "N14_E78",
+        "gedi_rows": 4753,
+        "gedi_mean_agb": 35.2,
+        "tile_pred_mean_agb": 41.63,
+        "diff_pred_minus_gedi": 6.43
+      },
+      {
+        "tile_id": "N15_E78",
+        "gedi_rows": 7386,
+        "gedi_mean_agb": 69.23,
+        "tile_pred_mean_agb": 62.1,
+        "diff_pred_minus_gedi": -7.13
+      },
+      {
+        "tile_id": "N16_E80",
+        "gedi_rows": 2160,
+        "gedi_mean_agb": 54.18,
+        "tile_pred_mean_agb": 49.39,
+        "diff_pred_minus_gedi": -4.79
+      },
+      {
+        "tile_id": "N16_E82",
+        "gedi_rows": 681,
+        "gedi_mean_agb": 74.03,
+        "tile_pred_mean_agb": 63.92,
+        "diff_pred_minus_gedi": -10.11
+      },
+      {
+        "tile_id": "N17_E81",
+        "gedi_rows": 25913,
+        "gedi_mean_agb": 112.42,
+        "tile_pred_mean_agb": 95.16,
+        "diff_pred_minus_gedi": -17.26
+      },
+      {
+        "tile_id": "N18_E79",
+        "gedi_rows": 1699,
+        "gedi_mean_agb": 60.41,
+        "tile_pred_mean_agb": 61.38,
+        "diff_pred_minus_gedi": 0.97
+      },
+      {
+        "tile_id": "N18_E80",
+        "gedi_rows": 24350,
+        "gedi_mean_agb": 91.64,
+        "tile_pred_mean_agb": 81.88,
+        "diff_pred_minus_gedi": -9.76
+      },
+      {
+        "tile_id": "N19_E77",
+        "gedi_rows": 940,
+        "gedi_mean_agb": 64.04,
+        "tile_pred_mean_agb": 49.41,
+        "diff_pred_minus_gedi": -14.63
+      }
+    ],
+    "spot_checks": [
+      {
+        "area": "Nallamala Hills (AP/TS)",
+        "bbox": [
+          78.7,
+          15.8,
+          79.2,
+          16.3
+        ],
+        "forest_pixels": 22365,
+        "mean_agb": 56.19,
+        "p10_agb": 40.63,
+        "p90_agb": 72.27
+      },
+      {
+        "area": "Papikonda (AP)",
+        "bbox": [
+          81.4,
+          17.3,
+          81.8,
+          17.7
+        ],
+        "forest_pixels": 30028,
+        "mean_agb": 119.02,
+        "p10_agb": 95.06,
+        "p90_agb": 137.44
+      },
+      {
+        "area": "Seshachalam Hills (AP)",
+        "bbox": [
+          79.1,
+          13.6,
+          79.5,
+          13.9
+        ],
+        "forest_pixels": 16888,
+        "mean_agb": 58.02,
+        "p10_agb": 35.18,
+        "p90_agb": 79.6
+      },
+      {
+        "area": "Kolli / Shevaroy Hills (TN)",
+        "bbox": [
+          78.2,
+          11.2,
+          78.5,
+          11.9
+        ],
+        "forest_pixels": 23647,
+        "mean_agb": 85.57,
+        "p10_agb": 50.88,
+        "p90_agb": 120.14
+      },
+      {
+        "area": "Malnad / Chikkamagaluru (KA)",
+        "bbox": [
+          75.2,
+          13.1,
+          75.8,
+          13.6
+        ],
+        "forest_pixels": 51634,
+        "mean_agb": 128.6,
+        "p10_agb": 97.0,
+        "p90_agb": 164.64
+      }
+    ],
+    "western_ghats_ref_mean_agb": 108.14
+  }
+}

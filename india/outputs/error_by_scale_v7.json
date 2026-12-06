@@ -1,0 +1,499 @@
+{
+  "data_version": "v7",
+  "elapsed_sec": 907.5,
+  "state_totals_error_note": "Error for state-level totals is NOT directly measured here because states span multiple tiles, several states have partial tile coverage, and GEDI footprints sample only a subset of tree-cover pixels rather than full-state censuses.",
+  "scales_definition": {
+    "250m_cell": "Individual held-out 250 m GEDI grid cells (LOTO CV).",
+    "1km_block_min8": "Mean of 4x4 cell (~1 km, 0.008983 deg) blocks with >= 8 GEDI cells.",
+    "0.25deg_block_min20": "Mean of 0.25-degree blocks with >= 20 GEDI cells.",
+    "1deg_tile_mean": "Mean of 1-degree tiles (predicted tile mean vs observed GEDI tile mean)."
+  },
+  "overall": {
+    "250m_cell": {
+      "region": "ALL_7_REGIONS",
+      "scale": "250m_cell",
+      "n_units": 3085964,
+      "mean_obs_agb": 153.22,
+      "mean_pred_agb": 153.06,
+      "rmse": 56.72,
+      "mae": 42.1,
+      "bias": -0.17,
+      "r2": 0.5093,
+      "rmse_pct_of_mean": 37.0,
+      "mae_pct_of_mean": 27.5,
+      "reliability_note": "OK"
+    },
+    "1km_block_min8": {
+      "region": "ALL_7_REGIONS",
+      "scale": "1km_block_min8",
+      "n_units": 165291,
+      "mean_obs_agb": 166.99,
+      "mean_pred_agb": 165.72,
+      "rmse": 36.02,
+      "mae": 27.57,
+      "bias": -1.27,
+      "r2": 0.6664,
+      "rmse_pct_of_mean": 21.6,
+      "mae_pct_of_mean": 16.5,
+      "reliability_note": "OK"
+    },
+    "0.25deg_block_min20": {
+      "region": "ALL_7_REGIONS",
+      "scale": "0.25deg_block_min20",
+      "n_units": 1649,
+      "mean_obs_agb": 112.27,
+      "mean_pred_agb": 115.52,
+      "rmse": 15.98,
+      "mae": 11.87,
+      "bias": 3.24,
+      "r2": 0.9173,
+      "rmse_pct_of_mean": 14.2,
+      "mae_pct_of_mean": 10.6,
+      "reliability_note": "OK"
+    },
+    "1deg_tile_mean": {
+      "region": "ALL_7_REGIONS",
+      "scale": "1deg_tile_mean",
+      "n_units": 123,
+      "mean_obs_agb": 117.05,
+      "mean_pred_agb": 118.0,
+      "rmse": 9.29,
+      "mae": 7.07,
+      "bias": 0.95,
+      "r2": 0.9656,
+      "rmse_pct_of_mean": 7.9,
+      "mae_pct_of_mean": 6.0,
+      "reliability_note": "OK"
+    }
+  },
+  "by_region": {
+    "western_ghats": {
+      "model_type": "rf",
+      "scales": {
+        "250m_cell": {
+          "region": "western_ghats",
+          "scale": "250m_cell",
+          "n_units": 261773,
+          "mean_obs_agb": 122.33,
+          "mean_pred_agb": 123.49,
+          "rmse": 46.15,
+          "mae": 33.13,
+          "bias": 1.16,
+          "r2": 0.4023,
+          "rmse_pct_of_mean": 37.7,
+          "mae_pct_of_mean": 27.1,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "western_ghats",
+          "scale": "1km_block_min8",
+          "n_units": 12387,
+          "mean_obs_agb": 126.9,
+          "mean_pred_agb": 127.14,
+          "rmse": 27.38,
+          "mae": 19.75,
+          "bias": 0.24,
+          "r2": 0.6383,
+          "rmse_pct_of_mean": 21.6,
+          "mae_pct_of_mean": 15.6,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "western_ghats",
+          "scale": "0.25deg_block_min20",
+          "n_units": 147,
+          "mean_obs_agb": 98.97,
+          "mean_pred_agb": 102.86,
+          "rmse": 12.39,
+          "mae": 9.44,
+          "bias": 3.89,
+          "r2": 0.8832,
+          "rmse_pct_of_mean": 12.5,
+          "mae_pct_of_mean": 9.5,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "western_ghats",
+          "scale": "1deg_tile_mean",
+          "n_units": 13,
+          "mean_obs_agb": 109.87,
+          "mean_pred_agb": 112.5,
+          "rmse": 6.92,
+          "mae": 5.52,
+          "bias": 2.63,
+          "r2": 0.9259,
+          "rmse_pct_of_mean": 6.3,
+          "mae_pct_of_mean": 5.0,
+          "reliability_note": "LOW_N (<15 units \u2014 treat with caution)"
+        }
+      }
+    },
+    "moist_deciduous": {
+      "model_type": "rf",
+      "scales": {
+        "250m_cell": {
+          "region": "moist_deciduous",
+          "scale": "250m_cell",
+          "n_units": 172897,
+          "mean_obs_agb": 92.71,
+          "mean_pred_agb": 91.61,
+          "rmse": 33.82,
+          "mae": 24.87,
+          "bias": -1.1,
+          "r2": 0.3182,
+          "rmse_pct_of_mean": 36.5,
+          "mae_pct_of_mean": 26.8,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "moist_deciduous",
+          "scale": "1km_block_min8",
+          "n_units": 4790,
+          "mean_obs_agb": 111.51,
+          "mean_pred_agb": 103.57,
+          "rmse": 23.77,
+          "mae": 18.6,
+          "bias": -7.93,
+          "r2": 0.4115,
+          "rmse_pct_of_mean": 21.3,
+          "mae_pct_of_mean": 16.7,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "moist_deciduous",
+          "scale": "0.25deg_block_min20",
+          "n_units": 229,
+          "mean_obs_agb": 80.33,
+          "mean_pred_agb": 84.35,
+          "rmse": 11.45,
+          "mae": 9.24,
+          "bias": 4.02,
+          "r2": 0.626,
+          "rmse_pct_of_mean": 14.3,
+          "mae_pct_of_mean": 11.5,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "moist_deciduous",
+          "scale": "1deg_tile_mean",
+          "n_units": 19,
+          "mean_obs_agb": 88.52,
+          "mean_pred_agb": 89.59,
+          "rmse": 7.1,
+          "mae": 6.18,
+          "bias": 1.08,
+          "r2": 0.6457,
+          "rmse_pct_of_mean": 8.0,
+          "mae_pct_of_mean": 7.0,
+          "reliability_note": "OK"
+        }
+      }
+    },
+    "dry_deciduous": {
+      "model_type": "hist_gbr",
+      "scales": {
+        "250m_cell": {
+          "region": "dry_deciduous",
+          "scale": "250m_cell",
+          "n_units": 109124,
+          "mean_obs_agb": 85.6,
+          "mean_pred_agb": 83.1,
+          "rmse": 33.2,
+          "mae": 24.79,
+          "bias": -2.5,
+          "r2": 0.1886,
+          "rmse_pct_of_mean": 38.8,
+          "mae_pct_of_mean": 29.0,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "dry_deciduous",
+          "scale": "1km_block_min8",
+          "n_units": 2008,
+          "mean_obs_agb": 94.76,
+          "mean_pred_agb": 88.31,
+          "rmse": 23.31,
+          "mae": 17.95,
+          "bias": -6.45,
+          "r2": 0.2138,
+          "rmse_pct_of_mean": 24.6,
+          "mae_pct_of_mean": 18.9,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "dry_deciduous",
+          "scale": "0.25deg_block_min20",
+          "n_units": 197,
+          "mean_obs_agb": 75.38,
+          "mean_pred_agb": 77.68,
+          "rmse": 13.71,
+          "mae": 10.69,
+          "bias": 2.3,
+          "r2": 0.5163,
+          "rmse_pct_of_mean": 18.2,
+          "mae_pct_of_mean": 14.2,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "dry_deciduous",
+          "scale": "1deg_tile_mean",
+          "n_units": 16,
+          "mean_obs_agb": 78.05,
+          "mean_pred_agb": 78.83,
+          "rmse": 9.96,
+          "mae": 6.6,
+          "bias": 0.78,
+          "r2": 0.5477,
+          "rmse_pct_of_mean": 12.8,
+          "mae_pct_of_mean": 8.5,
+          "reliability_note": "OK"
+        }
+      }
+    },
+    "northern_western_ghats": {
+      "model_type": "hist_gbr",
+      "scales": {
+        "250m_cell": {
+          "region": "northern_western_ghats",
+          "scale": "250m_cell",
+          "n_units": 109891,
+          "mean_obs_agb": 103.4,
+          "mean_pred_agb": 101.61,
+          "rmse": 40.68,
+          "mae": 29.71,
+          "bias": -1.79,
+          "r2": 0.316,
+          "rmse_pct_of_mean": 39.3,
+          "mae_pct_of_mean": 28.7,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "northern_western_ghats",
+          "scale": "1km_block_min8",
+          "n_units": 4000,
+          "mean_obs_agb": 116.91,
+          "mean_pred_agb": 112.98,
+          "rmse": 27.64,
+          "mae": 20.64,
+          "bias": -3.93,
+          "r2": 0.3381,
+          "rmse_pct_of_mean": 23.6,
+          "mae_pct_of_mean": 17.7,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "northern_western_ghats",
+          "scale": "0.25deg_block_min20",
+          "n_units": 126,
+          "mean_obs_agb": 78.31,
+          "mean_pred_agb": 82.41,
+          "rmse": 15.82,
+          "mae": 12.13,
+          "bias": 4.1,
+          "r2": 0.7005,
+          "rmse_pct_of_mean": 20.2,
+          "mae_pct_of_mean": 15.5,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "northern_western_ghats",
+          "scale": "1deg_tile_mean",
+          "n_units": 10,
+          "mean_obs_agb": 90.72,
+          "mean_pred_agb": 90.75,
+          "rmse": 5.86,
+          "mae": 4.53,
+          "bias": 0.03,
+          "r2": 0.9107,
+          "rmse_pct_of_mean": 6.5,
+          "mae_pct_of_mean": 5.0,
+          "reliability_note": "LOW_N (<15 units \u2014 treat with caution)"
+        }
+      }
+    },
+    "north_east": {
+      "model_type": "rf_calibrated",
+      "scales": {
+        "250m_cell": {
+          "region": "north_east",
+          "scale": "250m_cell",
+          "n_units": 2088777,
+          "mean_obs_agb": 168.0,
+          "mean_pred_agb": 167.89,
+          "rmse": 60.36,
+          "mae": 45.64,
+          "bias": -0.11,
+          "r2": 0.4494,
+          "rmse_pct_of_mean": 35.9,
+          "mae_pct_of_mean": 27.2,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "north_east",
+          "scale": "1km_block_min8",
+          "n_units": 127469,
+          "mean_obs_agb": 174.65,
+          "mean_pred_agb": 173.69,
+          "rmse": 37.04,
+          "mae": 28.63,
+          "bias": -0.95,
+          "r2": 0.637,
+          "rmse_pct_of_mean": 21.2,
+          "mae_pct_of_mean": 16.4,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "north_east",
+          "scale": "0.25deg_block_min20",
+          "n_units": 646,
+          "mean_obs_agb": 147.88,
+          "mean_pred_agb": 150.12,
+          "rmse": 16.16,
+          "mae": 12.29,
+          "bias": 2.24,
+          "r2": 0.9098,
+          "rmse_pct_of_mean": 10.9,
+          "mae_pct_of_mean": 8.3,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "north_east",
+          "scale": "1deg_tile_mean",
+          "n_units": 41,
+          "mean_obs_agb": 159.12,
+          "mean_pred_agb": 159.78,
+          "rmse": 10.31,
+          "mae": 7.81,
+          "bias": 0.65,
+          "r2": 0.9429,
+          "rmse_pct_of_mean": 6.5,
+          "mae_pct_of_mean": 4.9,
+          "reliability_note": "OK"
+        }
+      }
+    },
+    "himalaya_west": {
+      "model_type": "rf",
+      "scales": {
+        "250m_cell": {
+          "region": "himalaya_west",
+          "scale": "250m_cell",
+          "n_units": 227017,
+          "mean_obs_agb": 185.65,
+          "mean_pred_agb": 186.07,
+          "rmse": 69.3,
+          "mae": 54.39,
+          "bias": 0.42,
+          "r2": 0.3594,
+          "rmse_pct_of_mean": 37.3,
+          "mae_pct_of_mean": 29.3,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "himalaya_west",
+          "scale": "1km_block_min8",
+          "n_units": 11295,
+          "mean_obs_agb": 193.5,
+          "mean_pred_agb": 192.3,
+          "rmse": 43.11,
+          "mae": 34.08,
+          "bias": -1.2,
+          "r2": 0.47,
+          "rmse_pct_of_mean": 22.3,
+          "mae_pct_of_mean": 17.6,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "himalaya_west",
+          "scale": "0.25deg_block_min20",
+          "n_units": 127,
+          "mean_obs_agb": 161.66,
+          "mean_pred_agb": 168.83,
+          "rmse": 26.66,
+          "mae": 17.84,
+          "bias": 7.16,
+          "r2": 0.7689,
+          "rmse_pct_of_mean": 16.5,
+          "mae_pct_of_mean": 11.0,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "himalaya_west",
+          "scale": "1deg_tile_mean",
+          "n_units": 9,
+          "mean_obs_agb": 177.8,
+          "mean_pred_agb": 179.89,
+          "rmse": 9.68,
+          "mae": 6.45,
+          "bias": 2.08,
+          "r2": 0.9306,
+          "rmse_pct_of_mean": 5.4,
+          "mae_pct_of_mean": 3.6,
+          "reliability_note": "LOW_N (<15 units \u2014 treat with caution)"
+        }
+      }
+    },
+    "south_india": {
+      "model_type": "hist_gbr_plus_wg",
+      "scales": {
+        "250m_cell": {
+          "region": "south_india",
+          "scale": "250m_cell",
+          "n_units": 116485,
+          "mean_obs_agb": 94.59,
+          "mean_pred_agb": 94.42,
+          "rmse": 38.1,
+          "mae": 28.22,
+          "bias": -0.17,
+          "r2": 0.4716,
+          "rmse_pct_of_mean": 40.3,
+          "mae_pct_of_mean": 29.8,
+          "reliability_note": "OK"
+        },
+        "1km_block_min8": {
+          "region": "south_india",
+          "scale": "1km_block_min8",
+          "n_units": 3337,
+          "mean_obs_agb": 116.76,
+          "mean_pred_agb": 113.36,
+          "rmse": 26.97,
+          "mae": 21.18,
+          "bias": -3.4,
+          "r2": 0.5999,
+          "rmse_pct_of_mean": 23.1,
+          "mae_pct_of_mean": 18.1,
+          "reliability_note": "OK"
+        },
+        "0.25deg_block_min20": {
+          "region": "south_india",
+          "scale": "0.25deg_block_min20",
+          "n_units": 177,
+          "mean_obs_agb": 64.51,
+          "mean_pred_agb": 67.48,
+          "rmse": 15.22,
+          "mae": 12.65,
+          "bias": 2.97,
+          "r2": 0.7622,
+          "rmse_pct_of_mean": 23.6,
+          "mae_pct_of_mean": 19.6,
+          "reliability_note": "OK"
+        },
+        "1deg_tile_mean": {
+          "region": "south_india",
+          "scale": "1deg_tile_mean",
+          "n_units": 15,
+          "mean_obs_agb": 67.11,
+          "mean_pred_agb": 67.37,
+          "rmse": 11.26,
+          "mae": 10.09,
+          "bias": 0.26,
+          "r2": 0.8235,
+          "rmse_pct_of_mean": 16.8,
+          "mae_pct_of_mean": 15.0,
+          "reliability_note": "OK"
+        }
+      }
+    }
+  },
+  "oof_files_dir": "C:\\Users\\estha\\Downloads\\canopy V5\\india\\outputs\\oof_loto_v7"
+}

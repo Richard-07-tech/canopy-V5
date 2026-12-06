@@ -1,0 +1,181 @@
+{
+  "data_version": "v10",
+  "elapsed_sec": 22.1,
+  "ee_reduce_regions_sec": 6.6,
+  "gedi_asset": {
+    "id": "LARSE/GEDI/GEDI04_A_002_MONTHLY",
+    "native_resolution_m": 25,
+    "years": "2019-2023",
+    "filters": "l4_quality_flag==1 & degrade_flag==0 only, WorldCover class 10"
+  },
+  "overall": {
+    "n_tiles": 133,
+    "n_gedi_filtered_tiles": 111,
+    "total_gedi_basic_1km_cells": 12073,
+    "our_mean_agb": 97.6,
+    "gedi_basic_mean": 85.35,
+    "gedi_filtered_mean": 112.93,
+    "esa_mean_agb": 46.67,
+    "ratio_ours_div_gedi_basic": 1.144,
+    "ratio_gedi_filt_div_gedi_basic": 1.209,
+    "ratio_gedi_basic_div_esa": 1.829,
+    "ratio_ours_div_esa": 2.091
+  },
+  "by_region": {
+    "western_ghats": {
+      "n_tiles": 13,
+      "n_gedi_filtered_tiles": 13,
+      "total_gedi_basic_1km_cells": 1196,
+      "our_mean_agb": 101.42,
+      "gedi_basic_mean": 87.89,
+      "gedi_filtered_mean": 109.87,
+      "esa_mean_agb": 52.15,
+      "ratio_ours_div_gedi_basic": 1.154,
+      "ratio_gedi_filt_div_gedi_basic": 1.25,
+      "ratio_gedi_basic_div_esa": 1.685,
+      "ratio_ours_div_esa": 1.945
+    },
+    "moist_deciduous": {
+      "n_tiles": 19,
+      "n_gedi_filtered_tiles": 19,
+      "total_gedi_basic_1km_cells": 1264,
+      "our_mean_agb": 79.69,
+      "gedi_basic_mean": 58.88,
+      "gedi_filtered_mean": 88.52,
+      "esa_mean_agb": 31.57,
+      "ratio_ours_div_gedi_basic": 1.353,
+      "ratio_gedi_filt_div_gedi_basic": 1.503,
+      "ratio_gedi_basic_div_esa": 1.865,
+      "ratio_ours_div_esa": 2.524
+    },
+    "dry_deciduous": {
+      "n_tiles": 16,
+      "n_gedi_filtered_tiles": 16,
+      "total_gedi_basic_1km_cells": 556,
+      "our_mean_agb": 74.25,
+      "gedi_basic_mean": 54.6,
+      "gedi_filtered_mean": 78.05,
+      "esa_mean_agb": 29.98,
+      "ratio_ours_div_gedi_basic": 1.36,
+      "ratio_gedi_filt_div_gedi_basic": 1.429,
+      "ratio_gedi_basic_div_esa": 1.821,
+      "ratio_ours_div_esa": 2.476
+    },
+    "northern_western_ghats": {
+      "n_tiles": 10,
+      "n_gedi_filtered_tiles": 10,
+      "total_gedi_basic_1km_cells": 615,
+      "our_mean_agb": 81.49,
+      "gedi_basic_mean": 68.65,
+      "gedi_filtered_mean": 90.72,
+      "esa_mean_agb": 33.59,
+      "ratio_ours_div_gedi_basic": 1.187,
+      "ratio_gedi_filt_div_gedi_basic": 1.322,
+      "ratio_gedi_basic_div_esa": 2.043,
+      "ratio_ours_div_esa": 2.426
+    },
+    "north_east": {
+      "n_tiles": 29,
+      "n_gedi_filtered_tiles": 29,
+      "total_gedi_basic_1km_cells": 5734,
+      "our_mean_agb": 150.1,
+      "gedi_basic_mean": 145.46,
+      "gedi_filtered_mean": 160.75,
+      "esa_mean_agb": 93.68,
+      "ratio_ours_div_gedi_basic": 1.032,
+      "ratio_gedi_filt_div_gedi_basic": 1.105,
+      "ratio_gedi_basic_div_esa": 1.553,
+      "ratio_ours_div_esa": 1.602
+    },
+    "himalaya_west": {
+      "n_tiles": 9,
+      "n_gedi_filtered_tiles": 9,
+      "total_gedi_basic_1km_cells": 1402,
+      "our_mean_agb": 164.37,
+      "gedi_basic_mean": 179.52,
+      "gedi_filtered_mean": 177.8,
+      "esa_mean_agb": 64.34,
+      "ratio_ours_div_gedi_basic": 0.916,
+      "ratio_gedi_filt_div_gedi_basic": 0.99,
+      "ratio_gedi_basic_div_esa": 2.79,
+      "ratio_ours_div_esa": 2.555
+    },
+    "south_india": {
+      "n_tiles": 37,
+      "n_gedi_filtered_tiles": 15,
+      "total_gedi_basic_1km_cells": 1306,
+      "our_mean_agb": 62.51,
+      "gedi_basic_mean": 45.84,
+      "gedi_filtered_mean": 67.11,
+      "esa_mean_agb": 22.1,
+      "ratio_ours_div_gedi_basic": 1.364,
+      "ratio_gedi_filt_div_gedi_basic": 1.42,
+      "ratio_gedi_basic_div_esa": 2.074,
+      "ratio_ours_div_esa": 2.828
+    }
+  },
+  "fragmentation_bins": [
+    {
+      "tc_bin": "<15%",
+      "n_tiles": 32,
+      "mean_our_agb": 84.13,
+      "mean_gedi_basic": 61.69,
+      "mean_esa_agb": 39.04,
+      "mean_diff_our_minus_esa": 45.09,
+      "mean_ratio_our_to_esa": 2.888
+    },
+    {
+      "tc_bin": "15-40%",
+      "n_tiles": 53,
+      "mean_our_agb": 82.45,
+      "mean_gedi_basic": 67.16,
+      "mean_esa_agb": 32.22,
+      "mean_diff_our_minus_esa": 50.23,
+      "mean_ratio_our_to_esa": 3.267
+    },
+    {
+      "tc_bin": "40-70%",
+      "n_tiles": 33,
+      "mean_our_agb": 116.22,
+      "mean_gedi_basic": 113.45,
+      "mean_esa_agb": 61.3,
+      "mean_diff_our_minus_esa": 54.92,
+      "mean_ratio_our_to_esa": 2.059
+    },
+    {
+      "tc_bin": ">70%",
+      "n_tiles": 15,
+      "mean_our_agb": 138.88,
+      "mean_gedi_basic": 138.28,
+      "mean_esa_agb": 81.82,
+      "mean_diff_our_minus_esa": 57.05,
+      "mean_ratio_our_to_esa": 1.734
+    }
+  ],
+  "correlations_with_tree_cover": {
+    "r_tc_vs_diff": 0.2026,
+    "r_tc_vs_ratio": -0.4
+  },
+  "himalaya_slope_classes": [
+    {
+      "slope_deg_class": "<10",
+      "n_pixels": 251746,
+      "our_mean_agb": 123.45
+    },
+    {
+      "slope_deg_class": "10-20",
+      "n_pixels": 222194,
+      "our_mean_agb": 171.21
+    },
+    {
+      "slope_deg_class": "20-30",
+      "n_pixels": 238058,
+      "our_mean_agb": 187.24
+    },
+    {
+      "slope_deg_class": ">30",
+      "n_pixels": 92545,
+      "our_mean_agb": 204.54
+    }
+  ]
+}

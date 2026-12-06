@@ -1,0 +1,600 @@
+{
+  "data_version": "v12",
+  "elapsed_sec": 0.7,
+  "n_tiles": 133,
+  "baseline_uncalibrated": {
+    "overall": {
+      "rmse": 23.28,
+      "bias": 12.25
+    },
+    "by_region": {
+      "western_ghats": {
+        "n_tiles": 13,
+        "low_n": true,
+        "rmse": 16.47,
+        "bias": 13.53
+      },
+      "moist_deciduous": {
+        "n_tiles": 19,
+        "low_n": false,
+        "rmse": 23.31,
+        "bias": 20.81
+      },
+      "dry_deciduous": {
+        "n_tiles": 16,
+        "low_n": false,
+        "rmse": 21.89,
+        "bias": 19.64
+      },
+      "northern_western_ghats": {
+        "n_tiles": 10,
+        "low_n": true,
+        "rmse": 15.2,
+        "bias": 12.85
+      },
+      "north_east": {
+        "n_tiles": 29,
+        "low_n": false,
+        "rmse": 25.44,
+        "bias": 4.64
+      },
+      "himalaya_west": {
+        "n_tiles": 9,
+        "low_n": true,
+        "rmse": 37.66,
+        "bias": -15.15
+      },
+      "south_india": {
+        "n_tiles": 37,
+        "low_n": false,
+        "rmse": 21.25,
+        "bias": 16.67
+      }
+    },
+    "by_tc_bin": {
+      "<15%": {
+        "n_tiles": 32,
+        "rmse": 31.56,
+        "bias": 22.45
+      },
+      "15-40%": {
+        "n_tiles": 53,
+        "rmse": 21.98,
+        "bias": 15.3
+      },
+      "40-70%": {
+        "n_tiles": 33,
+        "rmse": 18.66,
+        "bias": 2.77
+      },
+      ">70%": {
+        "n_tiles": 15,
+        "rmse": 14.37,
+        "bias": 0.6
+      }
+    }
+  },
+  "models": {
+    "mult_by_region": {
+      "loto": {
+        "overall": {
+          "rmse": 18.87,
+          "bias": 1.82
+        },
+        "by_region": {
+          "western_ghats": {
+            "n_tiles": 13,
+            "low_n": true,
+            "rmse": 12.34,
+            "bias": 2.04
+          },
+          "moist_deciduous": {
+            "n_tiles": 19,
+            "low_n": false,
+            "rmse": 11.8,
+            "bias": 0.38
+          },
+          "dry_deciduous": {
+            "n_tiles": 16,
+            "low_n": false,
+            "rmse": 12.48,
+            "bias": 1.28
+          },
+          "northern_western_ghats": {
+            "n_tiles": 10,
+            "low_n": true,
+            "rmse": 11.1,
+            "bias": 1.15
+          },
+          "north_east": {
+            "n_tiles": 29,
+            "low_n": false,
+            "rmse": 26.47,
+            "bias": 2.15
+          },
+          "himalaya_west": {
+            "n_tiles": 9,
+            "low_n": true,
+            "rmse": 33.35,
+            "bias": 5.14
+          },
+          "south_india": {
+            "n_tiles": 37,
+            "low_n": false,
+            "rmse": 15.3,
+            "bias": 1.84
+          }
+        },
+        "by_tc_bin": {
+          "<15%": {
+            "n_tiles": 32,
+            "rmse": 23.44,
+            "bias": 12.55
+          },
+          "15-40%": {
+            "n_tiles": 53,
+            "rmse": 17.17,
+            "bias": 3.23
+          },
+          "40-70%": {
+            "n_tiles": 33,
+            "rmse": 17.73,
+            "bias": -7.95
+          },
+          ">70%": {
+            "n_tiles": 15,
+            "rmse": 15.89,
+            "bias": -4.53
+          }
+        }
+      },
+      "loro": {
+        "overall": {
+          "rmse": 23.94,
+          "bias": 5.29
+        },
+        "by_region": {
+          "western_ghats": {
+            "n_tiles": 13,
+            "low_n": true,
+            "rmse": 13.01,
+            "bias": 7.83
+          },
+          "moist_deciduous": {
+            "n_tiles": 19,
+            "low_n": false,
+            "rmse": 20.25,
+            "bias": 17.26
+          },
+          "dry_deciduous": {
+            "n_tiles": 16,
+            "low_n": false,
+            "rmse": 18.84,
+            "bias": 15.95
+          },
+          "northern_western_ghats": {
+            "n_tiles": 10,
+            "low_n": true,
+            "rmse": 11.89,
+            "bias": 8.16
+          },
+          "north_east": {
+            "n_tiles": 29,
+            "low_n": false,
+            "rmse": 28.55,
+            "bias": -10.39
+          },
+          "himalaya_west": {
+            "n_tiles": 9,
+            "low_n": true,
+            "rmse": 48.96,
+            "bias": -31.32
+          },
+          "south_india": {
+            "n_tiles": 37,
+            "low_n": false,
+            "rmse": 19.4,
+            "bias": 14.07
+          }
+        },
+        "by_tc_bin": {
+          "<15%": {
+            "n_tiles": 32,
+            "rmse": 29.27,
+            "bias": 16.56
+          },
+          "15-40%": {
+            "n_tiles": 53,
+            "rmse": 20.57,
+            "bias": 10.29
+          },
+          "40-70%": {
+            "n_tiles": 33,
+            "rmse": 24.19,
+            "bias": -6.05
+          },
+          ">70%": {
+            "n_tiles": 15,
+            "rmse": 21.68,
+            "bias": -11.44
+          }
+        }
+      },
+      "loto_rmse_drop_pct": 18.94,
+      "loro_rmse_before": 23.28,
+      "loro_rmse_after": 23.94,
+      "loro_improves": false,
+      "worst_region_loto_change_pct": 4.05,
+      "worst_region_name": "north_east",
+      "no_region_worse_by_gt_5pct": true,
+      "meets_recommendation_rule": false
+    },
+    "loglin_tc_ratio": {
+      "loto": {
+        "overall": {
+          "rmse": 24.5,
+          "bias": -5.66
+        },
+        "by_region": {
+          "western_ghats": {
+            "n_tiles": 13,
+            "low_n": true,
+            "rmse": 15.57,
+            "bias": -2.88
+          },
+          "moist_deciduous": {
+            "n_tiles": 19,
+            "low_n": false,
+            "rmse": 12.19,
+            "bias": 4.41
+          },
+          "dry_deciduous": {
+            "n_tiles": 16,
+            "low_n": false,
+            "rmse": 8.51,
+            "bias": -0.69
+          },
+          "northern_western_ghats": {
+            "n_tiles": 10,
+            "low_n": true,
+            "rmse": 7.98,
+            "bias": -3.67
+          },
+          "north_east": {
+            "n_tiles": 29,
+            "low_n": false,
+            "rmse": 32.46,
+            "bias": -14.55
+          },
+          "himalaya_west": {
+            "n_tiles": 9,
+            "low_n": true,
+            "rmse": 63.75,
+            "bias": -42.3
+          },
+          "south_india": {
+            "n_tiles": 37,
+            "low_n": false,
+            "rmse": 11.54,
+            "bias": 1.39
+          }
+        },
+        "by_tc_bin": {
+          "<15%": {
+            "n_tiles": 32,
+            "rmse": 33.06,
+            "bias": -8.24
+          },
+          "15-40%": {
+            "n_tiles": 53,
+            "rmse": 20.55,
+            "bias": -6.11
+          },
+          "40-70%": {
+            "n_tiles": 33,
+            "rmse": 23.57,
+            "bias": -9.09
+          },
+          ">70%": {
+            "n_tiles": 15,
+            "rmse": 16.64,
+            "bias": 8.98
+          }
+        }
+      },
+      "loro": {
+        "overall": {
+          "rmse": 25.15,
+          "bias": -5.22
+        },
+        "by_region": {
+          "western_ghats": {
+            "n_tiles": 13,
+            "low_n": true,
+            "rmse": 15.77,
+            "bias": -2.63
+          },
+          "moist_deciduous": {
+            "n_tiles": 19,
+            "low_n": false,
+            "rmse": 12.57,
+            "bias": 5.25
+          },
+          "dry_deciduous": {
+            "n_tiles": 16,
+            "low_n": false,
+            "rmse": 8.45,
+            "bias": -0.35
+          },
+          "northern_western_ghats": {
+            "n_tiles": 10,
+            "low_n": true,
+            "rmse": 8.02,
+            "bias": -3.85
+          },
+          "north_east": {
+            "n_tiles": 29,
+            "low_n": false,
+            "rmse": 34.16,
+            "bias": -15.3
+          },
+          "himalaya_west": {
+            "n_tiles": 9,
+            "low_n": true,
+            "rmse": 64.26,
+            "bias": -43.68
+          },
+          "south_india": {
+            "n_tiles": 37,
+            "low_n": false,
+            "rmse": 11.76,
+            "bias": 3.26
+          }
+        },
+        "by_tc_bin": {
+          "<15%": {
+            "n_tiles": 32,
+            "rmse": 34.05,
+            "bias": -8.04
+          },
+          "15-40%": {
+            "n_tiles": 53,
+            "rmse": 20.85,
+            "bias": -5.42
+          },
+          "40-70%": {
+            "n_tiles": 33,
+            "rmse": 23.95,
+            "bias": -8.9
+          },
+          ">70%": {
+            "n_tiles": 15,
+            "rmse": 18.36,
+            "bias": 9.56
+          }
+        }
+      },
+      "loto_rmse_drop_pct": -5.24,
+      "loro_rmse_before": 23.28,
+      "loro_rmse_after": 25.15,
+      "loro_improves": false,
+      "worst_region_loto_change_pct": 69.28,
+      "worst_region_name": "himalaya_west",
+      "no_region_worse_by_gt_5pct": false,
+      "meets_recommendation_rule": false
+    },
+    "loglin_our_tc": {
+      "loto": {
+        "overall": {
+          "rmse": 18.04,
+          "bias": -1.38
+        },
+        "by_region": {
+          "western_ghats": {
+            "n_tiles": 13,
+            "low_n": true,
+            "rmse": 10.57,
+            "bias": -1.08
+          },
+          "moist_deciduous": {
+            "n_tiles": 19,
+            "low_n": false,
+            "rmse": 10.33,
+            "bias": 1.68
+          },
+          "dry_deciduous": {
+            "n_tiles": 16,
+            "low_n": false,
+            "rmse": 8.45,
+            "bias": -1.94
+          },
+          "northern_western_ghats": {
+            "n_tiles": 10,
+            "low_n": true,
+            "rmse": 8.21,
+            "bias": -5.48
+          },
+          "north_east": {
+            "n_tiles": 29,
+            "low_n": false,
+            "rmse": 25.91,
+            "bias": 4.42
+          },
+          "himalaya_west": {
+            "n_tiles": 9,
+            "low_n": true,
+            "rmse": 38.41,
+            "bias": -17.25
+          },
+          "south_india": {
+            "n_tiles": 37,
+            "low_n": false,
+            "rmse": 11.9,
+            "bias": -2.41
+          }
+        },
+        "by_tc_bin": {
+          "<15%": {
+            "n_tiles": 32,
+            "rmse": 22.42,
+            "bias": -0.64
+          },
+          "15-40%": {
+            "n_tiles": 53,
+            "rmse": 14.98,
+            "bias": -4.7
+          },
+          "40-70%": {
+            "n_tiles": 33,
+            "rmse": 15.15,
+            "bias": -3.54
+          },
+          ">70%": {
+            "n_tiles": 15,
+            "rmse": 22.7,
+            "bias": 13.47
+          }
+        }
+      },
+      "loro": {
+        "overall": {
+          "rmse": 19.59,
+          "bias": -0.26
+        },
+        "by_region": {
+          "western_ghats": {
+            "n_tiles": 13,
+            "low_n": true,
+            "rmse": 10.99,
+            "bias": -0.94
+          },
+          "moist_deciduous": {
+            "n_tiles": 19,
+            "low_n": false,
+            "rmse": 10.31,
+            "bias": 2.13
+          },
+          "dry_deciduous": {
+            "n_tiles": 16,
+            "low_n": false,
+            "rmse": 8.42,
+            "bias": -1.79
+          },
+          "northern_western_ghats": {
+            "n_tiles": 10,
+            "low_n": true,
+            "rmse": 8.42,
+            "bias": -5.87
+          },
+          "north_east": {
+            "n_tiles": 29,
+            "low_n": false,
+            "rmse": 29.85,
+            "bias": 11.22
+          },
+          "himalaya_west": {
+            "n_tiles": 9,
+            "low_n": true,
+            "rmse": 40.03,
+            "bias": -20.26
+          },
+          "south_india": {
+            "n_tiles": 37,
+            "low_n": false,
+            "rmse": 12.03,
+            "bias": -3.22
+          }
+        },
+        "by_tc_bin": {
+          "<15%": {
+            "n_tiles": 32,
+            "rmse": 22.33,
+            "bias": 0.0
+          },
+          "15-40%": {
+            "n_tiles": 53,
+            "rmse": 15.18,
+            "bias": -4.66
+          },
+          "40-70%": {
+            "n_tiles": 33,
+            "rmse": 16.97,
+            "bias": -1.32
+          },
+          ">70%": {
+            "n_tiles": 15,
+            "rmse": 29.85,
+            "bias": 17.03
+          }
+        }
+      },
+      "loto_rmse_drop_pct": 22.51,
+      "loro_rmse_before": 23.28,
+      "loro_rmse_after": 19.59,
+      "loro_improves": true,
+      "worst_region_loto_change_pct": 1.99,
+      "worst_region_name": "himalaya_west",
+      "no_region_worse_by_gt_5pct": true,
+      "meets_recommendation_rule": false
+    }
+  },
+  "best_model": "loglin_our_tc",
+  "recommended": false,
+  "region_factors_best_model": {
+    "western_ghats": 0.8556,
+    "moist_deciduous": 0.7594,
+    "dry_deciduous": 0.7092,
+    "northern_western_ghats": 0.776,
+    "north_east": 0.995,
+    "himalaya_west": 0.9932,
+    "south_india": 0.695
+  },
+  "carbon_impact": {
+    "western_ghats": {
+      "factor": 0.8556,
+      "carbon_before_mt_c": 336.93,
+      "carbon_after_mt_c": 288.29,
+      "carbon_delta_mt_c": -48.64
+    },
+    "moist_deciduous": {
+      "factor": 0.7594,
+      "carbon_before_mt_c": 311.08,
+      "carbon_after_mt_c": 236.22,
+      "carbon_delta_mt_c": -74.86
+    },
+    "dry_deciduous": {
+      "factor": 0.7092,
+      "carbon_before_mt_c": 165.67,
+      "carbon_after_mt_c": 117.49,
+      "carbon_delta_mt_c": -48.18
+    },
+    "northern_western_ghats": {
+      "factor": 0.776,
+      "carbon_before_mt_c": 177.45,
+      "carbon_after_mt_c": 137.69,
+      "carbon_delta_mt_c": -39.76
+    },
+    "north_east": {
+      "factor": 0.995,
+      "carbon_before_mt_c": 1124.01,
+      "carbon_after_mt_c": 1118.4,
+      "carbon_delta_mt_c": -5.61
+    },
+    "himalaya_west": {
+      "factor": 0.9932,
+      "carbon_before_mt_c": 334.46,
+      "carbon_after_mt_c": 332.18,
+      "carbon_delta_mt_c": -2.28
+    },
+    "south_india": {
+      "factor": 0.695,
+      "carbon_before_mt_c": 372.96,
+      "carbon_after_mt_c": 259.19,
+      "carbon_delta_mt_c": -113.77
+    }
+  },
+  "total_carbon_before_mt_c": 2822.56,
+  "total_carbon_after_mt_c": 2489.46,
+  "calibrated_mosaics": {},
+  "note": "Calibration pulls Canopy tile means toward unfiltered GEDI-basic, which still reads about 1.8x ESA CCI; it addresses only the part of the gap caused by our relative-error filter."
+}

@@ -1,0 +1,101 @@
+{
+  "ee_project": "project-c7612198-0a88-4823-8cc",
+  "quota_guard_completed_eecu_hours_before": 117.2456,
+  "drive_folder": "canopy_india/gedi_relaxed_test",
+  "expected_file_count": 8,
+  "filter_change": "Removed agbd_se/agbd <= 0.5; added agbd_se_mean alongside n_shots",
+  "first_tile_cost": {
+    "description": "western_ghats_N12_E75_gedi_relaxed",
+    "eecu_seconds": 2293.72,
+    "eecu_hours": 0.63714
+  },
+  "projected_8_tiles_eecu_hours": 5.0972,
+  "projected_all_123_gedi_tiles": {
+    "gedi_tiles": 123,
+    "low_eecu_hours": 58.78,
+    "expected_eecu_hours": 78.37,
+    "high_eecu_hours": 117.55
+  },
+  "verification": {
+    "submitted": 8,
+    "confirmed_active": 7,
+    "confirmed_done": 1,
+    "states": {
+      "north_east_N26_E96_gedi_relaxed": "PENDING",
+      "south_india_N13_E75_gedi_relaxed": "PENDING",
+      "himalaya_west_N29_E79_gedi_relaxed": "PENDING",
+      "north_east_N23_E92_gedi_relaxed": "PENDING",
+      "northern_western_ghats_N15_E74_gedi_relaxed": "RUNNING",
+      "dry_deciduous_N20_E80_gedi_relaxed": "RUNNING",
+      "moist_deciduous_N21_E85_gedi_relaxed": "RUNNING",
+      "western_ghats_N12_E75_gedi_relaxed": "SUCCEEDED"
+    }
+  },
+  "tasks": [
+    {
+      "region": "western_ghats",
+      "tile_id": "N12_E75",
+      "old_gedi_rows": 50553,
+      "note": "Kodagu dense evergreen",
+      "description": "western_ghats_N12_E75_gedi_relaxed",
+      "task_id": "R4MLPM254WGWIYWR5VEOQSCC",
+      "measured_eecu_seconds": 2293.72
+    },
+    {
+      "region": "moist_deciduous",
+      "tile_id": "N21_E85",
+      "old_gedi_rows": 22276,
+      "note": "Odisha moist deciduous",
+      "description": "moist_deciduous_N21_E85_gedi_relaxed",
+      "task_id": "L7SL4VTYUPRMKLLKQJBE6BNJ"
+    },
+    {
+      "region": "dry_deciduous",
+      "tile_id": "N20_E80",
+      "old_gedi_rows": 15512,
+      "note": "Central India dry deciduous",
+      "description": "dry_deciduous_N20_E80_gedi_relaxed",
+      "task_id": "UVOKPF5QK7JZKW4U6RPEL66B"
+    },
+    {
+      "region": "northern_western_ghats",
+      "tile_id": "N15_E74",
+      "old_gedi_rows": 30515,
+      "note": "Goa / Uttara Kannada",
+      "description": "northern_western_ghats_N15_E74_gedi_relaxed",
+      "task_id": "EEHE7YURT6A6YNBPT2XIGJLJ"
+    },
+    {
+      "region": "north_east",
+      "tile_id": "N23_E92",
+      "old_gedi_rows": 105905,
+      "note": "Mizoram semi-evergreen",
+      "description": "north_east_N23_E92_gedi_relaxed",
+      "task_id": "6IEX2X2DYHM53BHKICNAMKLB"
+    },
+    {
+      "region": "himalaya_west",
+      "tile_id": "N29_E79",
+      "old_gedi_rows": 54304,
+      "note": "Uttarakhand temperate conifer/oak",
+      "description": "himalaya_west_N29_E79_gedi_relaxed",
+      "task_id": "CTJ7YBKEYCE5P7KRH3HFNJHM"
+    },
+    {
+      "region": "south_india",
+      "tile_id": "N13_E75",
+      "old_gedi_rows": 28760,
+      "note": "Malnad GEDI-trained tile",
+      "description": "south_india_N13_E75_gedi_relaxed",
+      "task_id": "6IRJ5PT7X3EOGD755NQCDJYK"
+    },
+    {
+      "region": "north_east",
+      "tile_id": "N26_E96",
+      "old_gedi_rows": 89782,
+      "note": "Eastern Arunachal mountain evergreen (2nd tile, highest variety region)",
+      "description": "north_east_N26_E96_gedi_relaxed",
+      "task_id": "GAX4FM5UUTTTOFQSHW2O7HST"
+    }
+  ]
+}

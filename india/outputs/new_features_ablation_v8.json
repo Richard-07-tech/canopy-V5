@@ -1,0 +1,2128 @@
+{
+  "data_version": "v8",
+  "elapsed_sec": 753.8,
+  "total_clean_rows": 397552,
+  "circularity_note": "Canopy height maps (ETH Global Canopy Height 2020) are partly derived from GEDI, so gains against GEDI-based biomass labels overstate real-world improvement.",
+  "join_stats": [
+    {
+      "tile_key": "western_ghats_N12_E75",
+      "gedi_rows_before": 50553,
+      "dropped_new_nan": 37,
+      "clean_rows": 50516,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.073,
+        "chm_p95": 0.073,
+        "chm_std": 0.073
+      }
+    },
+    {
+      "tile_key": "moist_deciduous_N21_E85",
+      "gedi_rows_before": 22276,
+      "dropped_new_nan": 0,
+      "clean_rows": 22276,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.0,
+        "chm_p95": 0.0,
+        "chm_std": 0.0
+      }
+    },
+    {
+      "tile_key": "dry_deciduous_N20_E80",
+      "gedi_rows_before": 15512,
+      "dropped_new_nan": 0,
+      "clean_rows": 15512,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.0,
+        "chm_p95": 0.0,
+        "chm_std": 0.0
+      }
+    },
+    {
+      "tile_key": "northern_western_ghats_N15_E74",
+      "gedi_rows_before": 30515,
+      "dropped_new_nan": 0,
+      "clean_rows": 30515,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.0,
+        "chm_p95": 0.0,
+        "chm_std": 0.0
+      }
+    },
+    {
+      "tile_key": "north_east_N23_E92",
+      "gedi_rows_before": 105905,
+      "dropped_new_nan": 0,
+      "clean_rows": 105905,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.0,
+        "chm_p95": 0.0,
+        "chm_std": 0.0
+      }
+    },
+    {
+      "tile_key": "himalaya_west_N29_E79",
+      "gedi_rows_before": 54304,
+      "dropped_new_nan": 0,
+      "clean_rows": 54304,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.0,
+        "chm_p95": 0.0,
+        "chm_std": 0.0
+      }
+    },
+    {
+      "tile_key": "south_india_N13_E75",
+      "gedi_rows_before": 28760,
+      "dropped_new_nan": 9,
+      "clean_rows": 28751,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.031,
+        "chm_p95": 0.031,
+        "chm_std": 0.031
+      }
+    },
+    {
+      "tile_key": "north_east_N26_E96",
+      "gedi_rows_before": 89782,
+      "dropped_new_nan": 9,
+      "clean_rows": 89773,
+      "nan_pct_by_band": {
+        "palsar_hh_db": 0.0,
+        "palsar_hv_db": 0.0,
+        "palsar_hv_hh_ratio_db": 0.0,
+        "chm_mean": 0.01,
+        "chm_p95": 0.01,
+        "chm_std": 0.01
+      }
+    }
+  ],
+  "models": {
+    "hist_gbr": {
+      "A_existing": {
+        "rmse": 63.4,
+        "r2": 0.3478,
+        "bias": -7.46,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 54.23,
+            "rmse": 62.46
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 31.63,
+            "rmse": 49.15
+          },
+          "high": {
+            "n": 246200,
+            "bias": -32.26,
+            "rmse": 70.38
+          }
+        },
+        "tile_mean_rmse": 17.87,
+        "tile_mean_mae": 14.36,
+        "tile_mean_bias": -2.79,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 132.87,
+            "rmse": 52.29,
+            "r2": 0.2443,
+            "bias": 4.45,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 57.85,
+                "rmse": 63.19
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 26.55,
+                "rmse": 42.29
+              },
+              "high": {
+                "n": 22529,
+                "bias": -23.99,
+                "rmse": 61.97
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 107.69,
+            "rmse": 38.51,
+            "r2": 0.2303,
+            "bias": 5.14,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 46.79,
+                "rmse": 50.56
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 19.68,
+                "rmse": 29.94
+              },
+              "high": {
+                "n": 7000,
+                "bias": -34.64,
+                "rmse": 47.65
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 75.98,
+            "rmse": 30.65,
+            "r2": 0.0022,
+            "bias": -14.37,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 22.45,
+                "rmse": 23.82
+              },
+              "medium": {
+                "n": 11729,
+                "bias": -9.87,
+                "rmse": 20.77
+              },
+              "high": {
+                "n": 2543,
+                "bias": -53.09,
+                "rmse": 58.85
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 145.67,
+            "rmse": 58.38,
+            "r2": -0.6047,
+            "bias": 34.05,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 56.34,
+                "rmse": 62.37
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 50.86,
+                "rmse": 62.5
+              },
+              "high": {
+                "n": 11408,
+                "bias": 5.12,
+                "rmse": 50.76
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 135.07,
+            "rmse": 59.07,
+            "r2": -0.0425,
+            "bias": -17.77,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 51.68,
+                "rmse": 56.41
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 23.88,
+                "rmse": 40.08
+              },
+              "high": {
+                "n": 72071,
+                "bias": -37.41,
+                "rmse": 66.09
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 156.2,
+            "rmse": 75.29,
+            "r2": 0.1179,
+            "bias": -27.04,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 78.16,
+                "rmse": 83.06
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 39.66,
+                "rmse": 52.19
+              },
+              "high": {
+                "n": 41263,
+                "bias": -49.15,
+                "rmse": 80.56
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 130.75,
+            "rmse": 51.53,
+            "r2": 0.2798,
+            "bias": 2.65,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 47.29,
+                "rmse": 54.46
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 27.85,
+                "rmse": 41.33
+              },
+              "high": {
+                "n": 13494,
+                "bias": -27.19,
+                "rmse": 60.32
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 208.18,
+            "rmse": 78.58,
+            "r2": 0.2124,
+            "bias": -9.43,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 107.93,
+                "rmse": 110.75
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 81.45,
+                "rmse": 86.71
+              },
+              "high": {
+                "n": 75892,
+                "bias": -26.25,
+                "rmse": 76.77
+              }
+            }
+          }
+        }
+      },
+      "B_plus_palsar": {
+        "rmse": 62.82,
+        "r2": 0.3597,
+        "bias": -7.87,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 51.6,
+            "rmse": 59.94
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 30.6,
+            "rmse": 48.18
+          },
+          "high": {
+            "n": 246200,
+            "bias": -32.25,
+            "rmse": 70.01
+          }
+        },
+        "tile_mean_rmse": 18.8,
+        "tile_mean_mae": 15.0,
+        "tile_mean_bias": -2.6,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 131.46,
+            "rmse": 51.57,
+            "r2": 0.265,
+            "bias": 3.04,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 54.31,
+                "rmse": 59.12
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 24.32,
+                "rmse": 40.64
+              },
+              "high": {
+                "n": 22529,
+                "bias": -24.34,
+                "rmse": 62.08
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 110.31,
+            "rmse": 37.53,
+            "r2": 0.2692,
+            "bias": 7.77,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 45.01,
+                "rmse": 48.64
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 21.76,
+                "rmse": 31.21
+              },
+              "high": {
+                "n": 7000,
+                "bias": -29.69,
+                "rmse": 44.08
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 75.31,
+            "rmse": 30.03,
+            "r2": 0.0422,
+            "bias": -15.04,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 18.69,
+                "rmse": 20.13
+              },
+              "medium": {
+                "n": 11729,
+                "bias": -10.67,
+                "rmse": 20.71
+              },
+              "high": {
+                "n": 2543,
+                "bias": -51.63,
+                "rmse": 57.66
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 149.57,
+            "rmse": 61.54,
+            "r2": -0.7831,
+            "bias": 37.94,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 56.1,
+                "rmse": 62.98
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 54.46,
+                "rmse": 66.57
+              },
+              "high": {
+                "n": 11408,
+                "bias": 10.05,
+                "rmse": 52.66
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 134.29,
+            "rmse": 58.93,
+            "r2": -0.0374,
+            "bias": -18.54,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 52.51,
+                "rmse": 56.93
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 22.69,
+                "rmse": 38.15
+              },
+              "high": {
+                "n": 72071,
+                "bias": -37.99,
+                "rmse": 66.43
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 158.91,
+            "rmse": 72.41,
+            "r2": 0.1843,
+            "bias": -24.34,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 74.2,
+                "rmse": 79.14
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 37.89,
+                "rmse": 51.16
+              },
+              "high": {
+                "n": 41263,
+                "bias": -44.96,
+                "rmse": 77.3
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 128.94,
+            "rmse": 50.27,
+            "r2": 0.3145,
+            "bias": 0.84,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 44.71,
+                "rmse": 52.94
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 25.31,
+                "rmse": 38.52
+              },
+              "high": {
+                "n": 13494,
+                "bias": -28.19,
+                "rmse": 60.12
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 205.13,
+            "rmse": 78.15,
+            "r2": 0.2209,
+            "bias": -12.48,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 100.09,
+                "rmse": 102.83
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 76.26,
+                "rmse": 82.05
+              },
+              "high": {
+                "n": 75892,
+                "bias": -28.89,
+                "rmse": 77.23
+              }
+            }
+          }
+        }
+      },
+      "C_plus_chm": {
+        "rmse": 58.83,
+        "r2": 0.4385,
+        "bias": -7.18,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 45.53,
+            "rmse": 53.49
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 25.39,
+            "rmse": 43.22
+          },
+          "high": {
+            "n": 246200,
+            "bias": -27.89,
+            "rmse": 66.37
+          }
+        },
+        "tile_mean_rmse": 15.85,
+        "tile_mean_mae": 13.81,
+        "tile_mean_bias": -1.23,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 146.87,
+            "rmse": 54.49,
+            "r2": 0.1794,
+            "bias": 18.45,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 61.07,
+                "rmse": 67.87
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 32.93,
+                "rmse": 49.95
+              },
+              "high": {
+                "n": 22529,
+                "bias": -0.42,
+                "rmse": 59.09
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 118.35,
+            "rmse": 37.64,
+            "r2": 0.2648,
+            "bias": 15.81,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 42.79,
+                "rmse": 46.39
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 27.85,
+                "rmse": 36.32
+              },
+              "high": {
+                "n": 7000,
+                "bias": -14.91,
+                "rmse": 37.17
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 81.56,
+            "rmse": 29.78,
+            "r2": 0.0578,
+            "bias": -8.78,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 17.33,
+                "rmse": 22.56
+              },
+              "medium": {
+                "n": 11729,
+                "bias": -5.07,
+                "rmse": 24.09
+              },
+              "high": {
+                "n": 2543,
+                "bias": -38.66,
+                "rmse": 49.87
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 127.67,
+            "rmse": 42.77,
+            "r2": 0.1387,
+            "bias": 16.05,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 43.01,
+                "rmse": 46.99
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 30.91,
+                "rmse": 40.88
+              },
+              "high": {
+                "n": 11408,
+                "bias": -10.51,
+                "rmse": 44.95
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 122.43,
+            "rmse": 60.15,
+            "r2": -0.0808,
+            "bias": -30.41,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 42.22,
+                "rmse": 45.71
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 9.06,
+                "rmse": 26.35
+              },
+              "high": {
+                "n": 72071,
+                "bias": -49.04,
+                "rmse": 70.61
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 173.63,
+            "rmse": 62.66,
+            "r2": 0.389,
+            "bias": -9.62,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 63.54,
+                "rmse": 70.09
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 33.18,
+                "rmse": 51.15
+              },
+              "high": {
+                "n": 41263,
+                "bias": -23.94,
+                "rmse": 65.42
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 123.65,
+            "rmse": 46.52,
+            "r2": 0.413,
+            "bias": -4.45,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 34.9,
+                "rmse": 41.91
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 17.1,
+                "rmse": 31.36
+              },
+              "high": {
+                "n": 13494,
+                "bias": -30.06,
+                "rmse": 58.7
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 210.71,
+            "rmse": 72.05,
+            "r2": 0.3379,
+            "bias": -6.91,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 89.7,
+                "rmse": 92.35
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 70.2,
+                "rmse": 75.92
+              },
+              "high": {
+                "n": 75892,
+                "bias": -21.16,
+                "rmse": 71.17
+              }
+            }
+          }
+        }
+      },
+      "D_plus_both": {
+        "rmse": 58.51,
+        "r2": 0.4444,
+        "bias": -8.21,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 44.21,
+            "rmse": 51.92
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 24.7,
+            "rmse": 41.86
+          },
+          "high": {
+            "n": 246200,
+            "bias": -29.11,
+            "rmse": 66.48
+          }
+        },
+        "tile_mean_rmse": 16.19,
+        "tile_mean_mae": 14.39,
+        "tile_mean_bias": -1.72,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 145.99,
+            "rmse": 54.09,
+            "r2": 0.1915,
+            "bias": 17.58,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 58.88,
+                "rmse": 65.45
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 31.22,
+                "rmse": 48.86
+              },
+              "high": {
+                "n": 22529,
+                "bias": -0.24,
+                "rmse": 59.45
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 120.6,
+            "rmse": 38.12,
+            "r2": 0.246,
+            "bias": 18.05,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 40.27,
+                "rmse": 43.92
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 29.2,
+                "rmse": 37.96
+              },
+              "high": {
+                "n": 7000,
+                "bias": -9.56,
+                "rmse": 36.54
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 83.47,
+            "rmse": 29.06,
+            "r2": 0.1033,
+            "bias": -6.87,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 16.77,
+                "rmse": 22.48
+              },
+              "medium": {
+                "n": 11729,
+                "bias": -3.09,
+                "rmse": 23.99
+              },
+              "high": {
+                "n": 2543,
+                "bias": -35.85,
+                "rmse": 47.43
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 126.67,
+            "rmse": 41.99,
+            "r2": 0.1701,
+            "bias": 15.05,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 43.41,
+                "rmse": 47.57
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 30.3,
+                "rmse": 39.5
+              },
+              "high": {
+                "n": 11408,
+                "bias": -12.31,
+                "rmse": 44.78
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 122.73,
+            "rmse": 59.87,
+            "r2": -0.0708,
+            "bias": -30.1,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 41.71,
+                "rmse": 45.07
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 9.28,
+                "rmse": 26.09
+              },
+              "high": {
+                "n": 72071,
+                "bias": -48.69,
+                "rmse": 70.31
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 170.53,
+            "rmse": 62.82,
+            "r2": 0.386,
+            "bias": -12.72,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 63.08,
+                "rmse": 68.31
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 31.0,
+                "rmse": 47.97
+              },
+              "high": {
+                "n": 41263,
+                "bias": -27.38,
+                "rmse": 66.36
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 123.23,
+            "rmse": 46.6,
+            "r2": 0.411,
+            "bias": -4.87,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 33.92,
+                "rmse": 41.86
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 17.12,
+                "rmse": 31.07
+              },
+              "high": {
+                "n": 13494,
+                "bias": -30.9,
+                "rmse": 58.99
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 207.74,
+            "rmse": 71.41,
+            "r2": 0.3495,
+            "bias": -9.88,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 84.85,
+                "rmse": 87.34
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 65.43,
+                "rmse": 71.45
+              },
+              "high": {
+                "n": 75892,
+                "bias": -23.8,
+                "rmse": 71.28
+              }
+            }
+          }
+        }
+      },
+      "paired_vs_A": {
+        "B_plus_palsar": {
+          "rel_rmse_change_pct": -0.91,
+          "tiles_beating_A": 7,
+          "mean_tile_rmse_delta": -0.48,
+          "std_tile_rmse_delta": 1.69,
+          "min_tile_rmse_delta": -2.88,
+          "max_tile_rmse_delta": 3.16,
+          "high_bias_A": -32.26,
+          "high_bias_cur": -32.25,
+          "high_bias_not_worse": true,
+          "meets_recommendation_rule": false
+        },
+        "C_plus_chm": {
+          "rel_rmse_change_pct": -7.21,
+          "tiles_beating_A": 6,
+          "mean_tile_rmse_delta": -4.78,
+          "std_tile_rmse_delta": 6.5,
+          "min_tile_rmse_delta": -15.61,
+          "max_tile_rmse_delta": 2.2,
+          "high_bias_A": -32.26,
+          "high_bias_cur": -27.89,
+          "high_bias_not_worse": true,
+          "meets_recommendation_rule": false
+        },
+        "D_plus_both": {
+          "rel_rmse_change_pct": -7.71,
+          "tiles_beating_A": 6,
+          "mean_tile_rmse_delta": -5.04,
+          "std_tile_rmse_delta": 6.58,
+          "min_tile_rmse_delta": -16.39,
+          "max_tile_rmse_delta": 1.8,
+          "high_bias_A": -32.26,
+          "high_bias_cur": -29.11,
+          "high_bias_not_worse": true,
+          "meets_recommendation_rule": false
+        }
+      }
+    },
+    "rf": {
+      "A_existing": {
+        "rmse": 63.22,
+        "r2": 0.3514,
+        "bias": -6.94,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 56.47,
+            "rmse": 63.67
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 34.25,
+            "rmse": 49.43
+          },
+          "high": {
+            "n": 246200,
+            "bias": -33.02,
+            "rmse": 69.97
+          }
+        },
+        "tile_mean_rmse": 18.41,
+        "tile_mean_mae": 14.84,
+        "tile_mean_bias": -0.91,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 132.78,
+            "rmse": 50.61,
+            "r2": 0.292,
+            "bias": 4.37,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 60.33,
+                "rmse": 64.48
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 27.74,
+                "rmse": 40.43
+              },
+              "high": {
+                "n": 22529,
+                "bias": -25.7,
+                "rmse": 60.28
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 111.58,
+            "rmse": 37.98,
+            "r2": 0.2513,
+            "bias": 9.03,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 44.9,
+                "rmse": 49.01
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 22.52,
+                "rmse": 32.87
+              },
+              "high": {
+                "n": 7000,
+                "bias": -27.06,
+                "rmse": 42.9
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 82.24,
+            "rmse": 27.08,
+            "r2": 0.2211,
+            "bias": -8.11,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 25.75,
+                "rmse": 27.29
+              },
+              "medium": {
+                "n": 11729,
+                "bias": -3.74,
+                "rmse": 17.83
+              },
+              "high": {
+                "n": 2543,
+                "bias": -44.78,
+                "rmse": 51.41
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 149.96,
+            "rmse": 61.47,
+            "r2": -0.7788,
+            "bias": 38.34,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 61.66,
+                "rmse": 66.26
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 55.82,
+                "rmse": 66.77
+              },
+              "high": {
+                "n": 11408,
+                "bias": 8.25,
+                "rmse": 51.46
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 140.5,
+            "rmse": 57.04,
+            "r2": 0.028,
+            "bias": -12.34,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 56.2,
+                "rmse": 60.47
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 28.5,
+                "rmse": 43.05
+              },
+              "high": {
+                "n": 72071,
+                "bias": -31.6,
+                "rmse": 62.49
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 160.98,
+            "rmse": 72.58,
+            "r2": 0.1803,
+            "bias": -22.27,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 79.23,
+                "rmse": 83.22
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 40.03,
+                "rmse": 52.41
+              },
+              "high": {
+                "n": 41263,
+                "bias": -43.0,
+                "rmse": 77.16
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 132.09,
+            "rmse": 51.4,
+            "r2": 0.2836,
+            "bias": 3.99,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 55.6,
+                "rmse": 61.27
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 31.15,
+                "rmse": 42.1
+              },
+              "high": {
+                "n": 13494,
+                "bias": -28.42,
+                "rmse": 59.04
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 197.31,
+            "rmse": 81.35,
+            "r2": 0.1558,
+            "bias": -20.3,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 105.32,
+                "rmse": 107.48
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 76.91,
+                "rmse": 81.29
+              },
+              "high": {
+                "n": 75892,
+                "bias": -38.29,
+                "rmse": 81.14
+              }
+            }
+          }
+        }
+      },
+      "B_plus_palsar": {
+        "rmse": 63.23,
+        "r2": 0.3511,
+        "bias": -7.04,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 54.65,
+            "rmse": 61.64
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 34.37,
+            "rmse": 49.5
+          },
+          "high": {
+            "n": 246200,
+            "bias": -33.2,
+            "rmse": 70.03
+          }
+        },
+        "tile_mean_rmse": 19.89,
+        "tile_mean_mae": 15.37,
+        "tile_mean_bias": -0.02,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 132.81,
+            "rmse": 50.68,
+            "r2": 0.2903,
+            "bias": 4.39,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 58.16,
+                "rmse": 62.13
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 27.36,
+                "rmse": 40.45
+              },
+              "high": {
+                "n": 22529,
+                "bias": -25.12,
+                "rmse": 60.46
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 114.96,
+            "rmse": 37.79,
+            "r2": 0.259,
+            "bias": 12.41,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 43.78,
+                "rmse": 47.81
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 25.68,
+                "rmse": 34.91
+              },
+              "high": {
+                "n": 7000,
+                "bias": -21.91,
+                "rmse": 39.59
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 85.92,
+            "rmse": 25.56,
+            "r2": 0.3062,
+            "bias": -4.43,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 26.19,
+                "rmse": 27.53
+              },
+              "medium": {
+                "n": 11729,
+                "bias": 0.06,
+                "rmse": 17.14
+              },
+              "high": {
+                "n": 2543,
+                "bias": -40.04,
+                "rmse": 47.55
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 154.31,
+            "rmse": 65.24,
+            "r2": -1.004,
+            "bias": 42.68,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 62.28,
+                "rmse": 67.6
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 60.34,
+                "rmse": 71.76
+              },
+              "high": {
+                "n": 11408,
+                "bias": 12.85,
+                "rmse": 53.31
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 139.88,
+            "rmse": 56.9,
+            "r2": 0.0327,
+            "bias": -12.95,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 55.76,
+                "rmse": 60.14
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 27.21,
+                "rmse": 41.79
+              },
+              "high": {
+                "n": 72071,
+                "bias": -31.9,
+                "rmse": 62.7
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 162.02,
+            "rmse": 70.45,
+            "r2": 0.2277,
+            "bias": -21.23,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 72.66,
+                "rmse": 76.63
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 37.26,
+                "rmse": 50.53
+              },
+              "high": {
+                "n": 41263,
+                "bias": -40.65,
+                "rmse": 75.09
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 129.99,
+            "rmse": 50.15,
+            "r2": 0.3178,
+            "bias": 1.89,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 52.09,
+                "rmse": 57.91
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 28.41,
+                "rmse": 39.04
+              },
+              "high": {
+                "n": 13494,
+                "bias": -29.75,
+                "rmse": 59.23
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 194.64,
+            "rmse": 81.98,
+            "r2": 0.1427,
+            "bias": -22.97,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 101.05,
+                "rmse": 103.53
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 75.22,
+                "rmse": 79.79
+              },
+              "high": {
+                "n": 75892,
+                "bias": -41.12,
+                "rmse": 82.18
+              }
+            }
+          }
+        }
+      },
+      "C_plus_chm": {
+        "rmse": 58.85,
+        "r2": 0.438,
+        "bias": -7.2,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 49.43,
+            "rmse": 55.93
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 27.78,
+            "rmse": 43.39
+          },
+          "high": {
+            "n": 246200,
+            "bias": -29.45,
+            "rmse": 66.27
+          }
+        },
+        "tile_mean_rmse": 15.97,
+        "tile_mean_mae": 13.58,
+        "tile_mean_bias": -0.23,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 147.39,
+            "rmse": 53.72,
+            "r2": 0.2025,
+            "bias": 18.98,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 61.14,
+                "rmse": 67.1
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 33.71,
+                "rmse": 49.18
+              },
+              "high": {
+                "n": 22529,
+                "bias": -0.19,
+                "rmse": 58.31
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 121.28,
+            "rmse": 38.8,
+            "r2": 0.2187,
+            "bias": 18.74,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 45.1,
+                "rmse": 48.39
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 30.29,
+                "rmse": 38.53
+              },
+              "high": {
+                "n": 7000,
+                "bias": -10.88,
+                "rmse": 36.01
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 88.36,
+            "rmse": 27.96,
+            "r2": 0.1698,
+            "bias": -1.98,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 25.04,
+                "rmse": 29.53
+              },
+              "medium": {
+                "n": 11729,
+                "bias": 1.92,
+                "rmse": 22.59
+              },
+              "high": {
+                "n": 2543,
+                "bias": -33.16,
+                "rmse": 44.6
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 127.33,
+            "rmse": 42.83,
+            "r2": 0.1362,
+            "bias": 15.7,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 46.59,
+                "rmse": 49.76
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 31.88,
+                "rmse": 40.71
+              },
+              "high": {
+                "n": 11408,
+                "bias": -13.42,
+                "rmse": 44.93
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 124.23,
+            "rmse": 59.25,
+            "r2": -0.0489,
+            "bias": -28.6,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 44.34,
+                "rmse": 47.23
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 10.97,
+                "rmse": 26.93
+              },
+              "high": {
+                "n": 72071,
+                "bias": -47.29,
+                "rmse": 69.38
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 171.17,
+            "rmse": 62.7,
+            "r2": 0.3882,
+            "bias": -12.07,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 67.9,
+                "rmse": 72.59
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 37.59,
+                "rmse": 50.2
+              },
+              "high": {
+                "n": 41263,
+                "bias": -28.57,
+                "rmse": 65.61
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 126.0,
+            "rmse": 46.05,
+            "r2": 0.4247,
+            "bias": -2.1,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 42.16,
+                "rmse": 47.56
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 20.87,
+                "rmse": 32.11
+              },
+              "high": {
+                "n": 13494,
+                "bias": -29.55,
+                "rmse": 57.16
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 207.12,
+            "rmse": 73.35,
+            "r2": 0.3136,
+            "bias": -10.49,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 91.07,
+                "rmse": 93.86
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 71.55,
+                "rmse": 77.08
+              },
+              "high": {
+                "n": 75892,
+                "bias": -25.64,
+                "rmse": 72.51
+              }
+            }
+          }
+        }
+      },
+      "D_plus_both": {
+        "rmse": 58.44,
+        "r2": 0.4457,
+        "bias": -7.35,
+        "bias_by_bin": {
+          "low": {
+            "n": 8438,
+            "bias": 48.44,
+            "rmse": 54.85
+          },
+          "medium": {
+            "n": 142914,
+            "bias": 27.2,
+            "rmse": 42.72
+          },
+          "high": {
+            "n": 246200,
+            "bias": -29.33,
+            "rmse": 65.98
+          }
+        },
+        "tile_mean_rmse": 16.33,
+        "tile_mean_mae": 14.07,
+        "tile_mean_bias": -0.25,
+        "per_tile": {
+          "western_ghats_N12_E75": {
+            "n": 50516,
+            "obs_mean": 128.41,
+            "pred_mean": 147.53,
+            "rmse": 53.77,
+            "r2": 0.2009,
+            "bias": 19.11,
+            "bias_by_bin": {
+              "low": {
+                "n": 714,
+                "bias": 61.01,
+                "rmse": 66.66
+              },
+              "medium": {
+                "n": 27273,
+                "bias": 33.6,
+                "rmse": 49.05
+              },
+              "high": {
+                "n": 22529,
+                "bias": 0.25,
+                "rmse": 58.57
+              }
+            }
+          },
+          "moist_deciduous_N21_E85": {
+            "n": 22276,
+            "obs_mean": 102.55,
+            "pred_mean": 123.39,
+            "rmse": 39.53,
+            "r2": 0.189,
+            "bias": 20.84,
+            "bias_by_bin": {
+              "low": {
+                "n": 2081,
+                "bias": 44.41,
+                "rmse": 47.37
+              },
+              "medium": {
+                "n": 13195,
+                "bias": 32.14,
+                "rmse": 40.23
+              },
+              "high": {
+                "n": 7000,
+                "bias": -7.45,
+                "rmse": 35.44
+              }
+            }
+          },
+          "dry_deciduous_N20_E80": {
+            "n": 15512,
+            "obs_mean": 90.35,
+            "pred_mean": 87.94,
+            "rmse": 27.29,
+            "r2": 0.2089,
+            "bias": -2.41,
+            "bias_by_bin": {
+              "low": {
+                "n": 1240,
+                "bias": 24.23,
+                "rmse": 28.71
+              },
+              "medium": {
+                "n": 11729,
+                "bias": 1.63,
+                "rmse": 21.5
+              },
+              "high": {
+                "n": 2543,
+                "bias": -34.04,
+                "rmse": 44.83
+              }
+            }
+          },
+          "northern_western_ghats_N15_E74": {
+            "n": 30515,
+            "obs_mean": 111.62,
+            "pred_mean": 126.95,
+            "rmse": 42.49,
+            "r2": 0.1499,
+            "bias": 15.32,
+            "bias_by_bin": {
+              "low": {
+                "n": 1579,
+                "bias": 45.23,
+                "rmse": 48.69
+              },
+              "medium": {
+                "n": 17528,
+                "bias": 31.25,
+                "rmse": 40.18
+              },
+              "high": {
+                "n": 11408,
+                "bias": -13.29,
+                "rmse": 44.96
+              }
+            }
+          },
+          "north_east_N23_E92": {
+            "n": 105905,
+            "obs_mean": 152.84,
+            "pred_mean": 124.68,
+            "rmse": 58.91,
+            "r2": -0.0368,
+            "bias": -28.15,
+            "bias_by_bin": {
+              "low": {
+                "n": 233,
+                "bias": 43.52,
+                "rmse": 46.65
+              },
+              "medium": {
+                "n": 33601,
+                "bias": 10.6,
+                "rmse": 27.23
+              },
+              "high": {
+                "n": 72071,
+                "bias": -46.45,
+                "rmse": 68.9
+              }
+            }
+          },
+          "himalaya_west_N29_E79": {
+            "n": 54304,
+            "obs_mean": 183.25,
+            "pred_mean": 170.66,
+            "rmse": 62.14,
+            "r2": 0.3992,
+            "bias": -12.59,
+            "bias_by_bin": {
+              "low": {
+                "n": 1093,
+                "bias": 65.96,
+                "rmse": 70.55
+              },
+              "medium": {
+                "n": 11948,
+                "bias": 35.24,
+                "rmse": 48.17
+              },
+              "high": {
+                "n": 41263,
+                "bias": -28.51,
+                "rmse": 65.41
+              }
+            }
+          },
+          "south_india_N13_E75": {
+            "n": 28751,
+            "obs_mean": 128.1,
+            "pred_mean": 125.67,
+            "rmse": 45.97,
+            "r2": 0.4268,
+            "bias": -2.43,
+            "bias_by_bin": {
+              "low": {
+                "n": 941,
+                "bias": 41.86,
+                "rmse": 47.55
+              },
+              "medium": {
+                "n": 14316,
+                "bias": 20.53,
+                "rmse": 31.63
+              },
+              "high": {
+                "n": 13494,
+                "bias": -29.89,
+                "rmse": 57.3
+              }
+            }
+          },
+          "north_east_N26_E96": {
+            "n": 89773,
+            "obs_mean": 217.61,
+            "pred_mean": 205.93,
+            "rmse": 72.54,
+            "r2": 0.3288,
+            "bias": -11.68,
+            "bias_by_bin": {
+              "low": {
+                "n": 557,
+                "bias": 89.16,
+                "rmse": 91.86
+              },
+              "medium": {
+                "n": 13324,
+                "bias": 68.27,
+                "rmse": 74.08
+              },
+              "high": {
+                "n": 75892,
+                "bias": -26.46,
+                "rmse": 72.1
+              }
+            }
+          }
+        }
+      },
+      "paired_vs_A": {
+        "B_plus_palsar": {
+          "rel_rmse_change_pct": 0.02,
+          "tiles_beating_A": 5,
+          "mean_tile_rmse_delta": -0.09,
+          "std_tile_rmse_delta": 1.81,
+          "min_tile_rmse_delta": -2.13,
+          "max_tile_rmse_delta": 3.77,
+          "high_bias_A": -33.02,
+          "high_bias_cur": -33.2,
+          "high_bias_not_worse": false,
+          "meets_recommendation_rule": false
+        },
+        "C_plus_chm": {
+          "rel_rmse_change_pct": -6.91,
+          "tiles_beating_A": 4,
+          "mean_tile_rmse_delta": -4.36,
+          "std_tile_rmse_delta": 7.58,
+          "min_tile_rmse_delta": -18.64,
+          "max_tile_rmse_delta": 3.11,
+          "high_bias_A": -33.02,
+          "high_bias_cur": -29.45,
+          "high_bias_not_worse": true,
+          "meets_recommendation_rule": false
+        },
+        "D_plus_both": {
+          "rel_rmse_change_pct": -7.56,
+          "tiles_beating_A": 4,
+          "mean_tile_rmse_delta": -4.61,
+          "std_tile_rmse_delta": 7.77,
+          "min_tile_rmse_delta": -18.98,
+          "max_tile_rmse_delta": 3.16,
+          "high_bias_A": -33.02,
+          "high_bias_cur": -29.33,
+          "high_bias_not_worse": true,
+          "meets_recommendation_rule": false
+        }
+      }
+    }
+  },
+  "rf_feature_importances_D": [
+    {
+      "feature": "chm_mean",
+      "importance": 0.2233
+    },
+    {
+      "feature": "chm_p95",
+      "importance": 0.1284
+    },
+    {
+      "feature": "temp_mean_c",
+      "importance": 0.0637
+    },
+    {
+      "feature": "s2_dry_B11",
+      "importance": 0.0567
+    },
+    {
+      "feature": "s2_dry_B12",
+      "importance": 0.0551
+    },
+    {
+      "feature": "slope",
+      "importance": 0.0404
+    },
+    {
+      "feature": "rain_annual_mm",
+      "importance": 0.03
+    },
+    {
+      "feature": "s2_dry_NDVI",
+      "importance": 0.0299
+    },
+    {
+      "feature": "s2_mon_B3",
+      "importance": 0.029
+    },
+    {
+      "feature": "elevation",
+      "importance": 0.0283
+    },
+    {
+      "feature": "s2_mon_B8",
+      "importance": 0.0273
+    },
+    {
+      "feature": "palsar_hv_hh_ratio_db",
+      "importance": 0.0262
+    },
+    {
+      "feature": "s2_dry_B4",
+      "importance": 0.0227
+    },
+    {
+      "feature": "s2_mon_NDVI",
+      "importance": 0.022
+    },
+    {
+      "feature": "palsar_hv_db",
+      "importance": 0.0203
+    },
+    {
+      "feature": "s2_dry_B3",
+      "importance": 0.0189
+    },
+    {
+      "feature": "s2_mon_B11",
+      "importance": 0.0189
+    },
+    {
+      "feature": "s2_dry_B2",
+      "importance": 0.0186
+    },
+    {
+      "feature": "s2_mon_B4",
+      "importance": 0.0185
+    },
+    {
+      "feature": "palsar_hh_db",
+      "importance": 0.0181
+    },
+    {
+      "feature": "s2_mon_B12",
+      "importance": 0.0165
+    },
+    {
+      "feature": "s2_dry_B8",
+      "importance": 0.0162
+    },
+    {
+      "feature": "s2_mon_B2",
+      "importance": 0.0157
+    },
+    {
+      "feature": "chm_std",
+      "importance": 0.0151
+    },
+    {
+      "feature": "s1_VH",
+      "importance": 0.0144
+    },
+    {
+      "feature": "s1_VV",
+      "importance": 0.0136
+    },
+    {
+      "feature": "aspect",
+      "importance": 0.0123
+    }
+  ]
+}

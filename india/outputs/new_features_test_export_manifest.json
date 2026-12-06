@@ -1,0 +1,126 @@
+{
+  "ee_project": "project-c7612198-0a88-4823-8cc",
+  "quota_guard_completed_eecu_hours_before": 116.604,
+  "drive_folder": "canopy_india/new_features_test",
+  "expected_file_count": 8,
+  "datasets": {
+    "palsar": {
+      "id": "JAXA/ALOS/PALSAR/YEARLY/SAR_EPOCH",
+      "years_median": "2019-2023",
+      "native_resolution_m": 25,
+      "bands_exported": [
+        "palsar_hh_db",
+        "palsar_hv_db",
+        "palsar_hv_hh_ratio_db"
+      ],
+      "formula": "10 * log10(DN^2) - 83.0 dB",
+      "license": "Free of charge from JAXA EORC with attribution"
+    },
+    "canopy_height": {
+      "id": "users/nlang/ETH_GlobalCanopyHeight_2020_10m_v1",
+      "year": 2020,
+      "native_resolution_m": 10,
+      "bands_exported": [
+        "chm_mean",
+        "chm_p95",
+        "chm_std"
+      ],
+      "units": "meters (m), scale=1, offset=0",
+      "license": "CC-BY-4.0 (Lang et al., 2023)"
+    }
+  },
+  "first_tile_cost": {
+    "description": "western_ghats_N12_E75_newfeat",
+    "eecu_seconds": 271.54,
+    "eecu_hours": 0.07543
+  },
+  "projected_8_tiles_eecu_hours": 0.6034,
+  "projected_all_160_tiles": {
+    "tiles": 160,
+    "low_eecu_hours": 9.05,
+    "expected_eecu_hours": 12.07,
+    "high_eecu_hours": 18.1
+  },
+  "verification": {
+    "submitted": 8,
+    "confirmed_active": 7,
+    "confirmed_done": 1,
+    "states": {
+      "north_east_N26_E96_newfeat": "PENDING",
+      "south_india_N13_E75_newfeat": "PENDING",
+      "himalaya_west_N29_E79_newfeat": "PENDING",
+      "north_east_N23_E92_newfeat": "PENDING",
+      "northern_western_ghats_N15_E74_newfeat": "RUNNING",
+      "dry_deciduous_N20_E80_newfeat": "RUNNING",
+      "moist_deciduous_N21_E85_newfeat": "RUNNING",
+      "western_ghats_N12_E75_newfeat": "SUCCEEDED"
+    }
+  },
+  "tasks": [
+    {
+      "region": "western_ghats",
+      "tile_id": "N12_E75",
+      "gedi_rows": 50553,
+      "note": "Kodagu dense evergreen",
+      "description": "western_ghats_N12_E75_newfeat",
+      "task_id": "ET2ZHEIMPHABHAXAM27XCQ6H",
+      "measured_eecu_seconds": 271.54
+    },
+    {
+      "region": "moist_deciduous",
+      "tile_id": "N21_E85",
+      "gedi_rows": 22276,
+      "note": "Odisha moist deciduous",
+      "description": "moist_deciduous_N21_E85_newfeat",
+      "task_id": "UXOOTKQYC2FP7SSKLRSJ6QAH"
+    },
+    {
+      "region": "dry_deciduous",
+      "tile_id": "N20_E80",
+      "gedi_rows": 15512,
+      "note": "Central India dry deciduous",
+      "description": "dry_deciduous_N20_E80_newfeat",
+      "task_id": "OY64NHWVIBG4YNTISVJZWMUP"
+    },
+    {
+      "region": "northern_western_ghats",
+      "tile_id": "N15_E74",
+      "gedi_rows": 30515,
+      "note": "Goa / Uttara Kannada",
+      "description": "northern_western_ghats_N15_E74_newfeat",
+      "task_id": "K5AM724ULEUAYBRDDRPL6I6K"
+    },
+    {
+      "region": "north_east",
+      "tile_id": "N23_E92",
+      "gedi_rows": 105905,
+      "note": "Mizoram semi-evergreen",
+      "description": "north_east_N23_E92_newfeat",
+      "task_id": "XPS2IKAXLW4OMKLHSZON5A7H"
+    },
+    {
+      "region": "himalaya_west",
+      "tile_id": "N29_E79",
+      "gedi_rows": 54304,
+      "note": "Uttarakhand temperate conifer/oak",
+      "description": "himalaya_west_N29_E79_newfeat",
+      "task_id": "XIMDY7AI2AKEAW3VV3QCKESS"
+    },
+    {
+      "region": "south_india",
+      "tile_id": "N13_E75",
+      "gedi_rows": 28760,
+      "note": "Malnad GEDI-trained tile",
+      "description": "south_india_N13_E75_newfeat",
+      "task_id": "5VHB3J7MDWIH3L64NGLLU7VW"
+    },
+    {
+      "region": "north_east",
+      "tile_id": "N26_E96",
+      "gedi_rows": 89782,
+      "note": "Eastern Arunachal mountain evergreen (2nd tile, highest variety region)",
+      "description": "north_east_N26_E96_newfeat",
+      "task_id": "6E4ORLNLT4HKIIEAGZEOBE7R"
+    }
+  ]
+}
