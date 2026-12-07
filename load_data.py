@@ -1,6 +1,6 @@
 import ee
 
-ee.Initialize(project="project-c7612198-0a88-4823-8cc")
+ee.Initialize(project="your-gee-project-id")
 
 # Southern Western Ghats box: [West, South, East, North]
 region = ee.Geometry.Rectangle([75.0, 8.0, 77.8, 13.0])

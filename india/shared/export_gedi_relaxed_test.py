@@ -24,7 +24,7 @@ sys.path.insert(0, str(SHARED_DIR))
 
 from feature_stack import DEFAULT_END, DEFAULT_START, SCALE_M, build_feature_stack  # noqa: E402
 
-EE_PROJECT = "project-c7612198-0a88-4823-8cc"
+EE_PROJECT = "your-gee-project-id"
 DRIVE_FOLDER = "canopy_india/gedi_relaxed_test"
 QUOTA_GUARD_HOURS = 140.0
 TEST_HARD_CAP_HOURS = 6.0

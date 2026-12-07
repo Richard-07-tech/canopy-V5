@@ -1,0 +1,173 @@
+{
+  "spatial_index": "0",
+  "peak_rss_mb": 265.6,
+  "cases": {
+    "01_point_lookup_wg": {
+      "cold_ms": 30.0,
+      "p50_ms": 2.69,
+      "p95_ms": 27.5,
+      "min_ms": 1.78,
+      "max_ms": 30.66,
+      "runs": 30
+    },
+    "02_circle_small_5km": {
+      "cold_ms": 16.47,
+      "p50_ms": 27.91,
+      "p95_ms": 34.51,
+      "min_ms": 8.59,
+      "max_ms": 43.37,
+      "runs": 30
+    },
+    "03_circle_medium_30km": {
+      "cold_ms": 33.4,
+      "p50_ms": 30.09,
+      "p95_ms": 34.51,
+      "min_ms": 12.69,
+      "max_ms": 38.35,
+      "runs": 30
+    },
+    "04_circle_large_120km": {
+      "cold_ms": 161.95,
+      "p50_ms": 108.53,
+      "p95_ms": 124.26,
+      "min_ms": 94.97,
+      "max_ms": 125.21,
+      "runs": 30
+    },
+    "05_circle_max_250km": {
+      "cold_ms": 572.77,
+      "p50_ms": 445.29,
+      "p95_ms": 464.11,
+      "min_ms": 424.4,
+      "max_ms": 466.15,
+      "runs": 30
+    },
+    "06_polygon_small": {
+      "cold_ms": 8.62,
+      "p50_ms": 24.04,
+      "p95_ms": 31.61,
+      "min_ms": 6.79,
+      "max_ms": 32.81,
+      "runs": 30
+    },
+    "07_polygon_medium": {
+      "cold_ms": 30.66,
+      "p50_ms": 30.08,
+      "p95_ms": 33.06,
+      "min_ms": 8.44,
+      "max_ms": 33.15,
+      "runs": 30
+    },
+    "08_polygon_largest_24p9deg2": {
+      "cold_ms": 685.02,
+      "p50_ms": 577.09,
+      "p95_ms": 595.6,
+      "min_ms": 556.7,
+      "max_ms": 595.81,
+      "runs": 30
+    },
+    "09_polygon_with_hole": {
+      "cold_ms": 12.56,
+      "p50_ms": 30.06,
+      "p95_ms": 35.6,
+      "min_ms": 11.0,
+      "max_ms": 36.75,
+      "runs": 30
+    },
+    "10_polygon_cross_tile_region": {
+      "cold_ms": 18.32,
+      "p50_ms": 29.69,
+      "p95_ms": 32.4,
+      "min_ms": 15.74,
+      "max_ms": 33.82,
+      "runs": 30
+    },
+    "11_polygon_partly_outside": {
+      "cold_ms": 35.29,
+      "p50_ms": 30.14,
+      "p95_ms": 34.75,
+      "min_ms": 10.68,
+      "max_ms": 34.82,
+      "runs": 30
+    },
+    "12_polygon_2000_vertices": {
+      "cold_ms": 18.66,
+      "p50_ms": 34.26,
+      "p95_ms": 47.36,
+      "min_ms": 18.28,
+      "max_ms": 57.93,
+      "runs": 30
+    }
+  },
+  "concurrency": {
+    "point_wg": {
+      "1": {
+        "wall_ms": 12.7,
+        "p50_ms": 3.1,
+        "p95_ms": 3.15,
+        "errors": 0
+      },
+      "8": {
+        "wall_ms": 19.7,
+        "p50_ms": 7.1,
+        "p95_ms": 18.73,
+        "errors": 0
+      },
+      "32": {
+        "wall_ms": 58.4,
+        "p50_ms": 35.3,
+        "p95_ms": 44.94,
+        "errors": 0
+      }
+    },
+    "polygon_medium": {
+      "1": {
+        "wall_ms": 11.6,
+        "p50_ms": 10.7,
+        "p95_ms": 10.74,
+        "errors": 0
+      },
+      "8": {
+        "wall_ms": 58.9,
+        "p50_ms": 54.7,
+        "p95_ms": 56.88,
+        "errors": 0
+      },
+      "32": {
+        "wall_ms": 244.1,
+        "p50_ms": 187.6,
+        "p95_ms": 231.36,
+        "errors": 0
+      }
+    },
+    "circle_large_120km": {
+      "1": {
+        "wall_ms": 115.3,
+        "p50_ms": 114.4,
+        "p95_ms": 114.44,
+        "errors": 0
+      },
+      "8": {
+        "wall_ms": 249.6,
+        "p50_ms": 235.4,
+        "p95_ms": 248.42,
+        "errors": 0
+      },
+      "32": {
+        "wall_ms": 838.5,
+        "p50_ms": 736.3,
+        "p95_ms": 824.48,
+        "errors": 0
+      }
+    }
+  },
+  "profile_250km_circle": {
+    "windows_read": 16,
+    "geom_clip_ms": 7.98,
+    "lock_wait_ms": 0.035,
+    "cog_read_ms": 196.6,
+    "pixel_mask_ms": 377.83,
+    "area_agg_ms": 24.14,
+    "total_profiled_ms": 606.58
+  }
+}

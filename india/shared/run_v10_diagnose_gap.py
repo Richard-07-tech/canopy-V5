@@ -24,7 +24,7 @@ from rasterio.windows import from_bounds
 from shapely.geometry import box, mapping, shape
 from shapely.ops import unary_union
 
-EE_PROJECT = "project-c7612198-0a88-4823-8cc"
+EE_PROJECT = "your-gee-project-id"
 QUOTA_GUARD_HOURS = 140.0
 GEDI_ASSET_ID = "LARSE/GEDI/GEDI04_A_002_MONTHLY"
 WORLDCOVER_ID = "ESA/WorldCover/v200"

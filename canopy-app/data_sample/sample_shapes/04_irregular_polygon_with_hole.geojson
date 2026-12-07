@@ -1,0 +1,65 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "04_irregular_polygon_with_hole",
+        "description": "Irregular polygon with an interior hole in N11_E76"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.2,
+              11.2
+            ],
+            [
+              76.65,
+              11.22
+            ],
+            [
+              76.72,
+              11.55
+            ],
+            [
+              76.5,
+              11.72
+            ],
+            [
+              76.18,
+              11.6
+            ],
+            [
+              76.2,
+              11.2
+            ]
+          ],
+          [
+            [
+              76.35,
+              11.35
+            ],
+            [
+              76.52,
+              11.35
+            ],
+            [
+              76.52,
+              11.5
+            ],
+            [
+              76.35,
+              11.5
+            ],
+            [
+              76.35,
+              11.35
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

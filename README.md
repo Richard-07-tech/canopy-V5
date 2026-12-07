@@ -73,9 +73,14 @@ npm run dev -- --host 127.0.0.1 --port 5173
 ## Getting the Data (Not Stored in Git)
 Large GeoTIFF mosaics/COGs, GEDI CSVs, `.joblib` models, and GADM 4.1 boundaries are excluded from git. See [docs/DATA.md](docs/DATA.md) for Earth Engine asset IDs, GADM 4.1 download instructions, and folder layout.
 
-> **Earth Engine Project ID Note:** Export scripts reference `project-c7612198-0a88-4823-8cc` (in `load_data.py`, `india/scripts/features.py`, `india/shared/feature_stack.py`, `india/shared/region_config.py`, `india/shared/run_v2_pipeline.py`, `india/shared/run_v3_pipeline.py`, `india/shared/export_new_features_test.py`, `india/shared/export_gedi_relaxed_test.py`, `india/shared/run_v9_esa_cci_crosscheck.py`, and `india/shared/run_v10_diagnose_gap.py`). Replace this with your own Google Earth Engine project ID before running any Earth Engine script.
+> **Earth Engine Project ID Note:** Export scripts reference `your-gee-project-id` (in `load_data.py`, `india/scripts/features.py`, `india/shared/feature_stack.py`, `india/shared/region_config.py`, `india/shared/run_v2_pipeline.py`, `india/shared/run_v3_pipeline.py`, `india/shared/export_new_features_test.py`, `india/shared/export_gedi_relaxed_test.py`, `india/shared/run_v9_esa_cci_crosscheck.py`, and `india/shared/run_v10_diagnose_gap.py`). Replace this with your own Google Earth Engine project ID before running any Earth Engine script.
 
 ---
 
 ## Licence
 **Licence: to be decided.** Underlying satellite and boundary datasets (GEDI, Sentinel, NASADEM, WorldCover, CHIRPS, ERA5-Land, ESA CCI, GADM 4.1) carry their own licences (see [docs/DATA.md](docs/DATA.md)).
+
+## Integrated Application (`canopy-app/`)
+
+- **Integrated v6/v7/v12 app:** [`canopy-app/`](canopy-app/README.md) contains the merged production backend (including `POST /stats/polygon` and `POST /stats/circle`), frontend, verification scripts, and API docs as ordinary tracked files.
+- **Legacy demo:** `canopy-prototype/` is the legacy v5 demo submodule and is left untouched.

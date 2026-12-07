@@ -21,7 +21,7 @@ from shapely.geometry import box, mapping, shape
 from shapely.ops import unary_union
 from sklearn.metrics import root_mean_squared_error
 
-EE_PROJECT = "project-c7612198-0a88-4823-8cc"
+EE_PROJECT = "your-gee-project-id"
 QUOTA_GUARD_HOURS = 140.0
 ESA_CCI_IMG_ID = "projects/sat-io/open-datasets/ESA/ESA_CCI_AGB/CCI_BIOMASS_100m_AGB_2020_V6"
 WORLDCOVER_ID = "ESA/WorldCover/v200"

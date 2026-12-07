@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "06_partly_outside_sample",
+        "description": "Polygon straddling the northern edge of the 3x3 block (half in N12_E76, half outside sample in N13_E76)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.3,
+              12.75
+            ],
+            [
+              76.75,
+              12.75
+            ],
+            [
+              76.75,
+              13.25
+            ],
+            [
+              76.3,
+              13.25
+            ],
+            [
+              76.3,
+              12.75
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

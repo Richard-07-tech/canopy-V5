@@ -1,0 +1,41 @@
+{
+  "method": "Independent native pixel-centre enumeration, floor/ceil enclosing read; supplied golden retained unchanged",
+  "shapes": {
+    "01_small_circle.geojson": {
+      "tree_cover_area_km2": 70.5097512511793,
+      "mean_agb_mg_ha": 141.85851142815,
+      "total_carbon_mt_c": 0.47011319262208723,
+      "tree_cover_pixels": 1153
+    },
+    "02_large_circle_cross_tile.geojson": {
+      "tree_cover_area_km2": 524.5149055227738,
+      "mean_agb_mg_ha": 74.45204748140503,
+      "total_carbon_mt_c": 1.8354068065822526,
+      "tree_cover_pixels": 8592
+    },
+    "03_simple_polygon.geojson": {
+      "tree_cover_area_km2": 1594.6295712124436,
+      "mean_agb_mg_ha": 150.09339177426872,
+      "total_carbon_mt_c": 11.249137965440699,
+      "tree_cover_pixels": 26165
+    },
+    "04_irregular_polygon_with_hole.geojson": {
+      "tree_cover_area_km2": 2020.5299959470356,
+      "mean_agb_mg_ha": 126.8068037372786,
+      "total_carbon_mt_c": 12.042196680142983,
+      "tree_cover_pixels": 33040
+    },
+    "05_thin_diagonal_polygon.geojson": {
+      "tree_cover_area_km2": 208.06915382830636,
+      "mean_agb_mg_ha": 91.8758803584767,
+      "total_carbon_mt_c": 0.8984772241206911,
+      "tree_cover_pixels": 3396
+    },
+    "06_partly_outside_sample.geojson": {
+      "tree_cover_area_km2": 579.1656577625974,
+      "mean_agb_mg_ha": 56.32795360110698,
+      "total_carbon_mt_c": 1.5332911659968906,
+      "tree_cover_pixels": 9522
+    }
+  }
+}

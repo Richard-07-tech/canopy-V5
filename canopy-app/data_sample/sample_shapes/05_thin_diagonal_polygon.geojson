@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "05_thin_diagonal_polygon",
+        "description": "Thin diagonal corridor crossing from N10_E76 into N11_E77"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.6,
+              10.75
+            ],
+            [
+              76.66,
+              10.72
+            ],
+            [
+              77.25,
+              11.25
+            ],
+            [
+              77.19,
+              11.28
+            ],
+            [
+              76.6,
+              10.75
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

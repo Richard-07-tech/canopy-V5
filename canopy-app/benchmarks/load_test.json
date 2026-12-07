@@ -1,0 +1,70 @@
+{
+  "client": "httpx.Client (HTTP/1.1 keep-alive, bounded connection pool)",
+  "rss_start_mb": 111.8,
+  "tiers": [
+    {
+      "concurrency": 10,
+      "duration_s": 20.0,
+      "total_requests": 8231,
+      "rps": 411.1,
+      "server_5xx": 0,
+      "http_4xx": 0,
+      "client_errors": 0,
+      "server_error_rate_pct": 0.0,
+      "client_error_rate_pct": 0.0,
+      "p50_ms": 14.2,
+      "p95_ms": 55.1,
+      "p99_ms": 65.1,
+      "rss_mb": 201.5
+    },
+    {
+      "concurrency": 30,
+      "duration_s": 20.1,
+      "total_requests": 8390,
+      "rps": 418.1,
+      "server_5xx": 0,
+      "http_4xx": 0,
+      "client_errors": 0,
+      "server_error_rate_pct": 0.0,
+      "client_error_rate_pct": 0.0,
+      "p50_ms": 49.8,
+      "p95_ms": 133.7,
+      "p99_ms": 145.1,
+      "rss_mb": 223.5
+    },
+    {
+      "concurrency": 60,
+      "duration_s": 20.2,
+      "total_requests": 7079,
+      "rps": 351.1,
+      "server_5xx": 0,
+      "http_4xx": 0,
+      "client_errors": 0,
+      "server_error_rate_pct": 0.0,
+      "client_error_rate_pct": 0.0,
+      "p50_ms": 134.0,
+      "p95_ms": 326.5,
+      "p99_ms": 498.0,
+      "rss_mb": 268.2
+    }
+  ],
+  "gdal_cachemax_rss": {
+    "GDAL_CACHEMAX_64MB": {
+      "idle_rss_mb": 112.0,
+      "loaded_30c_rss_mb": 233.5,
+      "rps": 378.4,
+      "p95_ms": 160.9,
+      "server_5xx": 0,
+      "client_errors": 0
+    },
+    "GDAL_CACHEMAX_128MB": {
+      "idle_rss_mb": 111.6,
+      "loaded_30c_rss_mb": 216.3,
+      "rps": 415.2,
+      "p95_ms": 135.7,
+      "server_5xx": 0,
+      "client_errors": 0
+    }
+  },
+  "cancel_recovery_status": 200
+}
